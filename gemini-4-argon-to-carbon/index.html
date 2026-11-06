@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 4 Argon → Gemini 4 Carbon | 6s Motion Graphic</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #07080d;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      user-select: none;
+    }
+    .studio-shell {
+      width: 100%;
+      max-width: 1120px;
+      background: #0f111a;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #05060b;
+      cursor: pointer;
+    }
+    canvas#masterCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge.active { display: flex; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .replay-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 17, 26, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .replay-pill.visible { display: flex; }
+    .replay-pill:hover { background: rgba(30, 35, 52, 0.92); }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #0f111a;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #171a26;
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+      flex-shrink: 0;
+    }
+    .btn:hover { background: #222738; }
+    .btn.icon-only { width: 34px; padding: 0; }
+    .btn.muted { opacity: 0.55; }
+    .scrubber-group {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    input[type="range"].timeline {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      background: rgba(148, 163, 184, 0.25);
+    }
+    input[type="range"].timeline::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #818cf8;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+    input[type="range"].timeline.carbon-mode::-webkit-slider-thumb {
+      border-color: #f59e0b;
+    }
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #94a3b8;
+      width: 88px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <div id="stageContainer" class="stage-wrap">
+      <canvas id="masterCanvas" width="1920" height="1080"></canvas>
+      <div id="recordingBadge" class="badge">
+        <span class="dot"></span>
+        <span id="recordingText">Recording 6.0s 1080p60…</span>
+      </div>
+      <button id="replayOverlay" type="button" class="replay-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Replay</span>
+      </button>
+    </div>
+
+    <div class="controls">
+      <button id="playPauseBtn" type="button" class="btn icon-only" title="Play / Pause (Space)">
+        <svg id="playIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+        </svg>
+        <svg id="pauseIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
+        </svg>
+      </button>
+
+      <div class="scrubber-group">
+        <input id="scrubber" type="range" min="0" max="6" step="0.005" value="0" class="timeline" aria-label="Timeline scrubber" />
+        <span id="timeLabel" class="time-readout">0.00s / 6.0s</span>
+      </div>
+
+      <button id="loopBtn" type="button" class="btn" title="Toggle Loop (L)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 2l4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+          <path d="M7 22l-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" />
+        </svg>
+        <span id="loopStateLabel">Loop On</span>
+      </button>
+
+      <button id="soundBtn" type="button" class="btn icon-only" title="Toggle Procedural Soundscape (M)">
+        <svg id="soundOffIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <svg id="soundOnIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </button>
+
+      <button id="exportBtn" type="button" class="btn" title="Export 6.0s 1080p60 WebM Video">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Export WebM</span>
+      </button>
+
+      <button id="fsBtn" type="button" class="btn icon-only" title="Fullscreen">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const DURATION = 6.0;
+      const W = 1920;
+      const H = 1080;
+
+      const masterCanvas = document.getElementById('masterCanvas');
+      const ctx = masterCanvas.getContext('2d', { alpha: false });
+      const stageContainer = document.getElementById('stageContainer');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const replayOverlay = document.getElementById('replayOverlay');
+      const scrubber = document.getElementById('scrubber');
+      const timeLabel = document.getElementById('timeLabel');
+      const loopBtn = document.getElementById('loopBtn');
+      const loopStateLabel = document.getElementById('loopStateLabel');
+      const soundBtn = document.getElementById('soundBtn');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const exportBtn = document.getElementById('exportBtn');
+      const fsBtn = document.getElementById('fsBtn');
+      const recordingBadge = document.getElementById('recordingBadge');
+      const recordingText = document.getElementById('recordingText');
+
+      const textCanvas = document.createElement('canvas');
+      textCanvas.width = 1600;
+      textCanvas.height = 240;
+      const tctx = textCanvas.getContext('2d');
+
+      const glCanvas = document.createElement('canvas');
+      glCanvas.width = 1280;
+      glCanvas.height = 720;
+      const gl = glCanvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: false })
+              || glCanvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: false });
+
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp((x - e0) / (e1 - e0), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+      const easeInOutQuint = (t) => (t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2);
+      const easeOutBack = (t) => {
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      };
+
+      function getTimelineState(t) {
+        const intro = smoothstep(0.0, 0.58, t);
+        const coilIn = Math.pow(smoothstep(1.92, 2.68, t), 2.2);
+        const crystal = smoothstep(2.50, 2.92, t);
+        let starScale = lerp(0.72, 1.0, smoothstep(0.0, 0.62, t));
+        if (t > 1.90 && t <= 2.68) {
+          starScale = lerp(1.0, 0.68, coilIn);
+        } else if (t > 2.68) {
+          const u = clamp((t - 2.68) / 0.82, 0, 1);
+          starScale = 1.0 - Math.exp(-6.2 * u) * Math.cos(11.5 * u) * 0.32;
+        }
+
+        const whip = easeInOutQuint(clamp((t - 1.95) / 1.45, 0, 1)) * Math.PI;
+        const rotY = 0.24 * Math.sin(t * 1.35) * (1.0 - crystal)
+                   + whip
+                   + crystal * (-0.32 + 0.14 * (t - 2.7));
+        const rotX = lerp(0.15 * Math.cos(t * 1.15), -0.24 + 0.04 * Math.sin(t * 0.9), crystal);
+        const rotZ = lerp(0.05 * Math.sin(t * 0.9), 0.03 * Math.cos(t * 0.7), crystal);
+
+        const shockT = clamp((t - 2.66) / 1.18, 0, 1);
+        const shockFlash = Math.exp(-Math.pow((t - 2.70) / 0.11, 2.0));
+        const sweepT = clamp((t - 3.48) / 1.22, 0, 1);
+
+        return { intro, coilIn, crystal, starScale, rotX, rotY, rotZ, shockT, shockFlash, sweepT };
+      }
+
+      let glReady = false;
+      let glProg = null;
+      let glUniforms = {};
+
+      if (gl) {
+        const VERT_SRC = `
+          attribute vec2 a_pos;
+          void main() {
+            gl_Position = vec4(a_pos, 0.0, 1.0);
+          }
+        `;
+
+        const FRAG_SRC = `
+          precision highp float;
+
+          uniform vec2 u_res;
+          uniform float u_time;
+          uniform float u_intro;
+          uniform float u_crystal;
+          uniform float u_scale;
+          uniform vec3 u_rot;
+          uniform float u_shockT;
+          uniform float u_flash;
+          uniform float u_sweep;
+
+          mat2 rot2(float a) {
+            float c = cos(a), s = sin(a);
+            return mat2(c, -s, s, c);
+          }
+
+          float hash21(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += dot(p, p + 45.32);
+            return fract(p.x * p.y);
+          }
+
+          float vnoise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            float a = hash21(i);
+            float b = hash21(i + vec2(1.0, 0.0));
+            float c = hash21(i + vec2(0.0, 1.0));
+            float d = hash21(i + vec2(1.0, 1.0));
+            return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+          }
+
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float amp = 0.5;
+            mat2 m = mat2(0.8, -0.6, 0.6, 0.8);
+            for (int i = 0; i < 4; i++) {
+              v += amp * vnoise(p);
+              p = m * p * 2.03 + vec2(1.7, 9.2);
+              amp *= 0.5;
+            }
+            return v;
+          }
+
+          vec4 hexGrid(vec2 uv) {
+            vec2 r = vec2(1.0, 1.7320508);
+            vec2 h = r * 0.5;
+            vec2 a = mod(uv, r) - h;
+            vec2 b = mod(uv - h, r) - h;
+            vec2 gv = (dot(a, a) < dot(b, b)) ? a : b;
+            vec2 id = uv - gv;
+            vec2 ab = abs(gv);
+            float edge = 0.5 - max(ab.x, dot(ab, vec2(0.5, 0.8660254)));
+            return vec4(gv.x, gv.y, edge, length(id));
+          }
+
+          float smax(float a, float b, float k) {
+            float h = clamp(0.5 + 0.5 * (b - a) / max(k, 0.0001), 0.0, 1.0);
+            return mix(a, b, h) + k * h * (1.0 - h);
+          }
+
+          float sdGemini2D(vec2 p, float R, float cuspEps) {
+            vec2 q = sqrt(p * p + vec2(cuspEps));
+            float diff = q.x - q.y;
+            float s = sqrt(diff * diff + cuspEps * 0.5);
+            vec2 qo = vec2(0.5 * (q.x + q.y + s), 0.5 * (q.x + q.y - s));
+            float a = R * 1.055;
+            vec2 center = vec2(a, a);
+            vec2 tip = vec2(R, 0.0);
+            float rc = length(tip - center);
+            vec2 v = qo - center;
+            vec2 vt = tip - center;
+            if (v.x * vt.y - v.y * vt.x < 0.0) {
+              return length(qo - tip);
+            }
+            return rc - length(v);
+          }
+
+          vec3 rotateStarPoint(vec3 p) {
+            p.xy *= rot2(-u_rot.z);
+            p.yz *= rot2(-u_rot.x);
+            p.xz *= rot2(-u_rot.y);
+            return p;
+          }
+
+          float mapStar(vec3 p) {
+            vec3 q = rotateStarPoint(p) / max(u_scale, 0.05);
+            float cr = u_crystal;
+            float cuspEps = mix(0.0018, 0.0000002, cr * cr);
+            float bevelK = mix(0.055, 0.0014, cr);
+            float R = 0.52;
+
+            float wave = (1.0 - cr) * 0.0075 * sin(q.x * 11.0 + u_time * 3.6) * cos(q.y * 11.0 - u_time * 3.1);
+            float d2 = sdGemini2D(q.xy, R, cuspEps) - mix(0.020, 0.0008, cr) + wave;
+            float az = sqrt(q.z * q.z + cuspEps * 0.6);
+
+            float f1 = d2 * 0.64 + az * 0.768;
+            float f2 = (d2 + 0.10) * 0.401 + (az - 0.0833) * 0.916;
+            float f3 = az - mix(0.165, 0.116, cr);
+            vec2 aq = sqrt(q.xy * q.xy + vec2(cuspEps));
+            float fOct = (aq.x + aq.y) * 0.36 + az * 0.86 - mix(0.28, 0.152, cr);
+
+            float d = smax(d2, f1, bevelK * 0.5);
+            d = smax(d, f2, bevelK);
+            d = smax(d, f3, bevelK);
+            d = smax(d, fOct, bevelK);
+
+            return d * u_scale;
+          }
+
+          vec4 calcNormalAndCurv(vec3 p) {
+            float e = mix(0.0024, 0.0014, u_crystal);
+            vec2 h = vec2(e, -e);
+            float d1 = mapStar(p + h.xyy);
+            float d2 = mapStar(p + h.yyx);
+            float d3 = mapStar(p + h.yxy);
+            float d4 = mapStar(p + h.xxx);
+            vec3 n = normalize(h.xyy * d1 + h.yyx * d2 + h.yxy * d3 + h.xxx * d4);
+            float d0 = mapStar(p);
+            float curv = clamp((d1 + d2 + d3 + d4 - 4.0 * d0) / (e * 1.65), -1.0, 1.0);
+            return vec4(n, curv);
+          }
+
+          vec3 sampleCarbonEnv(vec3 R, vec3 localPos) {
+            vec3 col = vec3(0.015, 0.018, 0.026);
+            float keyBox = smoothstep(0.55, 0.92, dot(R, normalize(vec3(-0.55, 0.68, 0.48))));
+            col += vec3(1.0, 0.93, 0.82) * keyBox * 1.55;
+
+            float strip = exp(-pow((R.y - 0.38 - R.x * 0.35) / 0.085, 2.0)) * smoothstep(-0.2, 0.6, R.z);
+            col += vec3(0.92, 0.96, 1.0) * strip * 1.25;
+
+            float goldRim = smoothstep(0.45, 0.88, dot(R, normalize(vec3(0.72, -0.45, 0.52))));
+            col += vec3(0.98, 0.66, 0.22) * goldRim * 1.15;
+
+            float cyanRim = smoothstep(0.58, 0.94, dot(R, normalize(vec3(0.62, 0.64, -0.44))));
+            col += vec3(0.35, 0.78, 1.0) * cyanRim * 0.85;
+
+            if (u_sweep > 0.001 && u_sweep < 0.999) {
+              float sweepCoord = localPos.x * 0.88 - localPos.y * 0.32;
+              float sweepCenter = mix(-0.68, 0.68, u_sweep);
+              float sweepBand = exp(-pow((sweepCoord - sweepCenter) / 0.095, 2.0));
+              col += vec3(1.0, 0.88, 0.68) * sweepBand * 1.65;
+            }
+            return col;
+          }
+
+          void main() {
+            vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+            vec2 starCenter = vec2(0.0, 0.115);
+            vec2 suv = uv - starCenter;
+            float rDist = length(suv);
+
+            float shockR = pow(u_shockT, 0.56) * 1.65;
+            float shockActive = step(0.001, u_shockT) * (1.0 - smoothstep(0.88, 1.0, u_shockT));
+            float shockRing = exp(-pow((rDist - shockR) / 0.048, 2.0)) * shockActive;
+
+            float bgCrystal = (u_time < 2.66)
+              ? 0.0
+              : ((u_time > 3.82) ? 1.0 : smoothstep(shockR + 0.05, shockR - 0.08, rDist));
+
+            vec2 warpedSuv = suv * (1.0 - shockRing * 0.085);
+
+            vec2 pUv = warpedSuv * 2.4;
+            float n1 = fbm(pUv + vec2(u_time * 0.16, -u_time * 0.12));
+            float n2 = fbm(pUv * 1.6 - vec2(u_time * 0.22, u_time * 0.14) + n1 * 1.35);
+            float radialFalloff = exp(-rDist * 2.15) * (0.35 + 0.65 * u_intro);
+
+            vec3 argonBg = vec3(0.016, 0.020, 0.042);
+            argonBg += vec3(0.24, 0.12, 0.58) * n1 * radialFalloff * 1.45;
+            argonBg += vec3(0.10, 0.48, 0.88) * n2 * exp(-rDist * 1.85) * (0.3 + 0.7 * u_intro);
+            float aurora = smoothstep(0.42, 0.78, n2) * exp(-rDist * 1.55);
+            argonBg += vec3(0.55, 0.36, 0.96) * aurora * 0.42;
+
+            vec3 carbonBg = vec3(0.020, 0.023, 0.032);
+            vec2 hexUv = warpedSuv * (9.5 + 3.2 * dot(warpedSuv, warpedSuv));
+            hexUv.y += u_time * 0.06;
+            vec4 hc = hexGrid(hexUv);
+            float bondLine = smoothstep(0.048, 0.008, hc.z);
+            float tileShade = clamp(0.5 + hc.x * 0.45 - hc.y * 0.55, 0.0, 1.0);
+            float hexVig = exp(-rDist * 1.45);
+            carbonBg += vec3(0.024, 0.028, 0.040) * tileShade * hexVig;
+
+            float latticeWave = 0.5 + 0.5 * sin(hc.w * 0.85 - u_time * 2.8);
+            vec3 bondColor = mix(vec3(0.14, 0.18, 0.26), vec3(0.95, 0.64, 0.20), pow(latticeWave, 4.0) * 0.65);
+            carbonBg += bondColor * bondLine * hexVig * 0.52;
+            carbonBg += vec3(0.11, 0.08, 0.05) * exp(-rDist * 2.8);
+
+            vec3 col = mix(argonBg, carbonBg, bgCrystal);
+
+            vec3 ro = vec3(0.0, 0.0, 3.15);
+            vec3 rd = normalize(vec3(suv, -1.65));
+
+            float b = dot(ro, rd);
+            float c = dot(ro, ro) - 0.72 * 0.72;
+            float disc = b * b - c;
+
+            float minDist = 99.0;
+            bool hit = false;
+            float tHit = 0.0;
+
+            if (disc > 0.0) {
+              float sq = sqrt(disc);
+              float tStart = max(0.0, -b - sq);
+              float tEnd = -b + sq;
+              float tRay = tStart;
+              for (int i = 0; i < 48; i++) {
+                vec3 pos = ro + rd * tRay;
+                float d = mapStar(pos);
+                minDist = min(minDist, d);
+                if (d < 0.0008) {
+                  hit = true;
+                  tHit = tRay;
+                  break;
+                }
+                tRay += d * 0.88;
+                if (tRay > tEnd) break;
+              }
+            } else {
+              minDist = length(ro - rd * b) - 0.42 * u_scale;
+            }
+
+            float argonHalo = exp(-max(minDist, 0.0) * 9.5) * (0.35 + 0.65 * u_intro);
+            float argonCoreGlow = exp(-max(minDist, 0.0) * 26.0) * (0.4 + 0.6 * u_intro);
+            vec3 haloArgonCol = vec3(0.32, 0.52, 1.0) * argonHalo * 0.55
+                              + vec3(0.68, 0.42, 1.0) * argonCoreGlow * 0.65;
+
+            float carbonHalo = exp(-max(minDist, 0.0) * 18.0);
+            vec3 haloCarbonCol = (vec3(0.95, 0.72, 0.36) * 0.22 + vec3(0.55, 0.75, 1.0) * 0.16) * carbonHalo;
+
+            col += mix(haloArgonCol, haloCarbonCol, u_crystal);
+
+            if (hit) {
+              vec3 pos = ro + rd * tHit;
+              vec4 nc = calcNormalAndCurv(pos);
+              vec3 N = nc.xyz;
+              float curv = nc.w;
+              vec3 V = -rd;
+              vec3 R = reflect(-V, N);
+              float fresnel = pow(clamp(1.0 - max(dot(N, V), 0.0), 0.0, 1.0), 2.8);
+
+              vec3 localP = rotateStarPoint(pos) / max(u_scale, 0.05);
+              float centerDist = length(localP.xy);
+
+              vec3 argonSurf = mix(vec3(0.20, 0.36, 0.92), vec3(0.58, 0.28, 0.96), clamp(N.x * 0.5 + 0.5, 0.0, 1.0));
+              float coreHot = exp(-centerDist * 4.2);
+              argonSurf += vec3(0.65, 0.85, 1.0) * coreHot * 0.95;
+              float internalSwirl = vnoise(localP.xy * 7.5 + N.xy * 1.8 + vec2(u_time * 1.4, -u_time * 1.1));
+              argonSurf += vec3(0.38, 0.78, 1.0) * internalSwirl * 0.45;
+              float specArgon = pow(max(dot(R, normalize(vec3(-0.45, 0.65, 0.60))), 0.0), 28.0);
+              argonSurf += vec3(0.92, 0.96, 1.0) * specArgon * 0.95;
+              argonSurf += mix(vec3(0.30, 0.82, 1.0), vec3(0.82, 0.48, 1.0), 0.5 + 0.5 * N.y) * fresnel * 1.45;
+
+              vec4 microHex = hexGrid(localP.xy * 26.0);
+              float weave = smoothstep(0.18, 0.02, microHex.z);
+              float creaseAO = 1.0 - 0.35 * clamp(-curv, 0.0, 1.0);
+              vec3 carbonBase = mix(vec3(0.030, 0.034, 0.046), vec3(0.068, 0.074, 0.095), weave) * creaseAO;
+
+              vec3 envRefl = sampleCarbonEnv(R, localP);
+              float reflWeight = 0.26 + 0.74 * fresnel;
+              float ridge = smoothstep(0.08, 0.75, curv);
+              vec3 dispersion = mix(vec3(1.0, 0.76, 0.34), vec3(0.52, 0.86, 1.0), clamp(N.x * 0.8 + 0.5, 0.0, 1.0));
+
+              vec3 carbonSurf = carbonBase
+                              + envRefl * reflWeight
+                              + dispersion * ridge * 0.82
+                              + vec3(0.96, 0.88, 0.76) * fresnel * 0.55;
+
+              vec3 starCol = mix(argonSurf, carbonSurf, u_crystal);
+              starCol += vec3(0.95, 0.90, 1.0) * u_flash * 0.85;
+              col = starCol;
+            }
+
+            vec3 ringCol = mix(vec3(0.52, 0.76, 1.0), vec3(1.0, 0.78, 0.38), clamp(u_shockT * 1.4, 0.0, 1.0));
+            col += ringCol * shockRing * 0.85;
+            col += vec3(0.92, 0.95, 1.0) * u_flash * exp(-rDist * 2.4) * 0.65;
+
+            float vig = 1.0 - 0.28 * dot(uv, uv);
+            col *= clamp(vig, 0.0, 1.0);
+            col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+            col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `;
+
+        function compileShader(type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+            console.error('Shader compile error:', gl.getShaderInfoLog(s));
+            gl.deleteShader(s);
+            return null;
+          }
+          return s;
+        }
+
+        const vs = compileShader(gl.VERTEX_SHADER, VERT_SRC);
+        const fs = compileShader(gl.FRAGMENT_SHADER, FRAG_SRC);
+        if (vs && fs) {
+          glProg = gl.createProgram();
+          gl.attachShader(glProg, vs);
+          gl.attachShader(glProg, fs);
+          gl.linkProgram(glProg);
+          if (gl.getProgramParameter(glProg, gl.LINK_STATUS)) {
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(
+              gl.ARRAY_BUFFER,
+              new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+              gl.STATIC_DRAW
+            );
+            const loc = gl.getAttribLocation(glProg, 'a_pos');
+            gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+            glUniforms = {
+              res: gl.getUniformLocation(glProg, 'u_res'),
+              time: gl.getUniformLocation(glProg, 'u_time'),
+              intro: gl.getUniformLocation(glProg, 'u_intro'),
+              crystal: gl.getUniformLocation(glProg, 'u_crystal'),
+              scale: gl.getUniformLocation(glProg, 'u_scale'),
+              rot: gl.getUniformLocation(glProg, 'u_rot'),
+              shockT: gl.getUniformLocation(glProg, 'u_shockT'),
+              flash: gl.getUniformLocation(glProg, 'u_flash'),
+              sweep: gl.getUniformLocation(glProg, 'u_sweep'),
+            };
+            glReady = true;
+          }
+        }
+      }
+
+      const ORBITAL_NODES = [];
+      const shellCounts = [2, 8, 8];
+      const shellRadii = [0.24, 0.36, 0.46];
+      const shellTilts = [
+        { rx: 0.92, ry: 0.35, speed: 2.3 },
+        { rx: -0.68, ry: 0.72, speed: -1.65 },
+        { rx: 0.42, ry: -0.95, speed: 1.35 },
+      ];
+
+      let nodeIdx = 0;
+      for (let s = 0; s < 3; s++) {
+        const count = shellCounts[s];
+        for (let k = 0; k < count; k++) {
+          const isCarbonSurvivor = nodeIdx < 6;
+          const hexIdx = nodeIdx % 6;
+          const burstAngle = (nodeIdx / 18) * Math.PI * 2 + (nodeIdx % 3) * 0.27;
+          ORBITAL_NODES.push({
+            id: nodeIdx,
+            shell: s,
+            baseAngle: (k / count) * Math.PI * 2 + s * 0.7,
+            radius: shellRadii[s],
+            tiltX: shellTilts[s].rx,
+            tiltY: shellTilts[s].ry,
+            speed: shellTilts[s].speed,
+            isCarbonSurvivor,
+            hexAngle: (hexIdx / 6) * Math.PI * 2,
+            burstDirX: Math.cos(burstAngle) * (0.85 + (nodeIdx % 4) * 0.16),
+            burstDirY: Math.sin(burstAngle) * (0.75 + ((nodeIdx + 1) % 3) * 0.18),
+            burstDirZ: ((nodeIdx % 5) - 2) * 0.22,
+          });
+          nodeIdx++;
+        }
+      }
+
+      const AMBIENT_MOTES = Array.from({ length: 42 }, (_, i) => ({
+        seedX: ((i * 73 + 19) % 100) / 100 - 0.5,
+        seedY: ((i * 41 + 7) % 100) / 100 - 0.5,
+        freq: 0.6 + (i % 7) * 0.18,
+        phase: i * 1.37,
+        size: 1.2 + (i % 4) * 0.65,
+      }));
+
+      function rotate3D(x, y, z, rx, ry, rz) {
+        let y1 = y * Math.cos(rx) - z * Math.sin(rx);
+        let z1 = y * Math.sin(rx) + z * Math.cos(rx);
+        let x2 = x * Math.cos(ry) + z1 * Math.sin(ry);
+        let z2 = -x * Math.sin(ry) + z1 * Math.cos(ry);
+        let x3 = x2 * Math.cos(rz) - y1 * Math.sin(rz);
+        let y3 = x2 * Math.sin(rz) + y1 * Math.cos(rz);
+        return { x: x3, y: y3, z: z2 };
+      }
+
+      function project3DToCanvas(p3) {
+        const camZ = 3.15 - p3.z;
+        const persp = 1.65 / Math.max(camZ, 0.4);
+        const uvX = p3.x * persp;
+        const uvY = p3.y * persp + 0.115;
+        return {
+          x: W * 0.5 + uvX * H,
+          y: H * (0.5 - uvY),
+          scale: persp,
+          z: p3.z,
+        };
+      }
+
+      function isOccludedByStar(px, py, z3, starScale) {
+        if (z3 >= -0.02) return false;
+        const sx = (px - W * 0.5) / (H * 0.52 * starScale);
+        const sy = (H * (0.5 - 0.115) - py) / (H * 0.52 * starScale);
+        const astroid = Math.pow(Math.abs(sx), 0.62) + Math.pow(Math.abs(sy), 0.62);
+        return astroid < 0.62;
+      }
+
+      function drawAtomicSystem(t, state) {
+        const centerPxX = W * 0.5;
+        const centerPxY = H * (0.5 - 0.115);
+
+        for (let i = 0; i < AMBIENT_MOTES.length; i++) {
+          const m = AMBIENT_MOTES[i];
+          const driftX = m.seedX * W * 0.92 + Math.sin(t * m.freq + m.phase) * 28;
+          const driftY = m.seedY * H * 0.84 - t * 14 * (state.crystal > 0.5 ? 0.5 : 1.0) + Math.cos(t * m.freq * 0.8 + m.phase) * 18;
+          const px = ((W * 0.5 + driftX) % W + W) % W;
+          const py = ((H * 0.46 + driftY) % H + H) % H;
+          const twinkle = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * 3.4 + m.phase), 2);
+          const alpha = twinkle * state.intro * 0.48;
+
+          ctx.fillStyle = state.crystal < 0.5
+            ? `rgba(148, 185, 255, ${alpha.toFixed(3)})`
+            : `rgba(251, 215, 148, ${(alpha * 0.85).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, m.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (t < 2.76) {
+          const ringAlpha = state.intro * (1.0 - smoothstep(2.42, 2.74, t)) * 0.26;
+          if (ringAlpha > 0.005) {
+            ctx.lineWidth = 1.5;
+            for (let s = 0; s < 3; s++) {
+              const r = shellRadii[s] * lerp(1.0, 0.36, state.coilIn);
+              const spinBoost = state.coilIn * 3.8 * (s % 2 === 0 ? 1 : -1);
+              const tiltX = shellTilts[s].rx + t * 0.22 + spinBoost * 0.35;
+              const tiltY = shellTilts[s].ry - t * 0.18;
+
+              ctx.strokeStyle = s === 1
+                ? `rgba(168, 118, 255, ${ringAlpha.toFixed(3)})`
+                : `rgba(86, 188, 255, ${ringAlpha.toFixed(3)})`;
+              ctx.beginPath();
+              for (let j = 0; j <= 64; j++) {
+                const ang = (j / 64) * Math.PI * 2;
+                const p3 = rotate3D(Math.cos(ang) * r, Math.sin(ang) * r, 0, tiltX, tiltY, 0);
+                const pt = project3DToCanvas(p3);
+                if (j === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+              }
+              ctx.stroke();
+            }
+          }
+        }
+
+        const carbonPts = [];
+        for (let i = 0; i < ORBITAL_NODES.length; i++) {
+          const node = ORBITAL_NODES[i];
+          const accel = state.coilIn * 6.5 * (node.shell % 2 === 0 ? 1 : -1);
+          const ang = node.baseAngle + t * node.speed + accel;
+          const rArgon = node.radius * lerp(1.0, 0.18, state.coilIn);
+          const argon3D = rotate3D(
+            Math.cos(ang) * rArgon,
+            Math.sin(ang) * rArgon,
+            0,
+            node.tiltX + t * 0.22,
+            node.tiltY - t * 0.18,
+            0
+          );
+
+          if (node.isCarbonSurvivor) {
+            const lockT = smoothstep(2.64, 3.28, t);
+            const springR = t > 2.66
+              ? 0.43 * (1.0 + Math.exp(-6.5 * Math.max(0, t - 2.68)) * Math.cos(13.0 * (t - 2.68)) * 0.22)
+              : 0.43;
+            const hexSpin = node.hexAngle + (t - 2.7) * 0.24;
+            const carbon3D = rotate3D(
+              Math.cos(hexSpin) * springR,
+              Math.sin(hexSpin) * springR,
+              0,
+              -0.52 + 0.05 * Math.sin(t * 0.9),
+              0.24 * Math.cos(t * 0.65),
+              0.08
+            );
+
+            const p3 = {
+              x: lerp(argon3D.x, carbon3D.x, easeInOutQuint(lockT)),
+              y: lerp(argon3D.y, carbon3D.y, easeInOutQuint(lockT)),
+              z: lerp(argon3D.z, carbon3D.z, easeInOutQuint(lockT)),
+            };
+            carbonPts.push({ proj: project3DToCanvas(p3), p3, lockT });
+          } else if (t < 3.65) {
+            let p3 = argon3D;
+            let alpha = state.intro * 0.92;
+            let radiusPx = 3.4;
+
+            if (t >= 2.66) {
+              const dt = t - 2.66;
+              const burstDist = Math.pow(dt, 0.62) * 0.95;
+              p3 = {
+                x: argon3D.x + node.burstDirX * burstDist,
+                y: argon3D.y + node.burstDirY * burstDist,
+                z: argon3D.z + node.burstDirZ * burstDist,
+              };
+              alpha = Math.max(0, 1.0 - dt / 0.92);
+              radiusPx = lerp(4.2, 1.2, clamp(dt / 0.92, 0, 1));
+            }
+
+            const proj = project3DToCanvas(p3);
+            if (!isOccludedByStar(proj.x, proj.y, p3.z, state.starScale) && alpha > 0.01) {
+              if (t >= 2.66) {
+                const prevDist = Math.pow(Math.max(0, t - 2.70), 0.62) * 0.95;
+                const prevProj = project3DToCanvas({
+                  x: argon3D.x + node.burstDirX * prevDist,
+                  y: argon3D.y + node.burstDirY * prevDist,
+                  z: argon3D.z + node.burstDirZ * prevDist,
+                });
+                ctx.strokeStyle = `rgba(251, 206, 128, ${(alpha * 0.7).toFixed(3)})`;
+                ctx.lineWidth = 2.0;
+                ctx.beginPath();
+                ctx.moveTo(prevProj.x, prevProj.y);
+                ctx.lineTo(proj.x, proj.y);
+                ctx.stroke();
+              }
+
+              const glowGrad = ctx.createRadialGradient(proj.x, proj.y, 0, proj.x, proj.y, radiusPx * 3.8);
+              const isBurst = t >= 2.66;
+              glowGrad.addColorStop(0, isBurst ? `rgba(255, 248, 225, ${alpha.toFixed(3)})` : `rgba(224, 242, 255, ${alpha.toFixed(3)})`);
+              glowGrad.addColorStop(0.35, isBurst ? `rgba(245, 168, 66, ${(alpha * 0.7).toFixed(3)})` : `rgba(96, 175, 255, ${(alpha * 0.65).toFixed(3)})`);
+              glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = glowGrad;
+              ctx.beginPath();
+              ctx.arc(proj.x, proj.y, radiusPx * 3.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        if (t > 2.68 && carbonPts.length === 6) {
+          const bondAlpha = smoothstep(2.74, 3.25, t) * 0.55;
+          ctx.lineWidth = 1.6;
+          for (let i = 0; i < 6; i++) {
+            const a = carbonPts[i];
+            const b = carbonPts[(i + 1) % 6];
+            const depthFade = (a.p3.z + b.p3.z) * 0.5 < -0.05 ? 0.28 : 0.88;
+            ctx.strokeStyle = `rgba(245, 188, 98, ${(bondAlpha * depthFade).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.proj.x, a.proj.y);
+            ctx.lineTo(b.proj.x, b.proj.y);
+            ctx.stroke();
+
+            ctx.strokeStyle = `rgba(226, 232, 240, ${(bondAlpha * depthFade * 0.24).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.proj.x, a.proj.y);
+            ctx.lineTo(lerp(a.proj.x, centerPxX, 0.34), lerp(a.proj.y, centerPxY, 0.34));
+            ctx.stroke();
+          }
+        }
+
+        for (let i = 0; i < carbonPts.length; i++) {
+          const { proj, p3, lockT } = carbonPts[i];
+          if (isOccludedByStar(proj.x, proj.y, p3.z, state.starScale)) continue;
+          const depthScale = clamp(proj.scale * 1.6, 0.72, 1.35);
+          const alpha = state.intro * (p3.z < -0.08 ? 0.52 : 0.98);
+
+          if (lockT < 0.55) {
+            const rPx = 4.0 * depthScale;
+            const g = ctx.createRadialGradient(proj.x, proj.y, 0, proj.x, proj.y, rPx * 3.6);
+            g.addColorStop(0, `rgba(240, 246, 255, ${alpha.toFixed(3)})`);
+            g.addColorStop(0.38, `rgba(148, 112, 255, ${(alpha * 0.75).toFixed(3)})`);
+            g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(proj.x, proj.y, rPx * 3.6, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const dSize = 5.4 * depthScale;
+            ctx.save();
+            ctx.translate(proj.x, proj.y);
+            ctx.rotate(Math.PI * 0.25);
+            ctx.fillStyle = `rgba(255, 244, 218, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(245, 166, 35, ${(alpha * 0.9).toFixed(3)})`;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.rect(-dSize * 0.55, -dSize * 0.55, dSize * 1.1, dSize * 1.1);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+
+      const TITLE_FONT = '600 76px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const SUB_FONT = '500 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+      let layoutCache = null;
+      function getTitleLayout() {
+        if (layoutCache) return layoutCache;
+        tctx.font = TITLE_FONT;
+        const prefix = 'Gemini 4 ';
+        const argonChars = ['A', 'r', 'g', 'o', 'n'];
+        const carbonChars = ['C', 'a', 'r', 'b', 'o', 'n'];
+
+        const prefixW = tctx.measureText(prefix).width;
+        const argonW = tctx.measureText('Argon').width;
+        const carbonW = tctx.measureText('Carbon').width;
+
+        const center = textCanvas.width * 0.5;
+        const startArgon = center - (prefixW + argonW) * 0.5;
+        const startCarbon = center - (prefixW + carbonW) * 0.5;
+
+        const argonPos = [];
+        let accA = startArgon + prefixW;
+        for (let i = 0; i < argonChars.length; i++) {
+          argonPos.push(accA);
+          accA += tctx.measureText(argonChars[i]).width;
+        }
+
+        const carbonPos = [];
+        let accC = startCarbon + prefixW;
+        for (let i = 0; i < carbonChars.length; i++) {
+          carbonPos.push(accC);
+          accC += tctx.measureText(carbonChars[i]).width;
+        }
+
+        layoutCache = { prefix, prefixW, startArgon, startCarbon, argonChars, carbonChars, argonPos, carbonPos };
+        return layoutCache;
+      }
+
+      function drawTypographyAndHUD(t, state) {
+        const layout = getTitleLayout();
+        const tw = textCanvas.width;
+        const th = textCanvas.height;
+        tctx.clearRect(0, 0, tw, th);
+        tctx.font = TITLE_FONT;
+        tctx.textBaseline = 'alphabetic';
+
+        const baselineY = 148;
+        const titleIntro = smoothstep(0.08, 0.72, t);
+        const shiftT = easeInOutQuint(clamp((t - 2.28) / 0.86, 0, 1));
+
+        const prefixX = lerp(layout.startArgon, layout.startCarbon, shiftT);
+        tctx.save();
+        tctx.globalAlpha = titleIntro;
+        tctx.fillStyle = '#f8fafc';
+        tctx.fillText(layout.prefix, prefixX, baselineY);
+        tctx.restore();
+
+        const tierStartX = lerp(layout.argonPos[0], layout.carbonPos[0], shiftT);
+        const tierEndX = lerp(layout.argonPos[4] + 46, layout.carbonPos[5] + 46, shiftT);
+
+        const tierGrad = tctx.createLinearGradient(tierStartX, baselineY - 64, tierEndX, baselineY + 8);
+        const cMix = state.crystal;
+        const mixRgb = (r1, g1, b1, r2, g2, b2, u) =>
+          `rgb(${Math.round(lerp(r1, r2, u))}, ${Math.round(lerp(g1, g2, u))}, ${Math.round(lerp(b1, b2, u))})`;
+        tierGrad.addColorStop(0, mixRgb(125, 211, 252, 248, 250, 252, cMix));
+        tierGrad.addColorStop(0.5, mixRgb(167, 139, 250, 252, 211, 77, cMix));
+        tierGrad.addColorStop(1, mixRgb(192, 132, 252, 245, 158, 11, cMix));
+
+        function drawMappedGlyph(fromChar, toChar, x0, x1, delay, flipMorph) {
+          const localU = clamp((t - (2.30 + delay)) / 0.76, 0, 1);
+          const eased = easeInOutQuint(localU);
+          const x = lerp(x0, x1, eased);
+
+          let glyph = localU < 0.5 ? fromChar : toChar;
+          let scaleX = 1.0;
+          let yOff = 0;
+
+          if (flipMorph) {
+            scaleX = Math.max(0.06, Math.abs(Math.cos(localU * Math.PI)));
+            yOff = -Math.sin(localU * Math.PI) * 5.0;
+          } else {
+            glyph = fromChar;
+          }
+
+          const charW = tctx.measureText(glyph).width;
+          tctx.save();
+          tctx.globalAlpha = titleIntro;
+          tctx.translate(x + charW * 0.5, baselineY + yOff);
+          tctx.scale(scaleX, 1.0);
+          tctx.fillStyle = tierGrad;
+          tctx.fillText(glyph, -charW * 0.5, 0);
+          tctx.restore();
+        }
+
+        if (t > 2.52) {
+          const cProgress = clamp((t - 2.54) / 0.58, 0, 1);
+          const cEase = easeOutBack(cProgress);
+          const cChar = 'C';
+          const cW = tctx.measureText(cChar).width;
+          const cx = layout.carbonPos[0] - (1.0 - clamp(cProgress * 1.2, 0, 1)) * 22;
+
+          tctx.save();
+          tctx.globalAlpha = smoothstep(0.0, 0.35, cProgress);
+          tctx.translate(cx + cW * 0.5, baselineY);
+          tctx.scale(lerp(0.35, 1.0, cEase), lerp(0.75, 1.0, clamp(cProgress * 1.3, 0, 1)));
+          tctx.fillStyle = tierGrad;
+          tctx.fillText(cChar, -cW * 0.5, 0);
+          tctx.restore();
+        }
+
+        drawMappedGlyph('A', 'a', layout.argonPos[0], layout.carbonPos[1], 0.00, true);
+        drawMappedGlyph('r', 'r', layout.argonPos[1], layout.carbonPos[2], 0.03, false);
+        drawMappedGlyph('g', 'b', layout.argonPos[2], layout.carbonPos[3], 0.06, true);
+        drawMappedGlyph('o', 'o', layout.argonPos[3], layout.carbonPos[4], 0.08, false);
+        drawMappedGlyph('n', 'n', layout.argonPos[4], layout.carbonPos[5], 0.10, false);
+
+        if (state.sweepT > 0.001 && state.sweepT < 0.999) {
+          const sweepX = lerp(layout.startCarbon - 120, layout.carbonPos[5] + 160, state.sweepT);
+          tctx.save();
+          tctx.globalCompositeOperation = 'source-atop';
+          const sheen = tctx.createLinearGradient(sweepX - 95, 60, sweepX + 95, 170);
+          sheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          sheen.addColorStop(0.5, 'rgba(255, 250, 235, 0.82)');
+          sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          tctx.fillStyle = sheen;
+          tctx.fillRect(0, 0, tw, th);
+          tctx.restore();
+        }
+
+        const destX = (W - tw) * 0.5;
+        const destY = 852 - baselineY + (1.0 - titleIntro) * 18;
+
+        ctx.save();
+        if (state.crystal < 0.65) {
+          ctx.shadowColor = 'rgba(139, 92, 246, 0.42)';
+          ctx.shadowBlur = 22 * (1.0 - state.crystal * 0.7);
+        } else {
+          ctx.shadowColor = 'rgba(245, 158, 11, 0.24)';
+          ctx.shadowBlur = 14;
+        }
+        ctx.drawImage(textCanvas, destX, destY);
+        ctx.restore();
+
+        if (t > 2.52 && t < 3.18) {
+          const flareAlpha = Math.sin(clamp((t - 2.54) / 0.58, 0, 1) * Math.PI);
+          const flareX = destX + layout.carbonPos[0] + 24;
+          const flareY = 826;
+          ctx.save();
+          ctx.globalAlpha = flareAlpha * 0.85;
+          const fg = ctx.createRadialGradient(flareX, flareY, 0, flareX, flareY, 54);
+          fg.addColorStop(0, 'rgba(255, 252, 240, 1)');
+          fg.addColorStop(0.35, 'rgba(251, 191, 36, 0.6)');
+          fg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(flareX, flareY, 54, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255, 248, 225, 0.75)';
+          ctx.fillRect(flareX - 68 * flareAlpha, flareY - 1, 136 * flareAlpha, 2);
+          ctx.restore();
+        }
+
+        const strArgon = '18 · Ar · IONIZED NOBLE PLASMA';
+        const strCarbon = '06 · C  · CRYSTALLINE DIAMOND LATTICE';
+        const glyphs = '0123456789ABCDEF·◊◈';
+        const decodeP = clamp((t - 2.45) / 0.62, 0, 1);
+
+        let subText = strArgon;
+        if (decodeP > 0 && decodeP < 1) {
+          const maxLen = Math.round(lerp(strArgon.length, strCarbon.length, decodeP));
+          let out = '';
+          for (let i = 0; i < maxLen; i++) {
+            const charThreshold = i / maxLen;
+            if (decodeP > charThreshold + 0.22) out += strCarbon[i] || ' ';
+            else if (decodeP < charThreshold - 0.15) out += strArgon[i] || ' ';
+            else out += glyphs[Math.floor((t * 42 + i * 7) % glyphs.length)];
+          }
+          subText = out;
+        } else if (decodeP >= 1) {
+          subText = strCarbon;
+        }
+
+        ctx.save();
+        ctx.font = SUB_FONT;
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '4px';
+        const subAlpha = smoothstep(0.22, 0.88, t) * 0.68;
+        ctx.fillStyle = state.crystal < 0.5
+          ? `rgba(186, 212, 255, ${subAlpha.toFixed(3)})`
+          : `rgba(226, 214, 192, ${subAlpha.toFixed(3)})`;
+        ctx.fillText(subText, W * 0.5, 922);
+        ctx.restore();
+
+        const frameAlpha = smoothstep(0.15, 0.8, t) * 0.18;
+        ctx.strokeStyle = state.crystal < 0.5
+          ? `rgba(147, 197, 253, ${frameAlpha.toFixed(3)})`
+          : `rgba(251, 191, 36, ${frameAlpha.toFixed(3)})`;
+        ctx.lineWidth = 1.5;
+        const m = 44;
+        const L = 18;
+        ctx.beginPath();
+        ctx.moveTo(m, m + L); ctx.lineTo(m, m); ctx.lineTo(m + L, m);
+        ctx.moveTo(W - m - L, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + L);
+        ctx.moveTo(m, H - m - L); ctx.lineTo(m, H - m); ctx.lineTo(m + L, H - m);
+        ctx.moveTo(W - m - L, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - L);
+        ctx.stroke();
+      }
+
+      function drawFallback2DBackdropAndStar(t, state) {
+        ctx.fillStyle = state.crystal < 0.5 ? '#060814' : '#08090e';
+        ctx.fillRect(0, 0, W, H);
+        const cx = W * 0.5;
+        const cy = H * (0.5 - 0.115);
+        const r = 240 * state.starScale;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(r * 0.18, -r * 0.18, r, 0);
+        ctx.quadraticCurveTo(r * 0.18, r * 0.18, 0, r);
+        ctx.quadraticCurveTo(-r * 0.18, r * 0.18, -r, 0);
+        ctx.quadraticCurveTo(-r * 0.18, -r * 0.18, 0, -r);
+        ctx.closePath();
+        ctx.fillStyle = state.crystal < 0.5 ? '#818cf8' : '#1e293b';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = state.crystal < 0.5 ? '#c4b5fd' : '#fbbf24';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      let currentTime = 0;
+      let isPlaying = true;
+      let isLooping = true;
+      let isScrubbing = false;
+      let isExporting = false;
+      let lastRafTs = null;
+
+      function renderFrame(t) {
+        const clampedT = clamp(t, 0, DURATION);
+        const state = getTimelineState(clampedT);
+
+        if (glReady) {
+          gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+          gl.useProgram(glProg);
+          gl.uniform2f(glUniforms.res, glCanvas.width, glCanvas.height);
+          gl.uniform1f(glUniforms.time, clampedT);
+          gl.uniform1f(glUniforms.intro, state.intro);
+          gl.uniform1f(glUniforms.crystal, state.crystal);
+          gl.uniform1f(glUniforms.scale, state.starScale);
+          gl.uniform3f(glUniforms.rot, state.rotX, state.rotY, state.rotZ);
+          gl.uniform1f(glUniforms.shockT, state.shockT);
+          gl.uniform1f(glUniforms.flash, state.shockFlash);
+          gl.uniform1f(glUniforms.sweep, state.sweepT);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+          ctx.drawImage(glCanvas, 0, 0, W, H);
+        } else {
+          drawFallback2DBackdropAndStar(clampedT, state);
+        }
+
+        drawAtomicSystem(clampedT, state);
+        drawTypographyAndHUD(clampedT, state);
+
+        if (isLooping && !isExporting && clampedT > DURATION - 0.18) {
+          const fade = smoothstep(DURATION - 0.18, DURATION, clampedT) * 0.35;
+          ctx.fillStyle = `rgba(5, 6, 11, ${fade.toFixed(3)})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+      }
+
+      let audioCtx = null;
+      let soundEnabled = false;
+      let activeAudioNodes = [];
+
+      function stopScheduledAudio() {
+        for (const node of activeAudioNodes) {
+          try { node.stop(); } catch (_) {}
+          try { node.disconnect(); } catch (_) {}
+        }
+        activeAudioNodes = [];
+      }
+
+      function triggerProceduralSoundscape(offsetSec) {
+        if (!soundEnabled || offsetSec >= DURATION - 0.05) return;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        stopScheduledAudio();
+
+        const now = audioCtx.currentTime;
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.18, now);
+        masterGain.connect(audioCtx.destination);
+
+        if (offsetSec < 2.7) {
+          const freqs = [174.61, 261.63, 329.63, 392.00];
+          const durRemain = 2.72 - offsetSec;
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(f, now);
+            const riseStart = Math.max(0, 1.95 - offsetSec);
+            osc.frequency.setValueAtTime(f, now + riseStart);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.35, now + durRemain);
+
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.14 / freqs.length, now + Math.min(0.25, durRemain * 0.4));
+            g.gain.exponentialRampToValueAtTime(0.001, now + durRemain);
+
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + durRemain + 0.02);
+            activeAudioNodes.push(osc);
+          });
+        }
+
+        if (offsetSec <= 2.75) {
+          const hitDelay = Math.max(0, 2.68 - offsetSec);
+          const hitTime = now + hitDelay;
+
+          const subOsc = audioCtx.createOscillator();
+          const subGain = audioCtx.createGain();
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(135, hitTime);
+          subOsc.frequency.exponentialRampToValueAtTime(42, hitTime + 0.65);
+          subGain.gain.setValueAtTime(0.001, hitTime);
+          subGain.gain.linearRampToValueAtTime(0.55, hitTime + 0.015);
+          subGain.gain.exponentialRampToValueAtTime(0.001, hitTime + 1.15);
+          subOsc.connect(subGain);
+          subGain.connect(masterGain);
+          subOsc.start(hitTime);
+          subOsc.stop(hitTime + 1.2);
+          activeAudioNodes.push(subOsc);
+
+          const crystalFreqs = [293.66, 440.0, 659.25, 880.0, 1318.5];
+          crystalFreqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, hitTime);
+            g.gain.setValueAtTime(0.001, hitTime);
+            g.gain.linearRampToValueAtTime(0.22 / (idx + 1.4), hitTime + 0.02 + idx * 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0008, hitTime + 3.1);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(hitTime);
+            osc.stop(hitTime + 3.15);
+            activeAudioNodes.push(osc);
+          });
+        }
+      }
+
+      function updateUI() {
+        scrubber.value = currentTime.toFixed(3);
+        timeLabel.textContent = `${currentTime.toFixed(2)}s / 6.0s`;
+
+        const pct = (currentTime / DURATION) * 100;
+        const accent = currentTime < 2.68 ? '#818cf8' : '#f59e0b';
+        scrubber.style.background = `linear-gradient(to right, ${accent} ${pct}%, rgba(148,163,184,0.25) ${pct}%)`;
+        scrubber.classList.toggle('carbon-mode', currentTime >= 2.68);
+
+        playIcon.classList.toggle('hidden', isPlaying);
+        pauseIcon.classList.toggle('hidden', !isPlaying);
+        replayOverlay.classList.toggle('visible', !isPlaying && currentTime >= DURATION - 0.02);
+
+        loopBtn.classList.toggle('muted', !isLooping);
+        loopStateLabel.textContent = isLooping ? 'Loop On' : 'Once';
+
+        soundOffIcon.classList.toggle('hidden', soundEnabled);
+        soundOnIcon.classList.toggle('hidden', !soundEnabled);
+      }
+
+      function setPlaying(nextPlaying, restartIfEnded = true) {
+        if (nextPlaying && restartIfEnded && currentTime >= DURATION - 0.02) {
+          currentTime = 0;
+        }
+        isPlaying = nextPlaying;
+        lastRafTs = null;
+        if (isPlaying) triggerProceduralSoundscape(currentTime);
+        else stopScheduledAudio();
+        updateUI();
+      }
+
+      function tick(ts) {
+        if (isPlaying && !isScrubbing) {
+          if (lastRafTs !== null) {
+            const dt = Math.min((ts - lastRafTs) / 1000, 0.1);
+            currentTime += dt;
+            if (currentTime >= DURATION) {
+              if (isExporting) {
+                currentTime = DURATION;
+                isPlaying = false;
+              } else if (isLooping) {
+                currentTime = currentTime % DURATION;
+                triggerProceduralSoundscape(currentTime);
+              } else {
+                currentTime = DURATION;
+                isPlaying = false;
+                stopScheduledAudio();
+              }
+            }
+          }
+          lastRafTs = ts;
+          renderFrame(currentTime);
+          updateUI();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      playPauseBtn.addEventListener('click', () => setPlaying(!isPlaying));
+      stageContainer.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        setPlaying(!isPlaying);
+      });
+      replayOverlay.addEventListener('click', () => {
+        currentTime = 0;
+        setPlaying(true, false);
+      });
+
+      scrubber.addEventListener('pointerdown', () => {
+        isScrubbing = true;
+        stopScheduledAudio();
+      });
+      scrubber.addEventListener('input', () => {
+        currentTime = parseFloat(scrubber.value);
+        renderFrame(currentTime);
+        updateUI();
+      });
+      window.addEventListener('pointerup', () => {
+        if (!isScrubbing) return;
+        isScrubbing = false;
+        lastRafTs = null;
+        if (isPlaying) triggerProceduralSoundscape(currentTime);
+      });
+
+      loopBtn.addEventListener('click', () => {
+        isLooping = !isLooping;
+        updateUI();
+      });
+
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        if (soundEnabled && isPlaying) triggerProceduralSoundscape(currentTime);
+        else stopScheduledAudio();
+        updateUI();
+      });
+
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) stageContainer.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      exportBtn.addEventListener('click', () => {
+        if (isExporting || typeof MediaRecorder === 'undefined') return;
+        const mimeTypes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+        const mimeType = mimeTypes.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+        const stream = masterCanvas.captureStream(60);
+        const chunks = [];
+        let recorder;
+        try {
+          recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 16_000_000 } : undefined);
+        } catch (_) {
+          return;
+        }
+
+        isExporting = true;
+        exportBtn.disabled = true;
+        exportBtn.classList.add('muted');
+        recordingBadge.classList.add('active');
+        recordingText.textContent = 'Recording 6.0s 1080p60…';
+
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'gemini-4-argon-to-carbon.webm';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+          isExporting = false;
+          exportBtn.disabled = false;
+          exportBtn.classList.remove('muted');
+          recordingBadge.classList.remove('active');
+          updateUI();
+        };
+
+        currentTime = 0;
+        renderFrame(0);
+        recorder.start();
+        setPlaying(true, false);
+
+        const checkStop = setInterval(() => {
+          if (!isExporting) {
+            clearInterval(checkStop);
+            return;
+          }
+          if (currentTime >= DURATION || !isPlaying) {
+            clearInterval(checkStop);
+            setTimeout(() => {
+              if (recorder.state !== 'inactive') recorder.stop();
+            }, 80);
+          }
+        }, 50);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          setPlaying(!isPlaying);
+        } else if (e.key === 'r' || e.key === 'R') {
+          currentTime = 0;
+          setPlaying(true, false);
+        } else if (e.key === 'l' || e.key === 'L') {
+          isLooping = !isLooping;
+          updateUI();
+        } else if (e.key === 'm' || e.key === 'M') {
+          soundBtn.click();
+        } else if (e.code === 'ArrowRight') {
+          setPlaying(false, false);
+          currentTime = clamp(currentTime + 1 / 60, 0, DURATION);
+          renderFrame(currentTime);
+          updateUI();
+        } else if (e.code === 'ArrowLeft') {
+          setPlaying(false, false);
+          currentTime = clamp(currentTime - 1 / 60, 0, DURATION);
+          renderFrame(currentTime);
+          updateUI();
+        }
+      });
+
+      renderFrame(0);
+      updateUI();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
