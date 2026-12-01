@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python — An Illustrated Chronicle of Clarity &amp; Craft</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #191714;
+      color: #2b221c;
+      font-family: "Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+    }
+    .book-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 46%, #2c2822 0%, #191613 72%, #0f0d0b 100%);
+      padding: 12px 16px 76px 16px;
+    }
+    .book-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      height: 100%;
+      max-height: 780px;
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.78),
+        0 4px 16px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 1px rgba(255, 245, 225, 0.18);
+      overflow: hidden;
+      background: #f3ead8;
+    }
+    canvas#docCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+    .paper-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow:
+        inset 0 0 65px rgba(74, 54, 34, 0.28),
+        inset 0 0 18px rgba(52, 36, 22, 0.32);
+      border: 1px solid rgba(90, 68, 46, 0.35);
+    }
+    .controls-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 1280px;
+      background: rgba(30, 27, 23, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(196, 178, 146, 0.24);
+      border-radius: 8px;
+      padding: 8px 14px;
+      color: #e9decb;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      z-index: 40;
+    }
+    .timeline-track {
+      position: relative;
+      width: 100%;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .timeline-rail {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      background: rgba(233, 222, 203, 0.16);
+      border-radius: 3px;
+      overflow: visible;
+    }
+    .timeline-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, #3b6990, #d4a346, #4f8464, #3b6990, #c98f3a);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .timeline-thumb {
+      position: absolute;
+      top: 50%;
+      width: 13px;
+      height: 13px;
+      background: #f4ebd9;
+      border: 2px solid #356084;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      pointer-events: none;
+      transition: transform 0.1s ease;
+    }
+    .timeline-track:hover .timeline-thumb {
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+    .chapter-tick {
+      position: absolute;
+      top: -2px;
+      width: 2px;
+      height: 9px;
+      background: rgba(244, 235, 217, 0.45);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .btn-antique {
+      background: rgba(244, 235, 217, 0.08);
+      border: 1px solid rgba(218, 198, 170, 0.25);
+      color: #efe4d2;
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-antique:hover {
+      background: rgba(244, 235, 217, 0.18);
+      border-color: rgba(218, 198, 170, 0.5);
+    }
+    .btn-antique.active {
+      background: rgba(53, 96, 132, 0.42);
+      border-color: #d4a346;
+      color: #fff6e8;
+    }
+    select.chapter-select {
+      background: rgba(24, 21, 18, 0.94);
+      border: 1px solid rgba(218, 198, 170, 0.28);
+      color: #efe4d2;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    .cover-modal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(245,237,221,0.95) 0%, rgba(232,220,196,0.97) 100%);
+      z-index: 25;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+      text-align: center;
+      padding: 24px;
+    }
+    .cover-modal.hidden-cover {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="book-stage">
+    <div class="book-frame" id="bookFrame">
+      <canvas id="docCanvas" width="1280" height="800"></canvas>
+      <div class="paper-vignette"></div>
+
+      <!-- Opening Book Cover Plate -->
+      <div class="cover-modal" id="coverModal">
+        <div style="max-width: 660px; border: 2px double rgba(53, 82, 108, 0.48); padding: 36px 42px; background: rgba(248, 242, 229, 0.72); box-shadow: inset 0 0 32px rgba(92, 74, 48, 0.14);">
+          <div style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #3d6282; margin-bottom: 10px;">
+            An Illustrated Treatise on Computing • MCMXCI — MMXXVI
+          </div>
+          <h1 style="font-size: 34px; font-weight: normal; color: #221b15; margin: 0 0 10px 0; letter-spacing: 0.05em; line-height: 1.2;">
+            THE PYTHON LANGUAGE
+          </h1>
+          <div style="font-style: italic; font-size: 17px; color: #6e522e; margin-bottom: 18px;">
+            Clarity, Craft, and Its Capabilities Beyond Other Tongues
+          </div>
+          <div style="width: 120px; height: 1px; background: rgba(53, 82, 108, 0.45); margin: 0 auto 18px auto;"></div>
+          <p style="font-size: 13.5px; line-height: 1.65; color: #46372a; margin-bottom: 24px;">
+            Ten hand-painted chapters in living watercolor and iron-gall ink—exploring how a language designed for human thought surpassed rigid syntax to become the universal bridge of science, automation, and artificial intelligence.
+          </p>
+          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <button id="openBookBtn" style="background: #2c4c69; color: #f6eedc; border: 1px solid #1b3145; padding: 10px 24px; font-family: inherit; font-size: 14px; letter-spacing: 0.08em; border-radius: 4px; cursor: pointer; box-shadow: 0 4px 12px rgba(28,44,62,0.3);">
+              ✒ Open the Illustrated Treatise
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Documentary Controls -->
+    <div class="controls-bar">
+      <div class="timeline-track" id="timelineTrack" title="Scrub through the 10 Illustrated Chapters">
+        <div class="timeline-rail" id="timelineRail">
+          <div class="timeline-fill" id="timelineFill" style="width: 0%;"></div>
+          <div class="timeline-thumb" id="timelineThumb" style="left: 0%;"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button class="btn-antique" id="playPauseBtn" title="Play / Pause (Space)">
+            <span id="playPauseIcon">⏸</span>
+            <span id="playPauseLabel">Pause</span>
+          </button>
+          <button class="btn-antique" id="prevSceneBtn" title="Previous Chapter (Left Arrow)">⏮</button>
+          <button class="btn-antique" id="nextSceneBtn" title="Next Chapter (Right Arrow)">⏭</button>
+          <select class="chapter-select" id="chapterSelect" title="Jump to Chapter">
+            <option value="0">I. A Labyrinth of Iron &amp; Braces (Before 1991)</option>
+            <option value="1">II. A Quiet Winter in Amsterdam (1989–1991)</option>
+            <option value="2">III. The Elegance of Human Thought (Readability)</option>
+            <option value="3">IV. “Batteries Included” (Standard Library)</option>
+            <option value="4">V. The Universal Bridge (C/C++ Interoperability)</option>
+            <option value="5">VI. From Sketch to Prototype (Velocity &amp; Expressiveness)</option>
+            <option value="6">VII. The Alchemist of Data &amp; Science (Ecosystem)</option>
+            <option value="7">VIII. The Loom of Web &amp; Automation (Versatility)</option>
+            <option value="8">IX. The Mind of the Machine (AI &amp; Deep Learning)</option>
+            <option value="9">X. The Zen of Python &amp; Finale</option>
+          </select>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="timeReadout" style="font-size: 12px; color: #cbbba2; font-variant-numeric: tabular-nums;">
+            00:00 / 02:40
+          </span>
+          <button class="btn-antique" id="speedBtn" title="Playback Speed">1.0×</button>
+          <button class="btn-antique" id="audioBtn" title="Toggle Ambient Chamber Score">
+            <span id="audioIcon">🔇</span>
+            <span id="audioLabel">Score Off</span>
+          </button>
+          <button class="btn-antique" id="restartBtn" title="Restart Documentary">↺</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================================
+    // THE PYTHON LANGUAGE — PROCEDURAL WATERCOLOR & INK DOCUMENTARY ENGINE
+    // ============================================================================
+    const canvas = document.getElementById('docCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 1280;
+    const H = 800;
+
+    const SCENE_DURATION = 16.0;
+    const TOTAL_SCENES = 10;
+    const TOTAL_DURATION = SCENE_DURATION * TOTAL_SCENES;
+
+    const SCENES = [
+      {
+        numeral: "CHAPTER I",
+        era: "BEFORE 1991",
+        title: "A Labyrinth of Iron & Braces",
+        caption: "Early languages spoke the rigid grammar of silicon—entangling human ideas in heavy braces, pointers, and ceremony.",
+        palette: ["#5c6670", "#6e5a4b", "#3d4650"]
+      },
+      {
+        numeral: "CHAPTER II",
+        era: "AMSTERDAM • 1989–1991",
+        title: "A Quiet Winter by the Canal",
+        caption: "During a snowy holiday at CWI, Guido van Rossum sketched a language meant first for human eyes, and second for machines.",
+        palette: ["#3b6990", "#d4a346", "#6b8ba4"]
+      },
+      {
+        numeral: "CHAPTER III",
+        era: "READABILITY OVER CEREMONY",
+        title: "The Elegance of Human Thought",
+        caption: "Where other languages stacked stone walls of boilerplate, Python let whitespace and clarity become the architecture itself.",
+        palette: ["#38668c", "#c9963b", "#5c856b"]
+      },
+      {
+        numeral: "CHAPTER IV",
+        era: "THE STANDARD LIBRARY",
+        title: "“Batteries Included”",
+        caption: "Rather than forging every instrument from raw ore, a Python writer opens a single satchel already stocked for the journey.",
+        palette: ["#c98f3a", "#4f8464", "#456f8f"]
+      },
+      {
+        numeral: "CHAPTER V",
+        era: "INTEROPERABILITY",
+        title: "The Universal Bridge",
+        caption: "Effortless at the surface yet anchored to compiled C, C++, and Fortran beneath—uniting the speed of iron with the grace of prose.",
+        palette: ["#3b6e8c", "#a85d44", "#54826f"]
+      },
+      {
+        numeral: "CHAPTER VI",
+        era: "DEVELOPMENT VELOCITY",
+        title: "From Sketch to Prototype in a Heartbeat",
+        caption: "While heavy compilers wait behind hourglasses, Python turns living ideas directly into working craft in a fraction of the lines.",
+        palette: ["#c77a42", "#47789c", "#628f6b"]
+      },
+      {
+        numeral: "CHAPTER VII",
+        era: "SCIENTIFIC COMPUTING",
+        title: "The Alchemist of Data & Discovery",
+        caption: "Astronomers, biologists, and cartographers chose Python—transforming storms of raw numbers into constellations of insight.",
+        palette: ["#335c81", "#4b856b", "#d19b3e"]
+      },
+      {
+        numeral: "CHAPTER VIII",
+        era: "VERSATILITY & AUTOMATION",
+        title: "The Loom of Web & Everyday Craft",
+        caption: "One tongue weaves web portals, orchestrates cloud servers, and automates tireless errands—from a five-line script to planetary scale.",
+        palette: ["#4a7f5e", "#b55d43", "#4c7291"]
+      },
+      {
+        numeral: "CHAPTER IX",
+        era: "ARTIFICIAL INTELLIGENCE",
+        title: "The Mind of the Machine",
+        caption: "When humanity taught machines to see, translate, and dream, Python became the native ink of neural networks and modern AI.",
+        palette: ["#3b6990", "#b0564d", "#d4a142"]
+      },
+      {
+        numeral: "CHAPTER X",
+        era: "THE ZEN OF PYTHON",
+        title: "A Shared Language for Creators",
+        caption: "Simple is better than complex. Readability counts. What will you create?",
+        palette: ["#3b6990", "#d4a346", "#548567"]
+      }
+    ];
+
+    let currentTime = 0.0;
+    let isPlaying = true;
+    let playbackSpeed = 1.0;
+    let lastFrameTime = performance.now();
+    let isDraggingTimeline = false;
+
+    // Deterministic Math & Noise Helpers
+    function fract(x) { return x - Math.floor(x); }
+    function hash(n) { return fract(Math.sin(n * 127.1 + 311.7) * 43758.5453123); }
+    function hash2(x, y) { return fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453123); }
+
+    function noise1D(x) {
+      const i = Math.floor(x);
+      const f = x - i;
+      const u = f * f * (3.0 - 2.0 * f);
+      return hash(i) * (1.0 - u) + hash(i + 1.0) * u;
+    }
+
+    function noise2D(x, y) {
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      const fx = x - ix;
+      const fy = y - iy;
+      const ux = fx * fx * (3.0 - 2.0 * fx);
+      const uy = fy * fy * (3.0 - 2.0 * fy);
+      const a = hash2(ix, iy);
+      const b = hash2(ix + 1, iy);
+      const c = hash2(ix, iy + 1);
+      const d = hash2(ix + 1, iy + 1);
+      return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+    }
+
+    function clamp(v, min = 0, max = 1) { return Math.max(min, Math.min(max, v)); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function smoothstep(e0, e1, x) {
+      const t = clamp((x - e0) / (e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+    function easeOutCubic(t) { const c = clamp(t, 0, 1); return 1 - Math.pow(1 - c, 3); }
+    function easeInOutCubic(t) {
+      const c = clamp(t, 0, 1);
+      return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+    }
+
+    // ============================================================================
+    // ARCHIVAL COLD-PRESS WATERCOLOR PAPER (Offscreen Cached)
+    // ============================================================================
+    const paperCanvas = document.createElement('canvas');
+    paperCanvas.width = W;
+    paperCanvas.height = H;
+    const paperCtx = paperCanvas.getContext('2d');
+
+    function buildArchivalPaper() {
+      const grad = paperCtx.createRadialGradient(W * 0.5, H * 0.48, 80, W * 0.5, H * 0.5, W * 0.75);
+      grad.addColorStop(0, '#f8f2e4');
+      grad.addColorStop(0.65, '#f0e6d3');
+      grad.addColorStop(1, '#e2d4bc');
+      paperCtx.fillStyle = grad;
+      paperCtx.fillRect(0, 0, W, H);
+
+      const imgData = paperCtx.getImageData(0, 0, W, H);
+      const data = imgData.data;
+      for (let y = 0; y < H; y += 2) {
+        for (let x = 0; x < W; x += 2) {
+          const grain = (hash2(x * 0.7, y * 0.7) - 0.5) * 11;
+          const dimple = Math.sin(x * 0.45) * Math.cos(y * 0.45) * 3.5;
+          const mottle = (noise2D(x * 0.015, y * 0.015) - 0.5) * 14;
+          const delta = grain + dimple + mottle;
+          for (let dy = 0; dy < 2; dy++) {
+            for (let dx = 0; dx < 2; dx++) {
+              const idx = ((y + dy) * W + (x + dx)) * 4;
+              data[idx] = clamp(data[idx] + delta, 0, 255);
+              data[idx + 1] = clamp(data[idx + 1] + delta * 0.95, 0, 255);
+              data[idx + 2] = clamp(data[idx + 2] + delta * 0.86, 0, 255);
+            }
+          }
+        }
+      }
+      paperCtx.putImageData(imgData, 0, 0);
+
+      paperCtx.save();
+      for (let i = 0; i < 460; i++) {
+        const fx = hash(i * 1.13) * W;
+        const fy = hash(i * 2.71) * H;
+        const len = 4 + hash(i * 3.3) * 14;
+        const ang = hash(i * 4.7) * Math.PI * 2;
+        paperCtx.strokeStyle = i % 3 === 0 ? 'rgba(122, 98, 72, 0.08)' : 'rgba(255, 251, 242, 0.19)';
+        paperCtx.lineWidth = 0.7;
+        paperCtx.beginPath();
+        paperCtx.moveTo(fx, fy);
+        paperCtx.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
+        paperCtx.stroke();
+      }
+      for (let i = 0; i < 90; i++) {
+        const sx = hash(i * 9.1) * W;
+        const sy = hash(i * 7.3) * H;
+        const sr = 0.6 + hash(i * 5.2) * 2.1;
+        paperCtx.fillStyle = 'rgba(130, 96, 62, 0.08)';
+        paperCtx.beginPath();
+        paperCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+        paperCtx.fill();
+      }
+
+      // Antique Double-Ruled Illuminated Folio Border
+      const m = 28;
+      paperCtx.strokeStyle = 'rgba(64, 78, 92, 0.34)';
+      paperCtx.lineWidth = 1.2;
+      paperCtx.strokeRect(m, m, W - m * 2, H - m * 2);
+      paperCtx.strokeStyle = 'rgba(138, 106, 56, 0.24)';
+      paperCtx.lineWidth = 0.8;
+      paperCtx.strokeRect(m + 5, m + 5, W - (m + 5) * 2, H - (m + 5) * 2);
+      paperCtx.restore();
+    }
+    buildArchivalPaper();
+
+    // ============================================================================
+    // ORGANIC WATERCOLOR WASH & PIGMENT DIFFUSION ENGINE
+    // ============================================================================
+    function hexToRgb(hex) {
+      const h = hex.replace('#', '');
+      const num = parseInt(h, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function drawWatercolorWash(x, y, rx, ry, hexColor, alpha, seed = 1, growth = 1.0, layers = 4) {
+      if (growth <= 0.01 || alpha <= 0.005) return;
+      const g = easeOutCubic(clamp(growth, 0, 1));
+      const rgb = hexToRgb(hexColor);
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+
+      const numPts = 24;
+      for (let l = 0; l < layers; l++) {
+        const layerRatio = 0.65 + (l / Math.max(1, layers - 1)) * 0.45;
+        const lSeed = seed * 17.3 + l * 43.1;
+        const lAlpha = (alpha / layers) * (0.85 + 0.3 * (l / layers));
+
+        const curRx = rx * g * layerRatio;
+        const curRy = ry * g * layerRatio;
+
+        ctx.beginPath();
+        const pts = [];
+        for (let i = 0; i < numPts; i++) {
+          const theta = (i / numPts) * Math.PI * 2;
+          const n1 = noise1D(lSeed + i * 0.85 + g * 1.4) - 0.5;
+          const n2 = Math.sin(theta * 3 + seed) * 0.12 + Math.cos(theta * 5 - l) * 0.08;
+          const deform = 1.0 + n1 * 0.42 + n2;
+          pts.push({
+            px: x + Math.cos(theta) * curRx * deform,
+            py: y + Math.sin(theta) * curRy * deform
+          });
+        }
+
+        for (let i = 0; i < numPts; i++) {
+          const p0 = pts[i];
+          const p1 = pts[(i + 1) % numPts];
+          const mx = (p0.px + p1.px) * 0.5;
+          const my = (p0.py + p1.py) * 0.5;
+          if (i === 0) {
+            const pPrev = pts[numPts - 1];
+            ctx.moveTo((pPrev.px + p0.px) * 0.5, (pPrev.py + p0.py) * 0.5);
+          }
+          ctx.quadraticCurveTo(p0.px, p0.py, mx, my);
+        }
+        ctx.closePath();
+
+        const maxR = Math.max(curRx, curRy) * 1.25;
+        const grad = ctx.createRadialGradient(
+          x + (hash(lSeed) - 0.5) * curRx * 0.2,
+          y + (hash(lSeed + 9) - 0.5) * curRy * 0.2,
+          maxR * 0.05,
+          x,
+          y,
+          maxR
+        );
+        grad.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${lAlpha * 0.72})`);
+        grad.addColorStop(0.68, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${lAlpha * 0.95})`);
+        grad.addColorStop(0.90, `rgba(${Math.max(0, rgb.r - 18)}, ${Math.max(0, rgb.g - 18)}, ${Math.max(0, rgb.b - 18)}, ${lAlpha * 1.25})`);
+        grad.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0)`);
+
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        if (l === layers - 1 && alpha > 0.14) {
+          ctx.strokeStyle = `rgba(${Math.max(0, rgb.r - 28)}, ${Math.max(0, rgb.g - 28)}, ${Math.max(0, rgb.b - 28)}, ${alpha * 0.18})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawWatercolorBrushStroke(x1, y1, x2, y2, width, hexColor, alpha, seed = 1, progress = 1.0) {
+      if (progress <= 0.01) return;
+      const p = clamp(progress, 0, 1);
+      const ex = lerp(x1, x2, p);
+      const ey = lerp(y1, y2, p);
+      const steps = Math.max(4, Math.floor(Math.hypot(ex - x1, ey - y1) / 18));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const bx = lerp(x1, ex, t) + (noise1D(seed + t * 4) - 0.5) * width * 0.35;
+        const by = lerp(y1, ey, t) + (noise1D(seed + 19 + t * 4) - 0.5) * width * 0.35;
+        const pressure = Math.sin(t * Math.PI * 0.85 + 0.15);
+        drawWatercolorWash(bx, by, width * (0.6 + 0.5 * pressure), width * (0.45 + 0.4 * pressure), hexColor, alpha * 0.42, seed + i * 3.1, 1.0, 2);
+      }
+    }
+
+    function drawPigmentDroplets(x, y, spread, hexColor, count, seed, growth = 1.0) {
+      if (growth <= 0.01) return;
+      const g = easeOutCubic(clamp(growth, 0, 1));
+      for (let i = 0; i < count; i++) {
+        const ang = hash(seed + i * 3.7) * Math.PI * 2;
+        const dist = (0.2 + hash(seed + i * 7.1) * 0.8) * spread * g;
+        const r = (2 + hash(seed + i * 11.3) * 7) * g;
+        const dx = x + Math.cos(ang) * dist;
+        const dy = y + Math.sin(ang) * dist;
+        drawWatercolorWash(dx, dy, r, r * 0.88, hexColor, 0.25, seed + i, 1.0, 2);
+      }
+    }
+
+    // ============================================================================
+    // HAND-INK DIP-PEN & QUILL ILLUSTRATION ENGINE
+    // ============================================================================
+    function getBoilOffset() {
+      return Math.floor(currentTime * 4.0) * 0.17;
+    }
+
+    function drawInkLine(x1, y1, x2, y2, progress = 1.0, weight = 1.6, seed = 1.0, color = '#241c16', wobbleAmp = 1.8) {
+      const p = clamp(progress, 0, 1);
+      if (p <= 0.005) return;
+
+      const tx = lerp(x1, x2, p);
+      const ty = lerp(y1, y2, p);
+      const dist = Math.hypot(tx - x1, ty - y1);
+      if (dist < 0.5) return;
+
+      const steps = Math.max(3, Math.ceil(dist / 6));
+      const nx = -(ty - y1) / dist;
+      const ny = (tx - x1) / dist;
+      const boil = getBoilOffset();
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = weight;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const env = Math.sin(t * Math.PI);
+        const n = (noise1D(seed * 13.7 + t * 5.5) - 0.5) * wobbleAmp * env
+                + (noise1D(seed * 31.1 + t * 12 + boil) - 0.5) * 0.45;
+        const px = lerp(x1, tx, t) + nx * n;
+        const py = lerp(y1, ty, t) + ny * n;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      if (weight >= 1.1) {
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = weight * 0.55;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const n = (noise1D(seed * 29.3 + t * 6.2 + 7.1) - 0.5) * (wobbleAmp * 1.35);
+          const px = lerp(x1, tx, t) + nx * n;
+          const py = lerp(y1, ty, t) + ny * n;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawInkPath(points, progress = 1.0, weight = 1.6, seed = 1.0, color = '#241c16', closed = false, wobbleAmp = 1.6) {
+      const p = clamp(progress, 0, 1);
+      if (p <= 0.005 || points.length < 2) return;
+
+      const pts = closed ? [...points, points[0]] : points;
+      let totalLen = 0;
+      const segLens = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+        segLens.push(l);
+        totalLen += l;
+      }
+      if (totalLen < 0.5) return;
+
+      let targetLen = totalLen * p;
+      for (let i = 0; i < pts.length - 1; i++) {
+        if (targetLen <= 0) break;
+        const segL = segLens[i];
+        const segP = clamp(targetLen / Math.max(0.001, segL), 0, 1);
+        drawInkLine(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], segP, weight, seed + i * 5.7, color, wobbleAmp);
+        targetLen -= segL;
+      }
+    }
+
+    function drawInkCurve(x1, y1, cx, cy, x2, y2, progress = 1.0, weight = 1.6, seed = 1.0, color = '#241c16') {
+      const p = clamp(progress, 0, 1);
+      if (p <= 0.005) return;
+      const steps = 22;
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const mt = 1 - t;
+        const px = mt * mt * x1 + 2 * mt * t * cx + t * t * x2;
+        const py = mt * mt * y1 + 2 * mt * t * cy + t * t * y2;
+        pts.push([px, py]);
+      }
+      drawInkPath(pts, p, weight, seed, color, false, 1.4);
+    }
+
+    function drawInkRect(x, y, w, h, progress = 1.0, weight = 1.5, seed = 1.0, color = '#241c16', overshoot = 2.5) {
+      const p = clamp(progress, 0, 1);
+      if (p <= 0.005) return;
+      drawInkLine(x - overshoot, y, x + w + overshoot, y, clamp(p * 4, 0, 1), weight, seed + 1.1, color);
+      drawInkLine(x + w, y - overshoot, x + w, y + h + overshoot, clamp((p - 0.25) * 4, 0, 1), weight, seed + 2.2, color);
+      drawInkLine(x + w + overshoot, y + h, x - overshoot, y + h, clamp((p - 0.5) * 4, 0, 1), weight, seed + 3.3, color);
+      drawInkLine(x, y + h + overshoot, x, y - overshoot, clamp((p - 0.75) * 4, 0, 1), weight, seed + 4.4, color);
+    }
+
+    function drawInkCircle(cx, cy, rx, ry = rx, progress = 1.0, weight = 1.5, seed = 1.0, color = '#241c16') {
+      const p = clamp(progress, 0, 1);
+      if (p <= 0.005) return;
+      const numPts = 28;
+      const pts = [];
+      for (let i = 0; i <= numPts; i++) {
+        const a = (i / numPts) * Math.PI * 2 * 1.03;
+        const rMod = 1 + (noise1D(seed + i * 0.6) - 0.5) * 0.08;
+        pts.push([
+          cx + Math.cos(a) * rx * rMod,
+          cy + Math.sin(a) * ry * rMod
+        ]);
+      }
+      drawInkPath(pts, p, weight, seed, color, false, 1.1);
+    }
+
+    function drawInkHatching(x, y, w, h, spacing = 7, progress = 1.0, seed = 1.0, angle = 0.6, weight = 0.75, color = 'rgba(42, 31, 23, 0.45)') {
+      const p = clamp(progress, 0, 1);
+      if (p <= 0.01) return;
+      const count = Math.floor((w + h) / spacing);
+      const activeCount = Math.ceil(count * p);
+      for (let i = 0; i < activeCount; i++) {
+        const d = i * spacing;
+        const x1 = x + Math.min(w, d);
+        const y1 = y + Math.max(0, d - w);
+        const x2 = x + Math.max(0, d - h * angle);
+        const y2 = y + Math.min(h, d / Math.max(0.2, angle));
+        drawInkLine(x1, y1, x2, y2, 1.0, weight, seed + i * 1.9, color, 0.9);
+      }
+    }
+
+    function drawHandText(text, x, y, size = 16, align = 'center', alpha = 1.0, italic = false, color = '#281e17') {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = clamp(alpha, 0, 1);
+      ctx.font = `${italic ? 'italic ' : ''}${size}px "Georgia", "Palatino Linotype", "Book Antiqua", serif`;
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.textBaseline = 'middle';
+      const boilY = (noise1D(currentTime * 2.5 + x * 0.01) - 0.5) * 0.6;
+      ctx.fillText(text, x, y + boilY);
+      ctx.restore();
+    }
+
+    // ============================================================================
+    // REUSABLE ILLUSTRATED MOTIFS (Python Serpents, Gears, Writer, Globe)
+    // ============================================================================
+    function drawClockworkGear(cx, cy, r, teeth, rot, prog, seed, washHex = '#636d78') {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      drawWatercolorWash(0, 0, r * 1.1, r * 1.1, washHex, 0.22 * prog, seed, prog, 2);
+      drawInkCircle(0, 0, r * 0.82, r * 0.82, prog, 1.6, seed + 1);
+      drawInkCircle(0, 0, r * 0.32, r * 0.32, prog, 1.4, seed + 2);
+      for (let i = 0; i < teeth; i++) {
+        const a = (i / teeth) * Math.PI * 2;
+        const a1 = a - 0.14;
+        const a2 = a + 0.14;
+        const pts = [
+          [Math.cos(a1) * r * 0.82, Math.sin(a1) * r * 0.82],
+          [Math.cos(a1) * r * 1.05, Math.sin(a1) * r * 1.05],
+          [Math.cos(a2) * r * 1.05, Math.sin(a2) * r * 1.05],
+          [Math.cos(a2) * r * 0.82, Math.sin(a2) * r * 0.82]
+        ];
+        drawInkPath(pts, prog, 1.3, seed + 10 + i);
+      }
+      // Spokes
+      for (let s = 0; s < 4; s++) {
+        const sa = (s / 4) * Math.PI * 2;
+        drawInkLine(Math.cos(sa) * r * 0.32, Math.sin(sa) * r * 0.32, Math.cos(sa) * r * 0.82, Math.sin(sa) * r * 0.82, prog, 1.3, seed + 30 + s);
+      }
+      ctx.restore();
+    }
+
+    /**
+     * Illuminated Manuscript / Botanical Python Emblem:
+     * Two graceful intertwined serpents/ribbons in Prussian Blue (#3b6990) & Golden Ochre (#d4a346)
+     */
+    function drawPythonEmblem(cx, cy, scale, prog, seed, spin = 0) {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.rotate(spin);
+
+      // Prussian Blue Upper-Left Serpent Wash
+      drawWatercolorWash(-26, -26, 62, 54, '#3b6990', 0.36 * prog, seed, prog, 4);
+      // Warm Golden Ochre Lower-Right Serpent Wash
+      drawWatercolorWash(26, 26, 62, 54, '#d4a346', 0.36 * prog, seed + 1, prog, 4);
+
+      // Upper Blue Ribbon / Serpent Body
+      const bluePts = [
+        [-48, 22], [-58, 0], [-48, -32], [-18, -58], [26, -56], [42, -36],
+        [42, -12], [12, -2], [-22, -2], [-34, 16], [-34, 34]
+      ];
+      drawInkPath(bluePts, prog, 2.3, seed + 2, '#1f3b54');
+      drawInkCircle(-16, -38, 4.2, 4.2, prog, 1.6, seed + 3, '#1f3b54'); // Eye
+
+      // Lower Ochre Ribbon / Serpent Body (Mirror symmetry)
+      const goldPts = [
+        [48, -22], [58, 0], [48, 32], [18, 58], [-26, 56], [-42, 36],
+        [-42, 12], [-12, 2], [22, 2], [34, -16], [34, -34]
+      ];
+      drawInkPath(goldPts, prog, 2.3, seed + 4, '#6e4d18');
+      drawInkCircle(16, 38, 4.2, 4.2, prog, 1.6, seed + 5, '#6e4d18'); // Eye
+
+      // Delicate botanical laurel leaves flanking the emblem
+      drawInkCurve(-66, -12, -82, 0, -66, 16, prog, 1.2, seed + 6, 'rgba(60,48,36,0.5)');
+      drawInkCurve(66, -16, 82, 0, 66, 12, prog, 1.2, seed + 7, 'rgba(60,48,36,0.5)');
+      ctx.restore();
+    }
+
+    function drawScholarAtDesk(x, y, scale, facing = 1, prog = 1.0, seed = 1, quillBob = 0) {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale * facing, scale);
+
+      drawWatercolorWash(0, -40, 34, 52, '#9c8264', 0.18 * prog, seed, prog, 2);
+      // Chair
+      drawInkLine(-22, 0, -18, -32, prog, 1.5, seed + 1);
+      drawInkLine(6, 0, 4, -32, prog, 1.5, seed + 2);
+      drawInkLine(-22, -32, 8, -32, prog, 1.8, seed + 3);
+      drawInkLine(-22, -4, -22, -56, prog, 1.5, seed + 4);
+      // Torso & Legs
+      drawInkPath([[-6, -32], [16, -26], [20, 0]], prog, 1.6, seed + 5);
+      drawInkPath([[-14, -32], [-12, -72], [8, -68], [6, -32]], prog, 1.6, seed + 6, '#241c16', true);
+      drawInkHatching(-12, -66, 14, 30, 6, prog, seed + 7);
+      // Head & Spectacles
+      drawInkCircle(4, -86, 11, 12, prog, 1.6, seed + 8);
+      drawInkCurve(-7, -92, 3, -103, 14, -92, prog, 1.5, seed + 9);
+      drawInkCircle(12, -86, 3.2, 3.2, prog, 1.1, seed + 10);
+      // Arm holding fountain pen / quill
+      const dy = Math.sin(quillBob * 6) * 3;
+      drawInkPath([[2, -62], [18, -48], [34, -44 + dy]], prog, 1.6, seed + 11);
+      // Feather quill
+      drawInkLine(34, -44 + dy, 48, -66 + dy, prog, 1.4, seed + 12, '#355c7d');
+      ctx.restore();
+    }
+
+    // ============================================================================
+    // SCENE 1 — A LABYRINTH OF IRON & BRACES (Before 1991)
+    // ============================================================================
+    function renderScene1(t) {
+      // Muted iron-grey and sepia watercolor washes darkening around a programmer hemmed in by heavy syntax & gears
+      const darken = smoothstep(0.55, 0.96, t);
+      const camPan = lerp(-55, 55, easeInOutCubic(t));
+
+      ctx.save();
+      ctx.translate(-camPan, 0);
+
+      // Heavy iron-slate and dusty umber background washes
+      drawWatercolorWash(340, 380, 320, 230, '#5c6670', lerp(0.24, 0.42, darken), 101, smoothstep(0, 0.35, t), 4);
+      drawWatercolorWash(940, 390, 320, 230, '#6e5a4b', lerp(0.22, 0.40, darken), 102, smoothstep(0.1, 0.45, t), 4);
+      if (darken > 0.01) {
+        drawWatercolorWash(640, 410, 420, 260, '#2e353d', darken * 0.34, 103, darken, 4);
+      }
+
+      // Colossal interlocking brass & iron gears looming behind the desk (representing manual memory & hardware constraints)
+      const gearProg = smoothstep(0.0, 0.35, t);
+      drawClockworkGear(260, 290, 118, 14, currentTime * 0.18, gearProg, 110, '#5c6670');
+      drawClockworkGear(430, 220, 74, 10, -currentTime * 0.29, gearProg, 120, '#6e5a4b');
+      drawClockworkGear(1010, 280, 126, 14, -currentTime * 0.16, gearProg, 130, '#5c6670');
+      drawClockworkGear(845, 225, 72, 10, currentTime * 0.28, gearProg, 140, '#6e5a4b');
+
+      // Heavy iron wall of tangled syntax glyphs ({ } ; * -> malloc) closing in from both sides
+      const glyphs = [
+        { txt: "{", x: 240, y: 455, sz: 54 }, { txt: "}", x: 1035, y: 455, sz: 54 },
+        { txt: "void*", x: 315, y: 375, sz: 22 }, { txt: "malloc();", x: 935, y: 375, sz: 22 },
+        { txt: ";;;", x: 340, y: 500, sz: 28 }, { txt: "&ptr->", x: 925, y: 500, sz: 22 },
+        { txt: "{{", x: 405, y: 420, sz: 38 }, { txt: "}}", x: 870, y: 420, sz: 38 },
+        { txt: "#include", x: 290, y: 560, sz: 19 }, { txt: "free();", x: 970, y: 560, sz: 19 }
+      ];
+      const wallProg = smoothstep(0.18, 0.72, t);
+      glyphs.forEach((g, i) => {
+        const gp = clamp((wallProg - i * 0.04) * 1.8, 0, 1);
+        const squeeze = lerp(0, g.x < 640 ? 48 : -48, easeInOutCubic(smoothstep(0.45, 0.92, t)));
+        drawHandText(g.txt, g.x + squeeze, g.y, g.sz, 'center', gp * 0.72, i % 2 === 1, '#2b2420');
+      });
+
+      // Tangled pointer chains arching overhead
+      const chainProg = smoothstep(0.25, 0.78, t);
+      for (let c = 0; c < 6; c++) {
+        const yOff = 330 + c * 36;
+        drawInkCurve(210, yOff, 420, yOff - 55 + c * 18, 535, 445, chainProg, 1.3, 150 + c, 'rgba(46,38,32,0.55)');
+        drawInkCurve(1070, yOff, 860, yOff - 55 + c * 18, 745, 445, chainProg, 1.3, 160 + c, 'rgba(46,38,32,0.55)');
+      }
+
+      // Drafting floor & heavy programmer's desk in center
+      const deskProg = smoothstep(0.05, 0.30, t);
+      drawInkLine(140, 585, 1140, 585, deskProg, 1.8, 170);
+      drawInkRect(510, 468, 250, 14, deskProg, 1.9, 171);
+      drawInkLine(530, 482, 520, 585, deskProg, 1.8, 172);
+      drawInkLine(740, 482, 750, 585, deskProg, 1.8, 173);
+
+      // Towering stacks of dense punch-cards and thick reference manuals on the desk
+      drawInkRect(655, 392, 82, 76, deskProg, 1.6, 174);
+      for (let b = 0; b < 5; b++) {
+        drawInkLine(655, 406 + b * 14, 737, 406 + b * 14, deskProg, 1.1, 175 + b);
+      }
+      drawInkHatching(658, 396, 76, 68, 7, deskProg, 181);
+
+      // Tired scholar leaning over the tangled manuscript
+      drawScholarAtDesk(545, 585, 1.18, 1, deskProg, 185, currentTime * 0.4);
+
+      // A single slender golden ink thread beginning to glow at the very tip of the scholar's quill at scene end
+      const sparkProg = smoothstep(0.76, 0.98, t);
+      if (sparkProg > 0.01) {
+        drawWatercolorWash(600, 445, 55, 45, '#d4a346', 0.42 * sparkProg, 190, sparkProg, 3);
+        drawInkCurve(595, 452, 625, 418, 660, 432, sparkProg, 2.2, 191, '#3b6990');
+      }
+
+      ctx.restore();
+    }
+
+    // ============================================================================
+    // SCENE 2 — A QUIET WINTER IN AMSTERDAM (1989–1991)
+    // ============================================================================
+    function renderScene2(t) {
+      // Phase A (0.0 -> 0.52): Snowy Amsterdam canal houses outside a warm arched window (CWI, Dec 1989)
+      // Phase B (0.45 -> 1.00): The golden-and-blue Python emblem unfurls from the fountain pen, clearing the page into calm light
+      const windowProg = smoothstep(0.0, 0.30, t);
+      const canalProg = smoothstep(0.08, 0.42, t);
+      const emblemProg = smoothstep(0.45, 0.90, t);
+
+      // Soft winter twilight Prussian blue & warm hearth-candle golden washes
+      drawWatercolorWash(390, 355, 310, 230, '#3b6990', 0.30 * windowProg, 201, windowProg, 4);
+      drawWatercolorWash(880, 415, 310, 220, '#d4a346', 0.26 * smoothstep(0.15, 0.55, t), 202, smoothstep(0.15, 0.65, t), 4);
+
+      // LEFT HALF: Arched Window overlooking Amsterdam Gabled Canal Houses & Snowflakes
+      const wx = 170, wy = 165, ww = 390, wh = 435;
+      drawInkRect(wx, wy, ww, wh, windowProg, 2.2, 205);
+      drawInkLine(wx + ww * 0.5, wy, wx + ww * 0.5, wy + wh, windowProg, 1.5, 206);
+      drawInkLine(wx, wy + wh * 0.52, wx + ww, wy + wh * 0.52, windowProg, 1.5, 207);
+
+      // 4 Iconic Stepped-Gable Dutch Canal Houses visible through the window
+      const houses = [
+        { x: 205, w: 68, h: 175, roof: 'step' },
+        { x: 273, w: 72, h: 195, roof: 'bell' },
+        { x: 345, w: 66, h: 168, roof: 'step' },
+        { x: 411, w: 74, h: 185, roof: 'gable' }
+      ];
+      const canalY = 515;
+      drawInkLine(wx + 8, canalY, wx + ww - 8, canalY, canalProg, 1.6, 210);
+      // Shimmering canal reflection strokes
+      for (let r = 0; r < 6; r++) {
+        drawInkLine(wx + 40 + r * 48, canalY + 22 + (r % 2) * 16, wx + 95 + r * 48, canalY + 22 + (r % 2) * 16, canalProg, 1.0, 212 + r, 'rgba(42,68,94,0.45)');
+      }
+
+      houses.forEach((h, idx) => {
+        const hp = clamp((canalProg - idx * 0.08) * 1.6, 0, 1);
+        const topY = canalY - h.h;
+        drawWatercolorWash(h.x + h.w * 0.5, topY + h.h * 0.5, h.w * 0.6, h.h * 0.5, idx % 2 === 0 ? '#735340' : '#4a647a', 0.24 * hp, 220 + idx, hp, 2);
+        drawInkRect(h.x, topY + 28, h.w, h.h - 28, hp, 1.4, 225 + idx);
+        // Stepped Dutch Gable roofline
+        drawInkPath([
+          [h.x, topY + 28], [h.x + 12, topY + 28], [h.x + 12, topY + 14],
+          [h.x + 24, topY + 14], [h.x + 24, topY], [h.x + h.w - 24, topY],
+          [h.x + h.w - 24, topY + 14], [h.x + h.w - 12, topY + 14],
+          [h.x + h.w - 12, topY + 28], [h.x + h.w, topY + 28]
+        ], hp, 1.4, 230 + idx);
+        // Warm glowing attic window
+        drawWatercolorWash(h.x + h.w * 0.5, topY + 54, 14, 18, '#e3ad4b', 0.45 * hp, 235 + idx, hp, 2);
+        drawInkRect(h.x + h.w * 0.5 - 9, topY + 42, 18, 24, hp, 1.1, 240 + idx);
+      });
+
+      // Gently drifting winter snow speckles in the window pane
+      for (let s = 0; s < 18; s++) {
+        const sx = wx + 20 + hash(s * 11.3) * (ww - 40);
+        const sy = wy + 15 + fract(hash(s * 5.7) + currentTime * 0.045) * (wh - 30);
+        drawInkCircle(sx, sy, 1.8, 1.8, canalProg, 1.0, 250 + s, 'rgba(255,252,245,0.85)');
+      }
+
+      // RIGHT HALF: Illuminated Desk Parchment where Guido van Rossum drafts Python
+      const sheetProg = smoothstep(0.22, 0.52, t);
+      const px = 635, py = 185, pw = 475, ph = 405;
+      drawWatercolorWash(px + pw * 0.5, py + ph * 0.5, 250, 210, '#f0e2c4', 0.35 * sheetProg, 270, sheetProg, 2);
+      drawInkRect(px, py, pw, ph, sheetProg, 1.8, 271);
+      drawHandText("CWI Amsterdam — December 1989", px + pw * 0.5, py + 34, 14, 'center', sheetProg, true, '#54402e');
+      drawInkLine(px + 65, py + 52, px + pw - 65, py + 52, sheetProg, 1.0, 272, 'rgba(72,56,42,0.4)');
+
+      // Hand-inked Python Emblem blooming gracefully in the center of the drafting sheet
+      drawPythonEmblem(px + pw * 0.5, py + 200, 1.55, emblemProg, 275, Math.sin(currentTime * 0.6) * 0.04);
+
+      // Hand-sketched fountain pen resting diagonally beside the newly drawn emblem
+      if (emblemProg > 0.2) {
+        const penP = smoothstep(0.35, 0.72, t);
+        drawInkLine(px + 335, py + 315, px + 445, py + 235, penP, 3.2, 285, '#2b2018');
+        drawInkPath([[px + 335, py + 315], [px + 318, py + 328], [px + 342, py + 324]], penP, 1.8, 286, '#967236', true);
+        drawPigmentDroplets(px + pw * 0.5, py + 200, 185, '#3b6990', 10, 287, emblemProg);
+        drawPigmentDroplets(px + pw * 0.5, py + 200, 185, '#d4a346', 10, 288, emblemProg);
+      }
+
+      // First release caption below emblem
+      const relAlpha = smoothstep(0.72, 0.92, t);
+      drawHandText("Python 0.9.0  •  February 1991", px + pw * 0.5, py + 356, 15, 'center', relAlpha, true, '#2f5475');
+    }
+
+    // ============================================================================
+    // SCENE 3 — THE ELEGANCE OF HUMAN THOUGHT (Readability & Indentation)
+    // ============================================================================
+    function renderScene3(t) {
+      // An open illustrated folio comparing Heavy Verbose Languages (Left Page) vs. Python's Poetic Indentation (Right Page)
+      const cx = 640, cy = 410;
+      const bookProg = smoothstep(0.0, 0.25, t);
+      const leftHeavy = smoothstep(0.12, 0.50, t);
+      const rightClean = smoothstep(0.32, 0.78, t);
+      const dissolveClutter = smoothstep(0.68, 0.96, t);
+
+      // Left page muted charcoal/sepia wash; Right page radiant Prussian blue & golden ochre clarity wash
+      drawWatercolorWash(cx - 210, cy, 220, 210, '#6e655c', 0.26 * (1 - dissolveClutter * 0.5), 301, bookProg, 3);
+      drawWatercolorWash(cx + 210, cy, 240, 220, '#38668c', 0.28 * rightClean, 302, rightClean, 4);
+      drawWatercolorWash(cx + 225, cy - 35, 175, 165, '#d4a346', 0.24 * rightClean, 303, rightClean, 3);
+
+      // Open Illuminated Book Spread
+      const bw = 410, bh = 370;
+      drawInkCurve(cx - bw, cy - bh * 0.5, cx - bw * 0.5, cy - bh * 0.56, cx, cy - bh * 0.48, bookProg, 2.2, 310);
+      drawInkCurve(cx - bw, cy + bh * 0.5, cx - bw * 0.5, cy + bh * 0.44, cx, cy + bh * 0.52, bookProg, 2.2, 311);
+      drawInkLine(cx - bw, cy - bh * 0.5, cx - bw, cy + bh * 0.5, bookProg, 2.2, 312);
+      drawInkCurve(cx, cy - bh * 0.48, cx + bw * 0.5, cy - bh * 0.56, cx + bw, cy - bh * 0.5, bookProg, 2.2, 313);
+      drawInkCurve(cx, cy + bh * 0.52, cx + bw * 0.5, cy + bh * 0.44, cx + bw, cy + bh * 0.5, bookProg, 2.2, 314);
+      drawInkLine(cx + bw, cy - bh * 0.5, cx + bw, cy + bh * 0.5, bookProg, 2.2, 315);
+      drawInkLine(cx, cy - bh * 0.48, cx, cy + bh * 0.52, bookProg, 2.5, 316);
+
+      // LEFT PAGE: Dense stone masonry of boilerplate, nested braces, type declarations & semicolons
+      drawHandText("Traditional Verbosity", cx - 205, cy - 148, 15, 'center', leftHeavy, true, '#4f4338');
+      ctx.save();
+      ctx.globalAlpha = 1.0 - dissolveClutter * 0.55;
+      const denseLines = [
+        "public class Chronicle {",
+        "  public static void main(String[] a) {",
+        "    List<String> out = new ArrayList<>();",
+        "    for (int i = 0; i < n; i++) {",
+        "      if (items[i] != null) {",
+        "        out.add(items[i].trim());",
+        "      }",
+        "    }",
+        "    System.out.println(out);",
+        "  }",
+        "}"
+      ];
+      denseLines.forEach((line, i) => {
+        const lp = clamp((leftHeavy - i * 0.04) * 2.2, 0, 1);
+        const ly = cy - 102 + i * 24;
+        // Heavy stone block box around dense syntax to visually show cognitive weight
+        drawInkRect(cx - 375, ly - 10, 340, 20, lp, 0.85, 320 + i, 'rgba(65,54,44,0.45)', 1.0);
+        drawHandText(line, cx - 365, ly, 12.5, 'left', lp * 0.85, false, '#382f28');
+      });
+      // Visual tangled chains across bottom of left page
+      drawInkCurve(cx - 365, cy + 145, cx - 210, cy + 115, cx - 45, cy + 150, leftHeavy, 1.5, 345, '#594538');
+      ctx.restore();
+
+      // RIGHT PAGE: Python's Poetic Whitespace, Clean Indentation & Expressive Clarity
+      drawHandText("Python — Executable Pseudocode", cx + 205, cy - 148, 15, 'center', rightClean, true, '#244a6b');
+
+      // Musical-staff-like light golden guide lines showing clean indentation rhythm
+      for (let col = 0; col < 3; col++) {
+        const gx = cx + 65 + col * 34;
+        drawInkLine(gx, cy - 100, gx, cy + 70, rightClean, 0.9, 350 + col, 'rgba(180, 134, 52, 0.45)');
+      }
+
+      const pyLines = [
+        { txt: "clean = [", indent: 0, col: '#244a6b' },
+        { txt: "    item.strip()", indent: 1, col: '#2b2017' },
+        { txt: "    for item in items", indent: 1, col: '#2f6b47' },
+        { txt: "    if item", indent: 1, col: '#8c4b23' },
+        { txt: "]", indent: 0, col: '#244a6b' },
+        { txt: "print(clean)", indent: 0, col: '#244a6b' }
+      ];
+      pyLines.forEach((pl, i) => {
+        const pp = clamp((rightClean - i * 0.08) * 2.2, 0, 1);
+        const ly = cy - 78 + i * 32;
+        if (pp > 0.01) {
+          drawWatercolorBrushStroke(cx + 60 + pl.indent * 26, ly, cx + 335, ly, 14, i % 2 === 0 ? '#38668c' : '#d4a346', 0.22 * pp, 360 + i, pp);
+          drawHandText(pl.txt, cx + 68, ly, 16, 'left', pp, false, pl.col);
+        }
+      });
+
+      // Blooming watercolor botanical vine sprouting from the breathing whitespace on the right page
+      const vineProg = smoothstep(0.55, 0.95, t);
+      if (vineProg > 0.01) {
+        drawInkCurve(cx + 85, cy + 148, cx + 210, cy + 108, cx + 345, cy + 135, vineProg, 1.7, 375, '#3b6b4c');
+        // Delicate painted leaves along the vine
+        const leaves = [[cx + 150, cy + 128], [cx + 215, cy + 120], [cx + 280, cy + 124], [cx + 335, cy + 134]];
+        leaves.forEach(([lx, ly], idx) => {
+          const lp = clamp((vineProg - idx * 0.14) * 2.0, 0, 1);
+          drawWatercolorWash(lx, ly - 8, 16, 10, idx % 2 === 0 ? '#5c856b' : '#d4a346', 0.38 * lp, 380 + idx, lp, 2);
+          drawInkCurve(lx - 10, ly, lx, ly - 16, lx + 10, ly, lp, 1.3, 385 + idx, '#2d523a');
+        });
+        drawHandText("Fewer lines. Clearer intent. Less friction between thought and code.", cx + 205, cy + 168, 12.5, 'center', vineProg, true, '#45382c');
+      }
+    }
+
+    // ============================================================================
+    // SCENE 4 — "BATTERIES INCLUDED": THE CRAFTSMAN'S SATCHEL (Standard Library)
+    // ============================================================================
+    function drawLibraryInstrument(type, x, y, prog, seed) {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.translate(x, y);
+
+      if (type === 'WATCH') {
+        drawWatercolorWash(0, 0, 44, 44, '#d4a346', 0.30 * prog, seed, prog, 3);
+        drawInkCircle(0, 0, 28, 28, prog, 1.7, seed + 1);
+        drawInkCircle(0, -32, 6, 6, prog, 1.4, seed + 2);
+        drawInkLine(0, 0, 0, -17, prog, 1.6, seed + 3);
+        drawInkLine(0, 0, 13, 6, prog, 1.4, seed + 4);
+        drawHandText("datetime", 0, 44, 13, 'center', prog, true, '#2d231a');
+      } else if (type === 'LENS') {
+        drawWatercolorWash(0, 0, 44, 44, '#456f8f', 0.30 * prog, seed, prog, 3);
+        drawInkCircle(-4, -6, 22, 22, prog, 1.7, seed + 1);
+        drawInkLine(12, 10, 30, 28, prog, 3.0, seed + 2);
+        drawInkCurve(-14, -12, -4, -20, 6, -12, prog, 1.1, seed + 3);
+        drawHandText("re • regex", 0, 44, 13, 'center', prog, true, '#2d231a');
+      } else if (type === 'ENVELOPE') {
+        drawWatercolorWash(0, 0, 48, 38, '#4f8464', 0.30 * prog, seed, prog, 3);
+        drawInkRect(-32, -20, 64, 40, prog, 1.7, seed + 1);
+        drawInkPath([[-32, -20], [0, 6], [32, -20]], prog, 1.5, seed + 2);
+        drawInkCircle(0, 6, 6, 6, prog, 1.4, seed + 3, '#963b2c');
+        drawHandText("http • email", 0, 44, 13, 'center', prog, true, '#2d231a');
+      } else if (type === 'SCALE') {
+        drawWatercolorWash(0, 0, 48, 42, '#c98f3a', 0.28 * prog, seed, prog, 3);
+        drawInkLine(0, -24, 0, 24, prog, 1.8, seed + 1);
+        drawInkLine(-28, -14, 28, -14, prog, 1.7, seed + 2);
+        drawInkPath([[-28, -14], [-36, 8], [-20, 8]], prog, 1.3, seed + 3, '#241c16', true);
+        drawInkPath([[28, -14], [20, 8], [36, 8]], prog, 1.3, seed + 4, '#241c16', true);
+        drawInkLine(-16, 24, 16, 24, prog, 1.8, seed + 5);
+        drawHandText("math • statistics", 0, 44, 13, 'center', prog, true, '#2d231a');
+      } else if (type === 'LEDGER') {
+        drawWatercolorWash(0, 0, 46, 42, '#456f8f', 0.28 * prog, seed, prog, 3);
+        drawInkRect(-26, -24, 52, 48, prog, 1.7, seed + 1);
+        drawInkLine(-16, -12, 16, -12, prog, 1.2, seed + 2);
+        drawInkLine(-16, 0, 16, 0, prog, 1.2, seed + 3);
+        drawInkLine(-16, 12, 10, 12, prog, 1.2, seed + 4);
+        drawHandText("json • csv • sqlite", 0, 44, 13, 'center', prog, true, '#2d231a');
+      } else if (type === 'COMPASS') {
+        drawWatercolorWash(0, 0, 44, 44, '#4f8464', 0.30 * prog, seed, prog, 3);
+        drawInkCircle(0, 0, 26, 26, prog, 1.6, seed + 1);
+        drawInkPath([[0, -20], [6, 0], [0, 20], [-6, 0]], prog, 1.5, seed + 2, '#241c16', true);
+        drawHandText("os • pathlib", 0, 44, 13, 'center', prog, true, '#2d231a');
+      }
+      ctx.restore();
+    }
+
+    function renderScene4(t) {
+      // Open Craftsman's Travel Chest / Naturalist Satchel in bottom-center blooming with Standard Library & PyPI tools
+      const cx = 640, cy = 535;
+      const chestProg = smoothstep(0.0, 0.28, t);
+      const lidOpen = smoothstep(0.16, 0.42, t);
+      const pypiProg = smoothstep(0.66, 0.96, t);
+
+      // Warm amber, sage green, and Prussian blue radiance spilling out of the open chest
+      drawWatercolorWash(cx, 395, 420, 240, '#c98f3a', 0.24 * lidOpen, 401, lidOpen, 4);
+      drawWatercolorWash(cx - 210, 340, 240, 175, '#4f8464', 0.22 * lidOpen, 402, lidOpen, 3);
+      drawWatercolorWash(cx + 210, 340, 240, 175, '#456f8f', 0.22 * lidOpen, 403, lidOpen, 3);
+
+      // Hand-inked Naturalist / Craftsman Chest Base
+      drawWatercolorWash(cx, cy, 170, 90, '#8a623f', 0.32 * chestProg, 405, chestProg, 3);
+      drawInkRect(cx - 145, cy - 55, 290, 115, chestProg, 2.2, 406);
+      // Brass clasps & straps
+      drawInkRect(cx - 95, cy - 55, 22, 115, chestProg, 1.4, 407);
+      drawInkRect(cx + 73, cy - 55, 22, 115, chestProg, 1.4, 408);
+      drawInkRect(cx - 18, cy - 55, 36, 26, chestProg, 1.6, 409);
+      drawInkHatching(cx - 140, cy - 48, 42, 102, 7, chestProg, 410);
+
+      // Hinged Chest Lid lifting open organically
+      const lidH = lerp(18, 72, easeOutCubic(lidOpen));
+      drawInkPath([
+        [cx - 145, cy - 55],
+        [cx - 165, cy - 55 - lidH],
+        [cx + 165, cy - 55 - lidH],
+        [cx + 145, cy - 55]
+      ], chestProg, 2.0, 412, '#241c16', true);
+      drawHandText("import  standard_library", cx, cy + 8, 15, 'center', chestProg, true, '#2b1e12');
+
+      // Six Ready-Made Standard Library Instruments arcing out of the satchel
+      const instruments = [
+        { type: 'WATCH',    x: cx - 375, y: 365, appear: 0.24 },
+        { type: 'LENS',     x: cx - 235, y: 245, appear: 0.32 },
+        { type: 'ENVELOPE', x: cx - 75,  y: 200, appear: 0.40 },
+        { type: 'SCALE',    x: cx + 85,  y: 200, appear: 0.48 },
+        { type: 'LEDGER',   x: cx + 245, y: 245, appear: 0.56 },
+        { type: 'COMPASS',  x: cx + 380, y: 365, appear: 0.62 }
+      ];
+
+      instruments.forEach((inst, idx) => {
+        const ip = smoothstep(inst.appear, inst.appear + 0.16, t);
+        if (ip > 0.01) {
+          // Graceful ink ribbon rising from inside the chest to the floating instrument
+          const floatX = lerp(cx, inst.x, easeOutCubic(ip));
+          const floatY = lerp(cy - 65, inst.y, easeOutCubic(ip));
+          drawInkCurve(cx + (idx - 2.5) * 32, cy - 65, (cx + floatX) * 0.5, floatY + 45, floatX, floatY + 26, ip, 1.3, 420 + idx, 'rgba(62,48,34,0.55)');
+          drawLibraryInstrument(inst.type, floatX, floatY, ip, 430 + idx * 10);
+        }
+      });
+
+      // Outer Constellation of PyPI (500,000+ Open-Source Packages) blooming around the margin
+      if (pypiProg > 0.01) {
+        const outerArcPts = [];
+        for (let i = 0; i <= 14; i++) {
+          const ang = Math.PI + (i / 14) * Math.PI;
+          const ox = cx + Math.cos(ang) * 490;
+          const oy = 465 + Math.sin(ang) * 310;
+          outerArcPts.push([ox, oy]);
+          if (i > 0 && i < 14 && i % 2 === 0) {
+            drawInkCircle(ox, oy, 4, 4, pypiProg, 1.4, 495 + i, '#3b6990');
+            drawWatercolorWash(ox, oy, 16, 16, i % 4 === 0 ? '#d4a346' : '#4f8464', 0.30 * pypiProg, 510 + i, pypiProg, 2);
+          }
+        }
+        drawInkPath(outerArcPts, pypiProg, 1.1, 530, 'rgba(59,105,144,0.45)');
+        drawHandText("Plus half a million community packages ready at a single command (PyPI)", cx, 646, 14, 'center', pypiProg, true, '#3a546b');
+      }
+    }
+
+    // ============================================================================
+    // SCENE 5 — THE UNIVERSAL BRIDGE (Glue Language & C/C++ Interoperability)
+    // ============================================================================
+    function drawIslandFoundry(x, y, label, sub, type, prog, seed) {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.translate(x, y);
+
+      const washes = { C: '#a85d44', FORTRAN: '#4a6b8a', RUST: '#b56e3a', GPU: '#4a7d65' };
+      drawWatercolorWash(0, 0, 92, 62, washes[type] || '#5a748a', 0.30 * prog, seed, prog, 3);
+      // Island rocky shelf
+      drawInkCurve(-76, 22, 0, 42, 76, 22, prog, 1.7, seed + 1);
+      drawInkLine(-76, 22, 76, 22, prog, 1.3, seed + 2);
+
+      if (type === 'C') {
+        // Forged Iron Foundry chimney & anvil
+        drawInkRect(-42, -32, 54, 54, prog, 1.6, seed + 3);
+        drawInkRect(12, -56, 18, 78, prog, 1.6, seed + 4);
+        drawInkCurve(21, -60, 32, -78, 52, -72, prog, 1.2, seed + 5, 'rgba(80,66,56,0.55)');
+      } else if (type === 'FORTRAN') {
+        // Astronomical Dome Observatory
+        drawInkRect(-38, -14, 76, 36, prog, 1.6, seed + 3);
+        drawInkCurve(-36, -14, 0, -68, 36, -14, prog, 1.7, seed + 4);
+        drawInkLine(14, -36, 44, -56, prog, 2.2, seed + 5);
+      } else if (type === 'RUST') {
+        // Precision Clockwork Mill & Gear Tower
+        drawInkRect(-28, -42, 56, 64, prog, 1.6, seed + 3);
+        drawClockworkGear(0, -14, 18, 8, currentTime * 0.7, prog, seed + 4, '#b56e3a');
+      } else {
+        // Parallel Waterwheels / GPU Matrix Engines
+        for (let w = -1; w <= 1; w++) {
+          drawInkCircle(w * 28, -8, 13, 13, prog, 1.4, seed + 3 + w);
+          drawInkLine(w * 28 - 12, -8, w * 28 + 12, -8, prog, 1.1, seed + 8 + w);
+          drawInkLine(w * 28, -20, w * 28, 4, prog, 1.1, seed + 12 + w);
+        }
+      }
+      drawHandText(label, 0, 50, 14.5, 'center', prog, false, '#261d16');
+      drawHandText(sub, 0, 67, 11.5, 'center', prog * 0.85, true, '#5a4738');
+      ctx.restore();
+    }
+
+    function renderScene5(t) {
+      // Four specialized high-speed language islands separated by watercolor sea;
+      // Python stands at the central pavilion weaving graceful arched suspension bridges to harness them all!
+      const cx = 640, cy = 415;
+      const seaProg = smoothstep(0.0, 0.25, t);
+      const islandProg = smoothstep(0.06, 0.36, t);
+      const bridgeProg = smoothstep(0.32, 0.76, t);
+      const flowProg = smoothstep(0.64, 0.98, t);
+
+      // Atmospheric watercolor ocean & sea ripples
+      drawWatercolorWash(cx, cy, 520, 265, '#4b7896', 0.24 * seaProg, 501, seaProg, 4);
+      for (let w = 0; w < 12; w++) {
+        const wx = 190 + hash(w * 9.3) * 860;
+        const wy = 210 + hash(w * 5.1) * 400;
+        drawInkCurve(wx - 22, wy, wx, wy - 6, wx + 22, wy, seaProg, 0.9, 505 + w, 'rgba(46,78,102,0.35)');
+      }
+
+      const islands = [
+        { x: 265, y: 265, label: "C / C++", sub: "Native Compiled Speed", type: "C" },
+        { x: 1015, y: 265, label: "Fortran", sub: "Linear Algebra & Physics", type: "FORTRAN" },
+        { x: 265, y: 550, label: "Rust & Systems", sub: "Safe Native Extensions", type: "RUST" },
+        { x: 1015, y: 550, label: "CUDA & GPUs", sub: "Parallel Matrix Engines", type: "GPU" }
+      ];
+
+      islands.forEach((isl, idx) => {
+        const ip = clamp((islandProg - idx * 0.06) * 1.5, 0, 1);
+        drawIslandFoundry(isl.x, isl.y, isl.label, isl.sub, isl.type, ip, 520 + idx * 20);
+      });
+
+      // GRACEFUL HAND-INKED SUSPENSION BRIDGES WEAVING FROM PYTHON CENTER TO EVERY ISLAND
+      islands.forEach((isl, idx) => {
+        const bp = clamp((bridgeProg - idx * 0.08) * 1.6, 0, 1);
+        if (bp > 0.01) {
+          const mx = (cx + isl.x) * 0.5;
+          const my = (cy + isl.y) * 0.5 - 48;
+          drawWatercolorBrushStroke(cx, cy, isl.x, isl.y, 18, idx % 2 === 0 ? '#3b6990' : '#d4a346', 0.28, 600 + idx, bp);
+          // Main bridge arch & lower deck
+          drawInkCurve(cx, cy, mx, my, isl.x, isl.y, bp, 2.2, 610 + idx, '#261d16');
+          drawInkCurve(cx, cy + 12, mx, my + 24, isl.x, isl.y + 12, bp, 1.5, 620 + idx, '#261d16');
+
+          // Vertical suspension cables along the bridge span
+          for (let s = 1; s <= 5; s++) {
+            const st = s / 6;
+            const mt = 1 - st;
+            const px = mt * mt * cx + 2 * mt * st * mx + st * st * isl.x;
+            const pyTop = mt * mt * cy + 2 * mt * st * my + st * st * isl.y;
+            const pyBot = mt * mt * (cy + 12) + 2 * mt * st * (my + 24) + st * st * (isl.y + 12);
+            if (bp > st) {
+              drawInkLine(px, pyTop, px, pyBot, 1.0, 1.0, 630 + idx * 6 + s);
+            }
+          }
+
+          // Flowing watercolor light beads traveling across the bridges (calling C/GPU seamlessly from Python)
+          if (flowProg > 0.05) {
+            const pT = fract(currentTime * 0.36 + idx * 0.25);
+            const mt = 1 - pT;
+            const bx = mt * mt * cx + 2 * mt * pT * mx + pT * pT * isl.x;
+            const by = mt * mt * cy + 2 * mt * pT * my + pT * pT * isl.y;
+            drawWatercolorWash(bx, by, 18, 18, '#d4a346', 0.55 * flowProg, 660 + idx, 1.0, 2);
+            drawInkCircle(bx, by, 4, 4, flowProg, 1.5, 665 + idx, '#241c16');
+          }
+        }
+      });
+
+      // CENTRAL PYTHON PAVILION / HUB MEDALLION
+      const hubProg = smoothstep(0.18, 0.48, t);
+      drawWatercolorWash(cx, cy, 118, 108, '#f5ebd6', 0.85 * hubProg, 680, hubProg, 2);
+      drawInkCircle(cx, cy, 94, 94, hubProg, 2.2, 681);
+      drawInkCircle(cx, cy, 86, 86, hubProg, 1.1, 682, 'rgba(59,105,144,0.6)');
+      drawPythonEmblem(cx, cy - 6, 0.95, hubProg, 685, 0);
+      drawHandText("PYTHON", cx, cy + 68, 14, 'center', hubProg, false, '#264461');
+
+      if (flowProg > 0.1) {
+        drawHandText("“Write with the simplicity of Python — execute with the power of C & silicon.”", cx, 672, 14.5, 'center', flowProg, true, '#3a2d22');
+      }
+    }
+
+    // ============================================================================
+    // SCENE 6 — FROM SKETCH TO PROTOTYPE IN A HEARTBEAT (Velocity & Expressiveness)
+    // ============================================================================
+    function drawHourglass(cx, cy, prog, sandFrac, seed) {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      drawWatercolorWash(0, 0, 32, 46, '#a68055', 0.24 * prog, seed, prog, 2);
+      // Wooden frame top & bottom
+      drawInkLine(-24, -40, 24, -40, prog, 2.2, seed + 1);
+      drawInkLine(-24, 40, 24, 40, prog, 2.2, seed + 2);
+      drawInkLine(-20, -40, -20, 40, prog, 1.3, seed + 3);
+      drawInkLine(20, -40, 20, 40, prog, 1.3, seed + 4);
+      // Glass bulbs
+      drawInkPath([[-16, -38], [16, -38], [2, 0], [16, 38], [-16, 38], [-2, 0]], prog, 1.5, seed + 5, '#241c16', true);
+      // Slowly trickling sand line
+      const topH = 26 * (1 - sandFrac);
+      const botH = 26 * sandFrac;
+      if (topH > 2) drawWatercolorWash(0, -14, 9, topH * 0.45, '#c9964c', 0.55 * prog, seed + 6, 1.0, 2);
+      if (botH > 2) drawWatercolorWash(0, 36 - botH * 0.4, 11, botH * 0.45, '#c9964c', 0.55 * prog, seed + 7, 1.0, 2);
+      drawInkLine(0, 0, 0, 34, prog, 1.0, seed + 8, '#a67632');
+      ctx.restore();
+    }
+
+    function drawWatercolorBird(x, y, scale, wingPhase, prog, seed, color = '#3b6990') {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      const flap = Math.sin(wingPhase) * 14;
+      drawWatercolorWash(0, 0, 26, 18, color, 0.36 * prog, seed, prog, 2);
+      // Body & Beak
+      drawInkCurve(-22, 4, 0, -6, 20, 2, prog, 1.6, seed + 1);
+      drawInkCurve(-22, 4, 0, 12, 20, 2, prog, 1.5, seed + 2);
+      drawInkPath([[19, 1], [27, 4], [19, 6]], prog, 1.3, seed + 3);
+      // Flapping ink wings
+      drawInkCurve(-4, 0, -14, -22 + flap, 12, -16 + flap, prog, 1.6, seed + 4);
+      drawInkCurve(2, 1, -6, -18 - flap * 0.6, 16, -12 - flap * 0.6, prog, 1.4, seed + 5);
+      // Tail feathers
+      drawInkPath([[-22, 4], [-34, -2], [-31, 9], [-22, 4]], prog, 1.3, seed + 6);
+      ctx.restore();
+    }
+
+    function renderScene6(t) {
+      // Split Drafting Studio: Left side = Heavy Compile-Wait Scaffolding & Hourglass;
+      // Right side = Interactive Python Sketchbook where drawings spring alive into flight in seconds!
+      const cx = 640;
+      const splitProg = smoothstep(0.0, 0.22, t);
+      const leftBuild = smoothstep(0.10, 0.85, t);
+      const rightFlight = smoothstep(0.18, 0.94, t);
+
+      // Divider rule between the two workshops
+      drawInkLine(cx, 130, cx, 665, splitProg, 1.2, 600, 'rgba(72,56,42,0.38)');
+
+      // --- LEFT PANEL: HEAVY COMPILE-BUILD CYCLE ---
+      drawWatercolorWash(345, 415, 250, 205, '#7a6c5d', 0.24 * splitProg, 601, splitProg, 3);
+      drawHandText("Heavy Compiled Ceremony", 345, 160, 16, 'center', splitProg, true, '#544639');
+      drawHandText("Edit → Configure → Compile → Link → Debug", 345, 184, 12, 'center', splitProg * 0.85, false, '#6e5d4e');
+
+      // Stone wall scaffolding rising very slowly
+      const scaffoldH = lerp(35, 135, leftBuild);
+      drawInkLine(155, 585, 535, 585, splitProg, 1.9, 605);
+      drawInkRect(200, 585 - scaffoldH, 165, scaffoldH, splitProg, 1.7, 606);
+      // Heavy timber scaffolding poles & diagonal braces
+      drawInkLine(185, 585, 185, 345, splitProg, 1.6, 607);
+      drawInkLine(380, 585, 380, 345, splitProg, 1.6, 608);
+      for (let tier = 0; tier < 3; tier++) {
+        const ty = 530 - tier * 58;
+        drawInkLine(180, ty, 385, ty, leftBuild, 1.3, 610 + tier);
+        drawInkLine(185, ty, 380, ty - 58, leftBuild, 0.9, 615 + tier, 'rgba(56,44,34,0.45)');
+      }
+      drawInkHatching(204, 585 - scaffoldH + 4, 156, Math.max(4, scaffoldH - 8), 8, leftBuild, 620);
+
+      // Slowly dripping Hourglass beside the scaffolding
+      drawHourglass(460, 510, splitProg, fract(t * 0.7), 625);
+      drawHandText("Waiting on build...", 460, 568, 12, 'center', splitProg * 0.85, true, '#69533e');
+
+      // --- RIGHT PANEL: PYTHON RAPID PROTOTYPING & LIVE INTERACTION ---
+      drawWatercolorWash(940, 390, 275, 225, '#47789c', 0.25 * rightFlight, 630, rightFlight, 4);
+      drawWatercolorWash(980, 310, 220, 175, '#c77a42', 0.22 * rightFlight, 631, rightFlight, 3);
+      drawWatercolorWash(870, 480, 210, 145, '#628f6b', 0.22 * rightFlight, 632, rightFlight, 3);
+
+      drawHandText("Python Rapid Prototyping", 935, 160, 16, 'center', splitProg, true, '#244a6b');
+      drawHandText("Idea → Interactive Prompt (>>>) → Living Creation", 935, 184, 12, 'center', splitProg * 0.85, false, '#3d5e7a');
+
+      // Open interactive sketchbook on lower right table
+      drawInkLine(715, 585, 1155, 585, splitProg, 1.9, 635);
+      drawInkPath([[755, 585], [785, 535], [1085, 535], [1115, 585]], splitProg, 1.8, 636, '#241c16', true);
+      drawHandText(">>> launch_prototype()", 935, 560, 15, 'center', smoothstep(0.15, 0.35, t), false, '#264b6b');
+
+      // Living watercolor creations springing straight off the sketchbook page!
+      // 1. A soaring flock of 4 hand-painted watercolor birds rising into the upper sky
+      const birds = [
+        { sx: 870, sy: 525, ex: 790, ey: 270, col: '#3b6990', d: 0.16 },
+        { sx: 925, sy: 525, ex: 925, ey: 245, col: '#d4a346', d: 0.24 },
+        { sx: 965, sy: 525, ex: 1065, ey: 280, col: '#4f8464', d: 0.32 },
+        { sx: 910, sy: 525, ex: 995, ey: 355, col: '#c77a42', d: 0.40 }
+      ];
+      birds.forEach((b, i) => {
+        const bp = smoothstep(b.d, b.d + 0.34, t);
+        if (bp > 0.01) {
+          const curX = lerp(b.sx, b.ex, easeOutCubic(bp)) + Math.sin(currentTime * 1.6 + i) * 10;
+          const curY = lerp(b.sy, b.ey, easeOutCubic(bp)) + Math.cos(currentTime * 2.1 + i) * 8;
+          // Graceful trailing calligraphy flourish behind each bird
+          drawInkCurve(b.sx, b.sy, (b.sx + curX) * 0.5 + 25, (b.sy + curY) * 0.5, curX, curY, bp, 1.1, 640 + i, 'rgba(59,105,144,0.42)');
+          drawWatercolorBird(curX, curY, 0.92 + (i % 2) * 0.14, currentTime * 5.5 + i * 1.7, bp, 650 + i * 10, b.col);
+        }
+      });
+
+      // 2. Illustrated spinning windmill & arched bridge springing effortlessly beside the page
+      const millProg = smoothstep(0.42, 0.72, t);
+      if (millProg > 0.01) {
+        const mx = 805, my = 495;
+        drawWatercolorWash(mx, my - 35, 42, 55, '#628f6b', 0.25 * millProg, 690, millProg, 2);
+        drawInkPath([[mx - 24, my + 40], [mx - 14, my - 42], [mx + 14, my - 42], [mx + 24, my + 40]], millProg, 1.6, 691, '#241c16', true);
+        // Rotating sails
+        ctx.save();
+        ctx.translate(mx, my - 32);
+        ctx.rotate(currentTime * 1.1);
+        for (let s = 0; s < 4; s++) {
+          ctx.rotate(Math.PI * 0.5);
+          drawInkLine(0, 0, 0, -44, millProg, 1.5, 692 + s);
+          drawInkRect(0, -42, 12, 30, millProg, 1.1, 696 + s);
+        }
+        ctx.restore();
+      }
+
+      // Expressiveness comparative ratio note at bottom
+      const ratioAlpha = smoothstep(0.66, 0.88, t);
+      drawHandText("10× faster iteration — test ideas while they are still alive in your mind.", 935, 635, 13.5, 'center', ratioAlpha, true, '#284a66');
+    }
+
+    // ============================================================================
+    // SCENE 7 — THE ALCHEMIST OF DATA & DISCOVERY (Scientific Computing & Ecosystem)
+    // ============================================================================
+    function renderScene7(t) {
+      // Storm of scattered raw numerals & fragmented scraps (left) passes through a hand-inked
+      // Python Optical Prism (center) and blooms into luminous data graphs, celestial orbits & botanical strata (right)!
+      const cx = 640, cy = 405;
+      const chaosProg = smoothstep(0.0, 0.35, t);
+      const prismProg = smoothstep(0.14, 0.42, t);
+      const insightProg = smoothstep(0.36, 0.92, t);
+
+      // Left storm muted slate wash; Right discovery radiant indigo, emerald, and golden washes
+      drawWatercolorWash(265, cy, 240, 210, '#5a6875', 0.26 * chaosProg, 701, chaosProg, 3);
+      drawWatercolorWash(945, 290, 270, 155, '#335c81', 0.30 * insightProg, 702, insightProg, 4);
+      drawWatercolorWash(960, 440, 270, 145, '#4b856b', 0.28 * insightProg, 703, insightProg, 4);
+      drawWatercolorWash(935, 565, 250, 120, '#d19b3e', 0.28 * insightProg, 704, insightProg, 3);
+
+      // LEFT: Swirling cloud of chaotic raw data numerals & unformatted measurements
+      const rawBits = ["0.418", "94.2", "NaN", "17.09", "4021", "-0.83", "3.141", "88.4", "null", "0.002", "512.7", "64.1", "err", "2.718", "109.5", "0.97"];
+      rawBits.forEach((val, i) => {
+        const ang = i * 1.15 + currentTime * 0.28;
+        const rad = 55 + (i % 5) * 32;
+        const rx = 250 + Math.cos(ang) * rad * 1.25;
+        const ry = cy + Math.sin(ang) * rad * 0.92;
+        const rp = clamp((chaosProg - i * 0.02) * 1.8, 0, 1);
+        drawHandText(val, rx, ry, 13 + (i % 3) * 2, 'center', rp * 0.72, i % 2 === 0, '#3a342e');
+        // Incoming data stream ink filaments pulled toward the prism
+        if (prismProg > 0.2) {
+          drawInkCurve(rx, ry, 420, cy + (ry - cy) * 0.35, 545, cy, prismProg, 0.85, 710 + i, 'rgba(62,56,48,0.34)');
+        }
+      });
+
+      // CENTER: HAND-INKED OPTICAL PRISM & PYTHON ALCHEMIST LENS
+      drawWatercolorWash(cx - 25, cy, 98, 98, '#d4a346', 0.32 * prismProg, 730, prismProg, 3);
+      drawWatercolorWash(cx - 25, cy, 78, 78, '#3b6990', 0.28 * prismProg, 731, prismProg, 3);
+      // Triangular Crystal Prism in ink
+      drawInkPath([[cx - 25, cy - 108], [cx + 75, cy + 78], [cx - 125, cy + 78]], prismProg, 2.5, 732, '#241c16', true);
+      drawInkLine(cx - 25, cy - 108, cx - 10, cy + 78, prismProg, 1.1, 733, 'rgba(59,105,144,0.55)');
+      drawHandText("NumPy • Pandas • SciPy", cx - 25, cy + 106, 13.5, 'center', prismProg, true, '#2b4963');
+
+      // RIGHT: THREE HARMONIOUS VISUALIZATIONS EMERGING FROM THE PRISM
+      if (insightProg > 0.01) {
+        // 1. Top Beam -> Celestial Orbit / Black Hole & Astrophysics Discovery (Event Horizon Telescope used Python!)
+        drawInkLine(cx + 28, cy - 32, 795, 255, insightProg, 1.5, 740, '#335c81');
+        const ox = 955, oy = 250;
+        drawInkCircle(ox, oy, 112, 46, insightProg, 1.4, 741, '#264461');
+        drawInkCircle(ox, oy, 68, 28, insightProg, 1.2, 742, '#264461');
+        drawWatercolorWash(ox, oy, 26, 26, '#d19b3e', 0.65 * insightProg, 743, insightProg, 3);
+        drawInkCircle(ox, oy, 16, 16, insightProg, 1.8, 744);
+        // Orbiting planet & constellation stars
+        const pAng = currentTime * 0.9;
+        drawInkCircle(ox + Math.cos(pAng) * 112, oy + Math.sin(pAng) * 46, 6, 6, insightProg, 1.6, 745, '#8f3a2b');
+        drawHandText("Astrophysics & Simulation", ox, oy + 66, 13, 'center', insightProg, true, '#24415c');
+
+        // 2. Middle Beam -> Flowing Statistical Curve & Distribution (Matplotlib / Data Science)
+        drawInkLine(cx + 42, cy, 785, 425, insightProg, 1.5, 750, '#4b856b');
+        const gx = 805, gy = 460;
+        drawInkLine(gx, gy, gx + 295, gy, insightProg, 1.6, 751);
+        drawInkLine(gx, gy, gx, gy - 105, insightProg, 1.6, 752);
+        const curvePts = [];
+        for (let k = 0; k <= 24; k++) {
+          const xNorm = k / 24;
+          const px = gx + xNorm * 285;
+          const bell = Math.exp(-Math.pow((xNorm - 0.52) * 3.4, 2)) * 84 + Math.sin(xNorm * 9) * 10;
+          curvePts.push([px, gy - 8 - bell]);
+        }
+        drawInkPath(curvePts, insightProg, 2.2, 753, '#2d6149');
+        // Data scatter points painted along the trend
+        for (let d = 0; d < 10; d++) {
+          const dx = gx + 22 + d * 27;
+          const xNorm = (dx - gx) / 285;
+          const bell = Math.exp(-Math.pow((xNorm - 0.52) * 3.4, 2)) * 84;
+          const dy = gy - 12 - bell + (hash(d * 7.7) - 0.5) * 26;
+          drawInkCircle(dx, dy, 3.5, 3.5, insightProg, 1.4, 755 + d, '#b55442');
+        }
+        drawHandText("Data Analysis & Visualization", gx + 148, gy + 22, 13, 'center', insightProg, true, '#2b5743');
+
+        // 3. Bottom Beam -> Double Helix / Genomics & Life Sciences
+        drawInkLine(cx + 55, cy + 38, 795, 585, insightProg, 1.5, 770, '#c28832');
+        const hx = 815, hy = 588;
+        const strand1 = [], strand2 = [];
+        for (let s = 0; s <= 18; s++) {
+          const sx = hx + s * 15;
+          const ph = s * 0.55 + currentTime * 1.4;
+          const y1 = hy + Math.sin(ph) * 26;
+          const y2 = hy - Math.sin(ph) * 26;
+          strand1.push([sx, y1]);
+          strand2.push([sx, y2]);
+          if (s % 2 === 0 && insightProg > s / 18) {
+            drawInkLine(sx, y1, sx, y2, 1.0, 1.1, 775 + s, 'rgba(130,86,34,0.55)');
+          }
+        }
+        drawInkPath(strand1, insightProg, 1.9, 796, '#335c81');
+        drawInkPath(strand2, insightProg, 1.9, 797, '#b57228');
+        drawHandText("Bioinformatics & Research", hx + 135, hy + 46, 13, 'center', insightProg, true, '#6e4b1c');
+      }
+    }
+
+    // ============================================================================
+    // SCENE 8 — THE LOOM OF WEB & EVERYDAY CRAFT (Web, DevOps & Automation)
+    // ============================================================================
+    function drawWorkshopStation(type, x, y, prog, seed) {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.translate(x, y);
+
+      if (type === 'WEB') {
+        drawWatercolorWash(0, 0, 72, 56, '#4a7f5e', 0.28 * prog, seed, prog, 3);
+        // Illustrated Archway Web Portal & Window
+        drawInkRect(-48, -36, 96, 72, prog, 1.7, seed + 1);
+        drawInkLine(-48, -18, 48, -18, prog, 1.3, seed + 2);
+        drawInkCircle(-36, -27, 3, 3, prog, 1.2, seed + 3);
+        drawInkCircle(-25, -27, 3, 3, prog, 1.2, seed + 4);
+        drawInkRect(-36, -8, 34, 32, prog, 1.2, seed + 5);
+        drawInkLine(8, -4, 38, -4, prog, 1.2, seed + 6);
+        drawInkLine(8, 8, 38, 8, prog, 1.2, seed + 7);
+        drawInkLine(8, 20, 28, 20, prog, 1.2, seed + 8);
+        drawHandText("Web Portals", 0, 52, 13.5, 'center', prog, false);
+        drawHandText("Django • FastAPI • Flask", 0, 68, 11, 'center', prog * 0.85, true, '#4e5d52');
+      } else if (type === 'CLOUD') {
+        drawWatercolorWash(0, 0, 74, 54, '#4c7291', 0.28 * prog, seed, prog, 3);
+        // Illustrated Cloud & Server Stacks
+        drawInkCurve(-46, 8, -56, -24, -18, -28, prog, 1.6, seed + 1);
+        drawInkCurve(-18, -28, 4, -46, 28, -24, prog, 1.6, seed + 2);
+        drawInkCurve(28, -24, 58, -18, 46, 8, prog, 1.6, seed + 3);
+        drawInkLine(-46, 8, 46, 8, prog, 1.5, seed + 4);
+        drawInkRect(-26, 12, 52, 24, prog, 1.5, seed + 5);
+        drawInkLine(-18, 24, 18, 24, prog, 1.2, seed + 6);
+        drawHandText("Cloud & DevOps", 0, 52, 13.5, 'center', prog, false);
+        drawHandText("Orchestration & APIs", 0, 68, 11, 'center', prog * 0.85, true, '#3e566b');
+      } else if (type === 'POST') {
+        drawWatercolorWash(0, 0, 72, 54, '#b55d43', 0.28 * prog, seed, prog, 3);
+        // Automated Sorting Press / Flying Envelopes & Documents
+        drawInkRect(-42, -26, 56, 36, prog, 1.6, seed + 1);
+        drawInkPath([[-42, -26], [-14, -4], [14, -26]], prog, 1.4, seed + 2);
+        drawInkRect(-12, -4, 56, 36, prog, 1.6, seed + 3);
+        drawInkPath([[-12, -4], [16, 18], [44, -4]], prog, 1.4, seed + 4);
+        drawHandText("Everyday Automation", 0, 52, 13.5, 'center', prog, false);
+        drawHandText("Files • Reports • Bots", 0, 68, 11, 'center', prog * 0.85, true, '#6e4538');
+      } else if (type === 'TEST') {
+        drawWatercolorWash(0, 0, 72, 54, '#c9933e', 0.28 * prog, seed, prog, 3);
+        // Illuminated Shield & Checkmark Inspection Lantern
+        drawInkPath([[0, -36], [34, -22], [28, 14], [0, 36], [-28, 14], [-34, -22]], prog, 1.7, seed + 1, '#241c16', true);
+        drawInkPath([[-13, 0], [-3, 12], [16, -12]], prog, 2.2, seed + 2, '#2d6149');
+        drawHandText("Security & Testing", 0, 52, 13.5, 'center', prog, false);
+        drawHandText("Quality & Reliability", 0, 68, 11, 'center', prog * 0.85, true, '#6e5226');
+      }
+      ctx.restore();
+    }
+
+    function renderScene8(t) {
+      // A single graceful hand-inked Loom / Conductor's Baton in the center weaving living watercolor ribbons
+      // to 4 distinct realms of craft (Web Portals, Cloud/DevOps, Everyday Automation, Security/Testing)
+      const cx = 640, cy = 405;
+      const loomProg = smoothstep(0.0, 0.30, t);
+      const stationProg = smoothstep(0.18, 0.56, t);
+      const weaveProg = smoothstep(0.42, 0.94, t);
+
+      // Warm forest green, burnt sienna, and slate washes
+      drawWatercolorWash(cx, cy, 340, 225, '#4a7f5e', 0.22 * loomProg, 801, loomProg, 4);
+      drawWatercolorWash(cx - 260, cy + 40, 220, 175, '#b55d43', 0.20 * stationProg, 802, stationProg, 3);
+      drawWatercolorWash(cx + 260, cy - 40, 220, 175, '#4c7291', 0.20 * stationProg, 803, stationProg, 3);
+
+      // CENTRAL HAND-INKED JACQUARD LOOM / CONDUCTING SCRIPT SCROLL
+      drawWatercolorWash(cx, cy, 108, 128, '#e8d5b3', 0.72 * loomProg, 805, loomProg, 2);
+      // Loom timber arch frame
+      drawInkRect(cx - 82, cy - 110, 164, 220, loomProg, 2.2, 806);
+      drawInkLine(cx - 95, cy - 110, cx + 95, cy - 110, loomProg, 2.5, 807);
+      drawInkLine(cx - 95, cy + 110, cx + 95, cy + 110, loomProg, 2.5, 808);
+      // Vertical warp threads vibrating gently inside the loom
+      for (let w = -4; w <= 4; w++) {
+        const wx = cx + w * 14;
+        const vib = Math.sin(currentTime * 3.5 + w) * 2.5;
+        drawInkCurve(wx, cy - 108, wx + vib, cy, wx, cy + 108, loomProg, 1.0, 810 + w, 'rgba(65,50,36,0.52)');
+      }
+      // Animated weaving shuttle gliding back and forth across the loom
+      const shuttleX = cx + Math.sin(currentTime * 2.4) * 58;
+      const shuttleY = cy - 35 + Math.cos(currentTime * 1.2) * 35;
+      drawWatercolorWash(shuttleX, shuttleY, 26, 12, '#d4a346', 0.55 * loomProg, 825, loomProg, 2);
+      drawInkPath([[shuttleX - 24, shuttleY], [shuttleX, shuttleY - 9], [shuttleX + 24, shuttleY], [shuttleX, shuttleY + 9]], loomProg, 1.7, 826, '#241c16', true);
+      drawHandText("script.py", cx, cy + 132, 14, 'center', loomProg, true, '#2d4e3b');
+
+      // Four Workshop Stations around the Loom
+      const stations = [
+        { type: 'WEB',   x: 260,  y: 255, col: '#4a7f5e' },
+        { type: 'CLOUD', x: 1020, y: 255, col: '#4c7291' },
+        { type: 'POST',  x: 260,  y: 550, col: '#b55d43' },
+        { type: 'TEST',  x: 1020, y: 550, col: '#c9933e' }
+      ];
+
+      stations.forEach((st, idx) => {
+        const sp = clamp((stationProg - idx * 0.08) * 1.6, 0, 1);
+        const startX = st.x < cx ? cx - 82 : cx + 82;
+        const startY = st.y < cy ? cy - 45 : cy + 45;
+        const ctrlX = (startX + st.x) * 0.5;
+        const ctrlY = (startY + st.y) * 0.5 + (st.y < cy ? -45 : 45);
+
+        // Woven ink ribbons carrying automated work outward from the loom
+        if (weaveProg > 0.01) {
+          drawWatercolorBrushStroke(startX, startY, st.x, st.y, 14, st.col, 0.24, 830 + idx, weaveProg);
+          drawInkCurve(startX, startY, ctrlX, ctrlY, st.x, st.y, weaveProg, 1.8, 840 + idx, '#261d16');
+          // Traveling woven spools along each ribbon
+          for (let p = 0; p < 2; p++) {
+            const rt = fract(currentTime * 0.30 + idx * 0.22 + p * 0.5);
+            const mt = 1 - rt;
+            const px = mt * mt * startX + 2 * mt * rt * ctrlX + rt * rt * st.x;
+            const py = mt * mt * startY + 2 * mt * rt * ctrlY + rt * rt * st.y;
+            drawWatercolorWash(px, py, 14, 14, st.col, 0.50 * weaveProg, 850 + idx * 2 + p, 1.0, 2);
+            drawInkCircle(px, py, 3.8, 3.8, weaveProg, 1.3, 860 + idx * 2 + p);
+          }
+        }
+        drawWorkshopStation(st.type, st.x, st.y, sp, 870 + idx * 15);
+      });
+    }
+
+    // ============================================================================
+    // SCENE 9 — THE MIND OF THE MACHINE (Artificial Intelligence & Deep Learning)
+    // ============================================================================
+    function renderScene9(t) {
+      // Woven threads rise into a hand-inked Neural Constellation & Botanical Brain orchestrated by Python
+      // Palette: Prussian Blue (#3b6990), Dusty Crimson (#b0564d), Golden Ochre (#d4a142)
+      const cx = 640, cy = 380;
+      const brainProg = smoothstep(0.0, 0.34, t);
+      const layerProg = smoothstep(0.22, 0.62, t);
+      const capProg = smoothstep(0.54, 0.94, t);
+
+      // Luminous watercolor triad across the parchment
+      drawWatercolorWash(cx - 190, cy - 15, 250, 195, '#3b6990', 0.30 * brainProg, 901, brainProg, 4);
+      drawWatercolorWash(cx + 190, cy - 15, 250, 195, '#b0564d', 0.28 * brainProg, 902, brainProg, 4);
+      drawWatercolorWash(cx, cy + 40, 270, 195, '#d4a142', 0.28 * brainProg, 903, brainProg, 4);
+
+      // Organic Botanical-Neural Brain Silhouette
+      const brainArcs = [
+        [cx - 210, cy + 25,  cx - 255, cy - 60,  cx - 175, cy - 125],
+        [cx - 175, cy - 125, cx - 95,  cy - 190, cx - 5,   cy - 170],
+        [cx - 5,   cy - 170, cx + 95,  cy - 190, cx + 175, cy - 125],
+        [cx + 175, cy - 125, cx + 255, cy - 55,  cx + 210, cy + 30],
+        [cx + 210, cy + 30,  cx + 185, cy + 110, cx + 95,  cy + 98],
+        [cx + 95,  cy + 98,  cx + 20,  cy + 140, cx - 45,  cy + 92],
+        [cx - 45,  cy + 92,  cx - 145, cy + 115, cx - 210, cy + 25]
+      ];
+      brainArcs.forEach((a, i) => {
+        drawInkCurve(a[0], a[1], a[2], a[3], a[4], a[5], brainProg, 2.2, 910 + i);
+      });
+
+      // Layered Deep Neural Network inside the Brain Silhouette (4 columns of nodes)
+      const columns = [
+        { x: cx - 145, ys: [cy - 65, cy - 10, cy + 45] },
+        { x: cx - 48,  ys: [cy - 105, cy - 45, cy + 15, cy + 72] },
+        { x: cx + 48,  ys: [cy - 105, cy - 45, cy + 15, cy + 72] },
+        { x: cx + 145, ys: [cy - 65, cy - 10, cy + 45] }
+      ];
+      const triad = ['#3b6990', '#d4a142', '#b0564d'];
+
+      // Synaptic ink pathways + flowing watercolor activation blooms
+      for (let c = 0; c < columns.length - 1; c++) {
+        const colA = columns[c], colB = columns[c + 1];
+        const cp = clamp((layerProg - c * 0.16) * 2.0, 0, 1);
+        colA.ys.forEach((ya, ia) => {
+          colB.ys.forEach((yb, ib) => {
+            const idx = c * 16 + ia * 4 + ib;
+            drawInkLine(colA.x, ya, colB.x, yb, cp, 1.0, 920 + idx, 'rgba(38,30,22,0.45)');
+            if (cp > 0.5 && (ia + ib) % 2 === 0) {
+              const pT = fract(currentTime * 0.42 + idx * 0.13);
+              const px = lerp(colA.x, colB.x, pT);
+              const py = lerp(ya, yb, pT);
+              drawWatercolorWash(px, py, 16, 14, triad[idx % 3], 0.36 * cp, 960 + idx, 1.0, 2);
+            }
+          });
+        });
+      }
+
+      // Draw Neurons
+      columns.forEach((col, c) => {
+        const cp = clamp((layerProg - c * 0.14) * 2.2, 0, 1);
+        col.ys.forEach((ny, idx) => {
+          drawWatercolorWash(col.x, ny, 14, 14, triad[(c + idx) % 3], 0.44 * cp, 1010 + c * 5 + idx, cp, 2);
+          drawInkCircle(col.x, ny, 6.5, 6.5, cp, 1.6, 1030 + c * 5 + idx);
+        });
+      });
+
+      // Left & Right Satellite Pillars of Python's AI Dominance (PyTorch, Transformers, Vision, Reasoning)
+      if (capProg > 0.01) {
+        // Left Vignette: Computer Vision (Painted Eye & Botanical Lens)
+        const vx = 215, vy = 375;
+        drawWatercolorWash(vx, vy, 82, 65, '#3b6990', 0.28 * capProg, 1060, capProg, 3);
+        drawInkCurve(vx - 55, vy, vx, vy - 36, vx + 55, vy, capProg, 1.8, 1061);
+        drawInkCurve(vx - 55, vy, vx, vy + 36, vx + 55, vy, capProg, 1.8, 1062);
+        drawInkCircle(vx, vy, 18, 18, capProg, 1.6, 1063);
+        drawInkCircle(vx, vy, 7, 7, capProg, 1.6, 1064, '#241c16');
+        drawHandText("Vision & Perception", vx, vy + 54, 13.5, 'center', capProg, true, '#244663');
+        drawInkCurve(vx + 62, vy, 345, vy - 25, cx - 195, cy, capProg, 1.3, 1065, 'rgba(59,105,144,0.6)');
+
+        // Right Vignette: Generative Language & Reasoning (Quill & Luminous Constellation Scroll)
+        const lx = 1065, ly = 375;
+        drawWatercolorWash(lx, ly, 82, 65, '#b0564d', 0.28 * capProg, 1070, capProg, 3);
+        drawInkRect(lx - 42, ly - 32, 84, 64, capProg, 1.7, 1071);
+        for (let r = 0; r < 4; r++) {
+          drawInkLine(lx - 30, ly - 16 + r * 11, lx + 30, ly - 16 + r * 11, capProg, 1.2, 1072 + r);
+        }
+        // Spark of reasoning above scroll
+        drawInkLine(lx, ly - 54, lx, ly - 38, capProg, 1.5, 1077, '#b0564d');
+        drawInkLine(lx - 8, ly - 46, lx + 8, ly - 46, capProg, 1.5, 1078, '#b0564d');
+        drawHandText("Language & Reasoning", lx, ly + 54, 13.5, 'center', capProg, true, '#7a332c');
+        drawInkCurve(cx + 195, cy, 935, ly - 25, lx - 56, ly, capProg, 1.3, 1079, 'rgba(176,86,77,0.6)');
+
+        // Bottom Foundation Bar: PyTorch • TensorFlow • Scikit-Learn • JAX
+        drawHandText("PyTorch  •  TensorFlow  •  Scikit-Learn  •  JAX", cx, 575, 16, 'center', capProg, false, '#2b2017');
+        drawHandText("Almost every frontier AI breakthrough begins in a Python notebook.", cx, 604, 13.5, 'center', capProg, true, '#4f3f32');
+      }
+    }
+
+    // ============================================================================
+    // SCENE 10 — THE ZEN OF PYTHON & WHAT WE BUILD NEXT (Global Community & Finale)
+    // ============================================================================
+    function drawCreatorMedallion(role, x, y, prog, seed) {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.translate(x, y);
+      const colors = {
+        SCIENTIST: '#3b6990',
+        ARTISAN: '#4f8464',
+        CARTOGRAPHER: '#d4a346',
+        STUDENT: '#b0564d',
+        RESEARCHER: '#5b7a94'
+      };
+      drawWatercolorWash(0, 0, 48, 46, colors[role] || '#3b6990', 0.30 * prog, seed, prog, 3);
+      drawInkCircle(0, 0, 38, 38, prog, 1.6, seed + 1);
+      // Human portrait silhouette
+      drawInkCircle(-4, -10, 10, 11, prog, 1.5, seed + 2);
+      drawInkCurve(-22, 24, -4, 8, 16, 24, prog, 1.5, seed + 3);
+
+      if (role === 'SCIENTIST') {
+        drawInkPath([[12, -12], [12, -4], [4, 12], [20, 12], [12, -4]], prog, 1.4, seed + 4);
+        drawHandText("Scientist", 0, 52, 13, 'center', prog, true);
+      } else if (role === 'ARTISAN') {
+        drawInkRect(8, -10, 16, 18, prog, 1.3, seed + 4);
+        drawInkLine(11, -3, 21, -3, prog, 1.1, seed + 5);
+        drawHandText("Web Artisan", 0, 52, 13, 'center', prog, true);
+      } else if (role === 'CARTOGRAPHER') {
+        drawInkCircle(14, 2, 10, 10, prog, 1.3, seed + 4);
+        drawInkLine(14, -8, 14, 12, prog, 1.1, seed + 5);
+        drawHandText("Data Cartographer", 0, 52, 13, 'center', prog, true);
+      } else if (role === 'STUDENT') {
+        drawInkPath([[-16, 14], [0, 18], [16, 14], [16, 2], [0, 6], [-16, 2]], prog, 1.4, seed + 4, '#241c16', true);
+        drawHandText("First-Time Coder", 0, 52, 13, 'center', prog, true);
+      } else {
+        drawInkCircle(14, -4, 7, 7, prog, 1.4, seed + 4);
+        drawInkLine(14, -15, 14, -11, prog, 1.2, seed + 5);
+        drawInkLine(22, -4, 25, -4, prog, 1.2, seed + 6);
+        drawHandText("AI Researcher", 0, 52, 13, 'center', prog, true);
+      }
+      ctx.restore();
+    }
+
+    function renderScene10(t) {
+      // Phase A (0.0 -> 0.45): A painted globe encircled by 5 creators linked by Python's intertwined blue-and-gold ribbons
+      // Phase B (0.42 -> 1.00): Gentle watercolor bloom settles across the paper, revealing the illuminated Python emblem,
+      //                         the hand-inked ">>>" prompt, and the three timeless closing lines.
+      const cx = 640, cy = 370;
+      const globeProg = smoothstep(0.0, 0.26, t);
+      const rolesProg = smoothstep(0.10, 0.38, t);
+      const finaleFocus = smoothstep(0.46, 0.68, t);
+      const finalWash = smoothstep(0.58, 0.92, t);
+      const promptProg = smoothstep(0.66, 0.80, t);
+
+      // Final serene watercolor wash blooming across the entire folio
+      if (finalWash > 0.01) {
+        drawWatercolorWash(cx, cy + 15, 530, 315, '#d4a346', 0.22 * finalWash, 1101, finalWash, 5);
+        drawWatercolorWash(cx - 215, cy - 30, 330, 220, '#3b6990', 0.22 * finalWash, 1102, finalWash, 4);
+        drawWatercolorWash(cx + 215, cy + 30, 330, 220, '#548567', 0.20 * finalWash, 1103, finalWash, 4);
+      }
+
+      // --- EARTH & THE FIVE CONNECTED CREATORS (Recedes softly into background for the poetic finale) ---
+      const globeAlpha = lerp(1.0, 0.28, easeInOutCubic(finaleFocus));
+      const globeScale = lerp(1.0, 0.88, easeInOutCubic(finaleFocus));
+      ctx.save();
+      ctx.globalAlpha = globeAlpha;
+      ctx.translate(cx, cy - finaleFocus * 28);
+      ctx.scale(globeScale, globeScale);
+      ctx.translate(-cx, -cy);
+
+      const gr = 128;
+      drawWatercolorWash(cx, cy, gr * 1.15, gr * 1.15, '#3b6990', 0.34 * globeProg, 1110, globeProg, 4);
+      drawWatercolorWash(cx - 34, cy - 22, gr * 0.58, gr * 0.48, '#548567', 0.32 * globeProg, 1111, globeProg, 3);
+      drawWatercolorWash(cx + 42, cy + 25, gr * 0.54, gr * 0.44, '#548567', 0.32 * globeProg, 1112, globeProg, 3);
+      drawInkCircle(cx, cy, gr, gr, globeProg, 2.2, 1113);
+      drawInkCircle(cx, cy, gr * 0.48, gr, globeProg, 1.2, 1114);
+      drawInkLine(cx - gr, cy, cx + gr, cy, globeProg, 1.2, 1115);
+
+      const roles = ['SCIENTIST', 'ARTISAN', 'CARTOGRAPHER', 'STUDENT', 'RESEARCHER'];
+      const coords = [];
+      for (let i = 0; i < 5; i++) {
+        const ang = -Math.PI * 0.5 + (i / 5) * Math.PI * 2;
+        coords.push([cx + Math.cos(ang) * 270, cy + Math.sin(ang) * 205]);
+      }
+
+      const netMerge = smoothstep(0.18, 0.44, t);
+      for (let i = 0; i < 5; i++) {
+        const [x1, y1] = coords[i];
+        const [x2, y2] = coords[(i + 1) % 5];
+        drawInkCurve(x1, y1, cx, cy, x2, y2, netMerge, 1.5, 1120 + i, i % 2 === 0 ? '#3b6990' : '#a87b2d');
+        drawInkLine(x1, y1, x2, y2, netMerge, 1.3, 1126 + i, 'rgba(38,29,22,0.65)');
+      }
+
+      roles.forEach((role, idx) => {
+        const rp = clamp((rolesProg - idx * 0.04) * 1.4, 0, 1);
+        drawCreatorMedallion(role, coords[idx][0], coords[idx][1], rp, 1140 + idx * 15);
+      });
+      ctx.restore();
+
+      // --- FOREGROUND FINALE: ILLUMINATED PYTHON EMBLEM & HAND-INKED ">>>" PROMPT ---
+      if (finaleFocus > 0.01) {
+        drawPythonEmblem(cx, 295, 1.38, finaleFocus, 1220, Math.sin(currentTime * 0.5) * 0.03);
+      }
+
+      if (promptProg > 0.01) {
+        const py = 435;
+        drawWatercolorWash(cx, py, 95, 34, '#3b6990', 0.24 * promptProg, 1240, promptProg, 3);
+        // Hand-inked three Python chevrons:  >  >  >
+        for (let c = -1; c <= 1; c++) {
+          const chX = cx + c * 22 - 14;
+          const cp = clamp((promptProg - (c + 1) * 0.22) * 2.2, 0, 1);
+          drawInkPath([[chX - 7, py - 11], [chX + 7, py], [chX - 7, py + 11]], cp, 2.7, 1242 + c, '#244663');
+        }
+        // Gently breathing ink cursor bar after ">>>"
+        const blink = 0.45 + 0.55 * Math.sin(currentTime * 3.8);
+        drawInkLine(cx + 32, py + 11, cx + 52, py + 11, promptProg * blink, 2.6, 1248, '#a87625');
+      }
+
+      // FINAL THREE POETIC LINES INTEGRATED NATURALLY INTO THE ILLUSTRATION
+      const l1 = smoothstep(0.66, 0.76, t);
+      const l2 = smoothstep(0.75, 0.85, t);
+      const l3 = smoothstep(0.84, 0.94, t);
+
+      if (l1 > 0.01) {
+        drawWatercolorWash(cx, 565, 305, 86, '#f2e7d2', 0.48 * l1, 1260, l1, 2);
+        drawHandText("Simple is better than complex.", cx, 520, 22, 'center', l1, true, '#261d16');
+        drawHandText("Readability counts.", cx, 562, 22, 'center', l2, true, '#261d16');
+        drawHandText("What will you create?", cx, 610, 26, 'center', l3, false, '#285175');
+      }
+    }
+
+    // ============================================================================
+    // BOOK CHAPTER HEADERS & MARGINALIA OVERLAY
+    // ============================================================================
+    function renderBookMarginalia(sceneIdx, sceneT) {
+      const s = SCENES[sceneIdx];
+      const fadeIn = smoothstep(0.0, 0.09, sceneT);
+      const fadeOut = sceneIdx === 9
+        ? 1.0 - smoothstep(0.58, 0.68, sceneT)
+        : 1.0 - smoothstep(0.91, 1.0, sceneT);
+      const alpha = fadeIn * fadeOut;
+      if (alpha <= 0.01) return;
+
+      drawHandText(`${s.numeral}  •  ${s.era}`, W * 0.5, 56, 12, 'center', alpha * 0.85, false, '#3e5e78');
+      drawHandText(s.title, W * 0.5, 82, 23, 'center', alpha, false, '#241c16');
+      drawInkLine(W * 0.5 - 115, 100, W * 0.5 + 115, 100, alpha, 1.0, 1300 + sceneIdx, 'rgba(62,94,120,0.45)');
+      drawHandText(s.caption, W * 0.5, H - 54, 15.5, 'center', alpha * 0.92, true, '#3a2d22');
+    }
+
+    // ============================================================================
+    // WEB AUDIO API — PROCEDURAL FELT-PIANO CHAMBER SCORE
+    // ============================================================================
+    let audioCtx = null;
+    let audioEnabled = false;
+    let nextNoteTime = 0;
+    let noteStep = 0;
+
+    // Warm Lydian & Major-9th chamber voicings reflecting clarity, craft, and discovery
+    const CHORD_PROGRESSIONS = [
+      [130.81, 196.00, 233.08, 293.66, 392.00], // Scene 1: Cm9 (iron labyrinth tension)
+      [146.83, 220.00, 293.66, 369.99, 440.00], // Scene 2: Dmaj (quiet Amsterdam winter light)
+      [196.00, 246.94, 293.66, 369.99, 493.88], // Scene 3: Gmaj7 (clarity & breathing space)
+      [174.61, 220.00, 261.63, 329.63, 440.00], // Scene 4: Fmaj7 (open craftsman's satchel)
+      [164.81, 246.94, 293.66, 392.00, 493.88], // Scene 5: Em9 (ocean bridges & harmony)
+      [130.81, 196.00, 261.63, 329.63, 493.88], // Scene 6: Cmaj7 (birds taking flight)
+      [146.83, 220.00, 261.63, 329.63, 440.00], // Scene 7: Dm9 (celestial alchemy of data)
+      [174.61, 261.63, 329.63, 392.00, 523.25], // Scene 8: Fmaj9 (rhythmic workshop loom)
+      [220.00, 261.63, 329.63, 392.00, 587.33], // Scene 9: Am11 (neural wonder & AI)
+      [196.00, 246.94, 293.66, 392.00, 587.33]  // Scene 10: G6/9 (serene Zen finale)
+    ];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+          nextNoteTime = audioCtx.currentTime + 0.05;
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playFeltPianoNote(freq, time, duration = 2.9, gainVal = 0.052) {
+      if (!audioCtx || !audioEnabled) return;
+      const osc = audioCtx.createOscillator();
+      const sub = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, time);
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(freq * 2.0, time);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(freq * 3.0, time);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(180, freq * 1.05), time + duration);
+
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(gainVal, time + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+      osc.connect(filter);
+      sub.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(time);
+      sub.start(time);
+      osc.stop(time + duration + 0.05);
+      sub.stop(time + duration + 0.05);
+    }
+
+    function updateChamberScore() {
+      if (!audioCtx || !audioEnabled || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const sceneIdx = clamp(Math.floor(currentTime / SCENE_DURATION), 0, TOTAL_SCENES - 1);
+      const chord = CHORD_PROGRESSIONS[sceneIdx];
+
+      if (now >= nextNoteTime) {
+        const arpIdx = [0, 2, 1, 3, 4, 2, 3, 1][noteStep % 8];
+        const freq = chord[arpIdx];
+        playFeltPianoNote(freq, now, 3.2, arpIdx === 0 ? 0.062 : 0.044);
+        noteStep++;
+        nextNoteTime = now + (noteStep % 4 === 0 ? 1.15 : 0.72);
+      }
+    }
+
+    // ============================================================================
+    // MASTER RENDER DISPATCHER & CROSS-SCENE BLENDING
+    // ============================================================================
+    const SCENE_RENDERERS = [
+      renderScene1,
+      renderScene2,
+      renderScene3,
+      renderScene4,
+      renderScene5,
+      renderScene6,
+      renderScene7,
+      renderScene8,
+      renderScene9,
+      renderScene10
+    ];
+
+    function renderFrame() {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1.0;
+      ctx.drawImage(paperCanvas, 0, 0);
+
+      const clampedT = clamp(currentTime, 0, TOTAL_DURATION - 0.001);
+      const sceneIdx = clamp(Math.floor(clampedT / SCENE_DURATION), 0, TOTAL_SCENES - 1);
+      const sceneT = (clampedT - sceneIdx * SCENE_DURATION) / SCENE_DURATION;
+
+      const crossWindow = 0.065;
+      if (sceneT > 1.0 - crossWindow && sceneIdx < TOTAL_SCENES - 1) {
+        const blend = smoothstep(1.0 - crossWindow, 1.0, sceneT);
+        ctx.save();
+        ctx.globalAlpha = 1.0 - blend;
+        SCENE_RENDERERS[sceneIdx](sceneT);
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = blend;
+        SCENE_RENDERERS[sceneIdx + 1](0.01);
+        ctx.restore();
+      } else {
+        SCENE_RENDERERS[sceneIdx](sceneT);
+      }
+
+      renderBookMarginalia(sceneIdx, sceneT);
+    }
+
+    // ============================================================================
+    // UI CONTROLS & TIMELINE INTERACTION
+    // ============================================================================
+    const timelineTrack = document.getElementById('timelineTrack');
+    const timelineRail = document.getElementById('timelineRail');
+    const timelineFill = document.getElementById('timelineFill');
+    const timelineThumb = document.getElementById('timelineThumb');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playPauseIcon = document.getElementById('playPauseIcon');
+    const playPauseLabel = document.getElementById('playPauseLabel');
+    const prevSceneBtn = document.getElementById('prevSceneBtn');
+    const nextSceneBtn = document.getElementById('nextSceneBtn');
+    const chapterSelect = document.getElementById('chapterSelect');
+    const timeReadout = document.getElementById('timeReadout');
+    const speedBtn = document.getElementById('speedBtn');
+    const audioBtn = document.getElementById('audioBtn');
+    const audioIcon = document.getElementById('audioIcon');
+    const audioLabel = document.getElementById('audioLabel');
+    const restartBtn = document.getElementById('restartBtn');
+    const coverModal = document.getElementById('coverModal');
+    const openBookBtn = document.getElementById('openBookBtn');
+
+    for (let i = 1; i < TOTAL_SCENES; i++) {
+      const tick = document.createElement('div');
+      tick.className = 'chapter-tick';
+      tick.style.left = `${(i / TOTAL_SCENES) * 100}%`;
+      timelineRail.appendChild(tick);
+    }
+
+    function formatTime(sec) {
+      const s = Math.floor(clamp(sec, 0, TOTAL_DURATION));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function updateControlsUI() {
+      const pct = clamp((currentTime / TOTAL_DURATION) * 100, 0, 100);
+      timelineFill.style.width = `${pct}%`;
+      timelineThumb.style.left = `${pct}%`;
+      timeReadout.textContent = `${formatTime(currentTime)} / ${formatTime(TOTAL_DURATION)}`;
+
+      const sceneIdx = clamp(Math.floor(currentTime / SCENE_DURATION), 0, TOTAL_SCENES - 1);
+      if (document.activeElement !== chapterSelect) {
+        chapterSelect.value = String(sceneIdx);
+      }
+
+      playPauseIcon.textContent = isPlaying ? '⏸' : '▶';
+      playPauseLabel.textContent = isPlaying ? 'Pause' : 'Play';
+    }
+
+    function togglePlayPause() {
+      if (currentTime >= TOTAL_DURATION - 0.05) {
+        currentTime = 0;
+      }
+      isPlaying = !isPlaying;
+      updateControlsUI();
+    }
+
+    openBookBtn.addEventListener('click', () => {
+      coverModal.classList.add('hidden-cover');
+      currentTime = 0;
+      isPlaying = true;
+      initAudio();
+      audioEnabled = true;
+      audioIcon.textContent = '🔊';
+      audioLabel.textContent = 'Score On';
+      audioBtn.classList.add('active');
+      updateControlsUI();
+    });
+
+    setTimeout(() => {
+      if (!coverModal.classList.contains('hidden-cover')) {
+        coverModal.classList.add('hidden-cover');
+      }
+    }, 2200);
+
+    canvas.addEventListener('click', togglePlayPause);
+    playPauseBtn.addEventListener('click', togglePlayPause);
+
+    prevSceneBtn.addEventListener('click', () => {
+      const sceneIdx = Math.floor(currentTime / SCENE_DURATION);
+      const targetIdx = (currentTime - sceneIdx * SCENE_DURATION > 1.8) ? sceneIdx : Math.max(0, sceneIdx - 1);
+      currentTime = targetIdx * SCENE_DURATION;
+      updateControlsUI();
+    });
+
+    nextSceneBtn.addEventListener('click', () => {
+      const sceneIdx = Math.floor(currentTime / SCENE_DURATION);
+      const targetIdx = Math.min(TOTAL_SCENES - 1, sceneIdx + 1);
+      currentTime = targetIdx * SCENE_DURATION;
+      updateControlsUI();
+    });
+
+    chapterSelect.addEventListener('change', (e) => {
+      const idx = parseInt(e.target.value, 10) || 0;
+      currentTime = idx * SCENE_DURATION + 0.01;
+      coverModal.classList.add('hidden-cover');
+      updateControlsUI();
+    });
+
+    const SPEEDS = [0.5, 1.0, 1.5, 2.0];
+    speedBtn.addEventListener('click', () => {
+      const curIdx = SPEEDS.indexOf(playbackSpeed);
+      playbackSpeed = SPEEDS[(curIdx + 1) % SPEEDS.length];
+      speedBtn.textContent = `${playbackSpeed.toFixed(1)}×`;
+    });
+
+    audioBtn.addEventListener('click', () => {
+      initAudio();
+      audioEnabled = !audioEnabled;
+      audioIcon.textContent = audioEnabled ? '🔊' : '🔇';
+      audioLabel.textContent = audioEnabled ? 'Score On' : 'Score Off';
+      audioBtn.classList.toggle('active', audioEnabled);
+    });
+
+    restartBtn.addEventListener('click', () => {
+      currentTime = 0;
+      isPlaying = true;
+      coverModal.classList.add('hidden-cover');
+      updateControlsUI();
+    });
+
+    function scrubToClientX(clientX) {
+      const rect = timelineTrack.getBoundingClientRect();
+      const ratio = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+      currentTime = ratio * TOTAL_DURATION;
+      coverModal.classList.add('hidden-cover');
+      updateControlsUI();
+    }
+
+    timelineTrack.addEventListener('pointerdown', (e) => {
+      isDraggingTimeline = true;
+      timelineTrack.setPointerCapture(e.pointerId);
+      scrubToClientX(e.clientX);
+    });
+    timelineTrack.addEventListener('pointermove', (e) => {
+      if (isDraggingTimeline) scrubToClientX(e.clientX);
+    });
+    timelineTrack.addEventListener('pointerup', () => {
+      isDraggingTimeline = false;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlayPause();
+      } else if (e.code === 'ArrowRight') {
+        currentTime = clamp(currentTime + 4.0, 0, TOTAL_DURATION);
+        updateControlsUI();
+      } else if (e.code === 'ArrowLeft') {
+        currentTime = clamp(currentTime - 4.0, 0, TOTAL_DURATION);
+        updateControlsUI();
+      }
+    });
+
+    // ============================================================================
+    // MAIN ANIMATION LOOP
+    // ============================================================================
+    function animate(now) {
+      const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      if (isPlaying && !isDraggingTimeline) {
+        currentTime += dt * playbackSpeed;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = TOTAL_DURATION - 0.001;
+          isPlaying = false;
+        }
+        updateControlsUI();
+      }
+
+      updateChamberScore();
+      renderFrame();
+      requestAnimationFrame(animate);
+    }
+
+    updateControlsUI();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
