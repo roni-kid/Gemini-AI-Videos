@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="cgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#071124" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cgArmor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cgSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="118" fill="url(#cgGlow)"/>
+  <!-- Heavy forearm cuff -->
+  <polygon points="44,158 106,120 156,174 88,224 38,196" fill="url(#cgSteel)" stroke="#60A5FA" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hydraulic piston -->
+  <rect x="64" y="156" width="52" height="14" rx="4" transform="rotate(-32 64 156)" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <!-- Massive armored fist / gauntlet body -->
+  <polygon points="88,78 158,42 214,82 204,154 146,182 88,142" fill="url(#cgArmor)" stroke="#93C5FD" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Armored knuckle plates -->
+  <polygon points="154,54 176,48 188,68 166,76" fill="#1E293B" stroke="#7DD3FC" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="178,68 202,66 212,88 188,92" fill="#1E293B" stroke="#7DD3FC" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="188,94 214,96 218,120 192,120" fill="#1E293B" stroke="#7DD3FC" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="184,122 210,128 206,150 180,146" fill="#1E293B" stroke="#7DD3FC" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Armored thumb guard -->
+  <polygon points="104,132 142,138 158,168 122,174" fill="url(#cgSteel)" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Glowing plasma energy vents -->
+  <polygon points="116,94 154,78 162,92 124,108" fill="#38BDF8"/>
+  <polygon points="126,114 164,98 170,110 132,126" fill="#BAE6FD"/>
+  <!-- Mini ++ emblem on wrist -->
+  <path d="M74 176 H82 V184 H90 V190 H82 V198 H74 V190 H66 V184 H74 Z" fill="#60A5FA"/>
+</svg>

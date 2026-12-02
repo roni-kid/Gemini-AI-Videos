@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="pdGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#FFD43B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#09111E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pdBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4FA8FF"/>
+      <stop offset="55%" stop-color="#1E4B75"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="118" fill="url(#pdGlow)"/>
+  <!-- Rotor glow discs -->
+  <ellipse cx="48" cy="76" rx="34" ry="8" fill="#38BDF8" fill-opacity="0.35" stroke="#93D5FF" stroke-width="2"/>
+  <ellipse cx="208" cy="76" rx="34" ry="8" fill="#FFD43B" fill-opacity="0.35" stroke="#FFE873" stroke-width="2"/>
+  <!-- Drone arms -->
+  <path d="M48 76 L88 108 M208 76 L168 108" stroke="#64748B" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="48" cy="76" r="8" fill="#FFD43B"/>
+  <circle cx="208" cy="76" r="8" fill="#38BDF8"/>
+  <!-- Side holographic wings -->
+  <polygon points="34,132 76,112 76,154" fill="#1E3A5F" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="222,132 180,112 180,154" fill="#1E3A5F" stroke="#FFD43B" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Main spherical-hex chassis -->
+  <polygon points="128,62 184,92 184,162 128,194 72,162 72,92" fill="url(#pdBody)" stroke="#7DD3FC" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Yellow lower accent visor -->
+  <path d="M84 156 L128 182 L172 156 L160 144 L128 162 L96 144 Z" fill="#FFD43B"/>
+  <!-- Friendly glowing optic eye -->
+  <circle cx="128" cy="122" r="32" fill="#091322" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="128" cy="122" r="20" fill="#0EA5E9"/>
+  <circle cx="128" cy="122" r="10" fill="#E0F7FF"/>
+  <circle cx="120" cy="114" r="4" fill="#FFFFFF"/>
+  <!-- Antennae -->
+  <line x1="128" y1="62" x2="128" y2="34" stroke="#93D5FF" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="128" cy="30" r="6" fill="#FFD43B"/>
+  <!-- Bottom thruster beam -->
+  <polygon points="114,194 142,194 134,224 122,224" fill="#38BDF8" fill-opacity="0.7"/>
+</svg>

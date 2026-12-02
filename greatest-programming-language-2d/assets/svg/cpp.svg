@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="cppGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#00599C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#071124" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cppHex" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#1E88E5"/>
+      <stop offset="50%" stop-color="#00599C"/>
+      <stop offset="100%" stop-color="#002B5C"/>
+    </linearGradient>
+    <linearGradient id="cppFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#65C7FF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#001D3D" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#cppGlow)"/>
+  <!-- Outer dark armor hexagon -->
+  <polygon points="128,18 223,73 223,183 128,238 33,183 33,73" fill="#081529" stroke="#53B8FF" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Inner cobalt hexagon -->
+  <polygon points="128,30 212,79 212,177 128,226 44,177 44,79" fill="url(#cppHex)" stroke="#90D5FF" stroke-opacity="0.6" stroke-width="2"/>
+  <!-- Geometric faceted sheen -->
+  <polygon points="128,30 212,79 128,128 44,79" fill="url(#cppFacet)"/>
+  <polygon points="128,128 212,79 212,177 128,226" fill="#00356B" fill-opacity="0.45"/>
+  <!-- Tech notches -->
+  <path d="M62 88 L76 80 M194 88 L180 80 M62 168 L76 176 M194 168 L180 176" stroke="#7AD3FF" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bold C++ Vector Paths -->
+  <!-- C ring -->
+  <path d="M126 92 A40 40 0 1 0 126 164 L115 147 A20 20 0 1 1 115 109 Z" fill="#FFFFFF" stroke="#BBE7FF" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- First + -->
+  <path d="M148 112 H158 V122 H168 V132 H158 V142 H148 V132 H138 V122 H148 Z" fill="#E6F7FF"/>
+  <!-- Second + -->
+  <path d="M182 112 H192 V122 H202 V132 H192 V142 H182 V132 H172 V122 H182 Z" fill="#64D2FF"/>
+</svg>

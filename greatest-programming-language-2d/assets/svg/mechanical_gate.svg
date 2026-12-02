@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <linearGradient id="mgSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="mgDoor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+  </defs>
+  <!-- Heavy outer gate arch -->
+  <polygon points="32,308 32,96 96,24 304,24 368,96 368,308" fill="url(#mgSteel)" stroke="#64748B" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left & Right sliding blast doors -->
+  <polygon points="56,304 56,108 106,48 196,48 196,304" fill="url(#mgDoor)" stroke="#38BDF8" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="344,304 344,108 294,48 204,48 204,304" fill="url(#mgDoor)" stroke="#38BDF8" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Diagonal armor ribs -->
+  <path d="M56 160 L196 200 M56 220 L196 260 M344 160 L204 200 M344 220 L204 260" stroke="#475569" stroke-width="8"/>
+  <!-- Central vertical energy seal -->
+  <line x1="200" y1="48" x2="200" y2="304" stroke="#FACC15" stroke-width="4"/>
+  <!-- Central locking gear ring -->
+  <circle cx="200" cy="176" r="46" fill="#090E1A" stroke="#FACC15" stroke-width="5"/>
+  <circle cx="200" cy="176" r="30" fill="#0F172A" stroke="#38BDF8" stroke-width="3" stroke-dasharray="10 5"/>
+  <polygon points="200,154 218,176 200,198 182,176" fill="#FACC15"/>
+  <!-- 8 Language power sockets along arch -->
+  <circle cx="72" cy="116" r="7" fill="#3776AB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="102" cy="76" r="7" fill="#1E88E5" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="144" cy="40" r="7" fill="#F7DF1E" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="182" cy="36" r="7" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="218" cy="36" r="7" fill="#A855F7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="256" cy="40" r="7" fill="#F74C00" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="298" cy="76" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="328" cy="116" r="7" fill="#00ADD8" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>

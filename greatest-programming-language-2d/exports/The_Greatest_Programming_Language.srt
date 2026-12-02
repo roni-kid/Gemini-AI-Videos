@@ -1,0 +1,179 @@
+1
+00:00:02,000 --> 00:00:03,808
+[NARRATOR] In the beginning, there was code.
+
+2
+00:00:06,000 --> 00:00:07,816
+[NARRATOR] And from code came creation.
+
+3
+00:00:10,500 --> 00:00:14,712
+[NARRATOR] But among those who create... one question has remained unanswered.
+
+4
+00:00:33,000 --> 00:00:35,615
+[C++] I hope nobody here thinks this will be easy.
+
+5
+00:00:37,500 --> 00:00:40,831
+[PYTHON] I hope nobody here thinks being difficult makes them powerful.
+
+6
+00:00:42,500 --> 00:00:45,736
+[JAVA] Write once. Run anywhere. Remember that.
+
+7
+00:00:47,500 --> 00:00:50,422
+[JAVASCRIPT] Can we just start? I already accidentally started.
+
+8
+00:00:51,500 --> 00:00:52,872
+[GO] You accidentally started what?
+
+9
+00:00:53,600 --> 00:00:54,774
+[JAVASCRIPT] I don't know.
+
+10
+00:00:56,800 --> 00:00:58,901
+[C#] Let's make this competition a little more interesting.
+
+11
+00:01:01,800 --> 00:01:03,077
+[RUST] Safety isn't optional.
+
+12
+00:01:05,800 --> 00:01:08,015
+[C] You youngsters wouldn't exist without me.
+
+13
+00:01:10,200 --> 00:01:11,915
+[GO] Less talking. More executing.
+
+14
+00:01:17,000 --> 00:01:26,011
+[ANNOUNCER] COMPETITORS! YOUR OBJECTIVE IS SIMPLE. REACH THE SUMMIT. CLAIM THE CROWN. BECOME THE GREATEST PROGRAMMING LANGUAGE OF ALL TIME!
+
+15
+00:01:28,000 --> 00:01:32,430
+[ANNOUNCER] Three... Two... One... EXECUTE!
+
+16
+00:01:40,000 --> 00:01:43,424
+[C++] Move aside. Some of us actually care about performance.
+
+17
+00:01:46,500 --> 00:01:49,131
+[PYTHON] Relax. There's probably a library for that.
+
+18
+00:01:54,000 --> 00:01:55,793
+[JAVASCRIPT] Wait... why did that work?
+
+19
+00:01:59,500 --> 00:02:02,931
+[C] Interesting. Nobody has learned anything from history.
+
+20
+00:02:25,500 --> 00:02:27,956
+[RUST] You people really should manage your memory properly.
+
+21
+00:02:29,300 --> 00:02:31,127
+[C++] I had it under control!
+
+22
+00:02:31,700 --> 00:02:32,300
+[RUST] Clearly.
+
+23
+00:02:50,000 --> 00:02:52,485
+[PYTHON] I know these systems. Follow my lead!
+
+24
+00:02:55,500 --> 00:02:58,181
+[JAVASCRIPT] Already did. They're following me now.
+
+25
+00:03:24,500 --> 00:03:28,924
+[PYTHON] If we keep fighting each other, nobody reaches the summit. Temporary alliance?
+
+26
+00:03:29,500 --> 00:03:32,235
+[C++] This changes nothing. I'm still winning.
+
+27
+00:03:32,800 --> 00:03:34,713
+[PYTHON] Of course. Whatever helps you sleep.
+
+28
+00:03:56,000 --> 00:03:58,052
+[GO] Keep pushing! The summit is right there!
+
+29
+00:04:09,000 --> 00:04:10,637
+[RUST] Hold the line! Move!
+
+30
+00:04:21,000 --> 00:04:22,515
+[JAVA] Together—now!
+
+31
+00:04:34,000 --> 00:04:37,734
+[ANNOUNCER] WHAT MAKES A PROGRAMMING LANGUAGE THE GREATEST?
+
+32
+00:04:38,500 --> 00:04:39,784
+[C++] Performance.
+
+33
+00:04:40,800 --> 00:04:41,643
+[PYTHON] Versatility.
+
+34
+00:04:43,100 --> 00:04:43,700
+[RUST] Safety.
+
+35
+00:04:45,300 --> 00:04:46,524
+[JAVA] Reliability.
+
+36
+00:04:47,600 --> 00:04:48,200
+[JAVASCRIPT] Reach.
+
+37
+00:04:49,700 --> 00:04:50,456
+[GO] Simplicity.
+
+38
+00:04:52,000 --> 00:04:52,609
+[C] Control.
+
+39
+00:04:54,200 --> 00:04:55,240
+[C#] Power and productivity.
+
+40
+00:05:03,000 --> 00:05:06,714
+[ANNOUNCER] EVERY LANGUAGE WAS CREATED TO SOLVE DIFFERENT PROBLEMS.
+
+41
+00:05:07,500 --> 00:05:11,034
+[ANNOUNCER] GREATNESS IS NOT DETERMINED BY WINNING A RACE.
+
+42
+00:05:11,800 --> 00:05:15,336
+[ANNOUNCER] IT IS DETERMINED BY WHAT YOU CAN CREATE.
+
+43
+00:05:32,000 --> 00:05:35,710
+[NARRATOR] The greatest programming language is not the one that stands above the rest.
+
+44
+00:05:37,200 --> 00:05:39,951
+[NARRATOR] It is the one that helps you build something extraordinary.
+
+45
+00:05:59,500 --> 00:06:00,695
+[ASSEMBLY] Children.

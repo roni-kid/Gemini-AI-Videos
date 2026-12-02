@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="goGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.42"/>
+      <stop offset="70%" stop-color="#0284C7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#06121E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goBadge" x1="0%" y1="15%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="50%" stop-color="#00ADD8"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#goGlow)"/>
+  <!-- Streamlined aerodynamic shield/capsule -->
+  <path d="M52 72 H214 L192 184 H30 Z" fill="#071928" stroke="#67E8F9" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M60 80 H204 L185 176 H41 Z" fill="url(#goBadge)" stroke="#CFFAFE" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Speed lines left -->
+  <path d="M18 104 H52 M12 128 H46 M22 152 H50" stroke="#67E8F9" stroke-width="6" stroke-linecap="round"/>
+  <!-- Italic G -->
+  <path d="M126 105 C121 97 112 93 101 93 C79 93 64 109 61 131 C58 153 71 166 93 166 C109 166 121 157 126 141 L128 128 H97 L95 141 H107 C104 147 99 150 93 150 C82 150 78 142 80 130 C81 117 89 109 100 109 C106 109 110 111 113 115 Z" fill="#FFFFFF"/>
+  <!-- Italic O -->
+  <path d="M167 93 C146 93 134 108 131 130 C128 152 138 166 158 166 C179 166 191 151 194 129 C197 107 187 93 167 93 Z M164 109 C174 109 177 117 175 130 C174 142 169 150 159 150 C149 150 147 142 149 130 C150 117 155 109 164 109 Z" fill="#FFFFFF"/>
+</svg>

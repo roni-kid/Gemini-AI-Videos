@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="mtMain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </linearGradient>
+    <linearGradient id="mtLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Distant left & right flanking ridges -->
+  <polygon points="0,390 120,210 230,275 330,150 470,390" fill="#0B1325" stroke="#1E3A5F" stroke-width="2"/>
+  <polygon points="340,390 480,170 590,260 700,195 800,390" fill="#0B1325" stroke="#1E3A5F" stroke-width="2"/>
+  <!-- Central Mount Algorithm Peak with flat summit pedestal -->
+  <polygon points="70,390 250,185 320,120 370,60 430,60 480,120 550,185 730,390"
+           fill="url(#mtMain)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Lit left facet -->
+  <polygon points="70,390 250,185 320,120 370,60 400,60 390,390" fill="url(#mtLight)"/>
+  <!-- Summit golden beacon glow -->
+  <line x1="365" y1="60" x2="435" y2="60" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
+  <!-- Digital circuit veins carved into mountain -->
+  <g fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round">
+    <path d="M400 84 V170 L355 215 V290"/>
+    <path d="M400 130 L448 178 V260 L482 294"/>
+    <path d="M310 190 L270 230 V310"/>
+    <path d="M510 210 L555 255 V330"/>
+  </g>
+  <circle cx="400" cy="84" r="5" fill="#FACC15"/>
+  <circle cx="355" cy="290" r="4" fill="#38BDF8"/>
+  <circle cx="482" cy="294" r="4" fill="#38BDF8"/>
+</svg>

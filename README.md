@@ -8,3 +8,4 @@ A collection of procedural motion graphics.
 | [ceo-portrait-videos](ceo-portrait-videos/) | 5 procedural SVG talking-head MP4 videos for tech CEOs (SpaceX, Meta, Google, Anthropic, OpenAI) |
 | [python-language-documentary](python-language-documentary/) | Animated watercolor-and-ink documentary about the Python language |
 | [fable-reveal](fable-reveal/) | 12s Remotion (TypeScript) product reveal for "Fable 5.2" — line split, staggered title, RGB-split impact, grid pulse ([video](fable-reveal/out/reveal.mp4)) |
+| [greatest-programming-language-2d](greatest-programming-language-2d/) | 6-min 2D stickman action-comedy short: 8 programming languages race up Mount Algorithm (Python/Pygame/Cairo engine, 1080p30 MP4) |

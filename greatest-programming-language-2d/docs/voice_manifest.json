@@ -1,0 +1,859 @@
+{
+  "title": "THE GREATEST PROGRAMMING LANGUAGE OF ALL TIME",
+  "fps": 30,
+  "resolution": [1920, 1080],
+  "main_story_duration_s": 345.0,
+  "credits_duration_s": 10.0,
+  "post_credit_duration_s": 8.0,
+  "total_runtime_s": 363.0,
+  "scenes": [
+    { "scene_id": "scene_01", "title": "Prologue: Mount Algorithm", "start_s": 0.0, "end_s": 30.0, "duration_s": 30.0, "frames": 900 },
+    { "scene_id": "scene_02", "title": "The Challengers Arrive", "start_s": 30.0, "end_s": 75.0, "duration_s": 45.0, "frames": 1350 },
+    { "scene_id": "scene_03", "title": "The Race Begins", "start_s": 75.0, "end_s": 95.0, "duration_s": 20.0, "frames": 600 },
+    { "scene_id": "scene_04", "title": "Speed Trial", "start_s": 95.0, "end_s": 125.0, "duration_s": 30.0, "frames": 900 },
+    { "scene_id": "scene_05", "title": "Memory Forest", "start_s": 125.0, "end_s": 160.0, "duration_s": 35.0, "frames": 1050 },
+    { "scene_id": "scene_06", "title": "AI Storm", "start_s": 160.0, "end_s": 190.0, "duration_s": 30.0, "frames": 900 },
+    { "scene_id": "scene_07", "title": "Betrayal & Alliance", "start_s": 190.0, "end_s": 225.0, "duration_s": 35.0, "frames": 1050 },
+    { "scene_id": "scene_08", "title": "The Final Climb", "start_s": 225.0, "end_s": 270.0, "duration_s": 45.0, "frames": 1350 },
+    { "scene_id": "scene_09", "title": "The Summit", "start_s": 270.0, "end_s": 300.0, "duration_s": 30.0, "frames": 900 },
+    { "scene_id": "scene_10", "title": "The Revelation", "start_s": 300.0, "end_s": 330.0, "duration_s": 30.0, "frames": 900 },
+    { "scene_id": "scene_11", "title": "Finale", "start_s": 330.0, "end_s": 345.0, "duration_s": 15.0, "frames": 450 },
+    { "scene_id": "credits", "title": "Credits", "start_s": 345.0, "end_s": 355.0, "duration_s": 10.0, "frames": 300 },
+    { "scene_id": "post_credit", "title": "Post-Credit: Assembly", "start_s": 355.0, "end_s": 363.0, "duration_s": 8.0, "frames": 240 }
+  ],
+  "roles": {
+    "narrator": {
+      "display_name": "NARRATOR",
+      "accent_color": "#E2E8F0",
+      "archetype": "Deep cinematic movie-trailer storyteller",
+      "fx_profile": "warm_low_boost_subtle_hall_reverb"
+    },
+    "announcer": {
+      "display_name": "ANNOUNCER",
+      "accent_color": "#FACC15",
+      "archetype": "Booming robotic stadium broadcast AI",
+      "fx_profile": "robotic_chorus_bandpass_arena_reverb"
+    },
+    "python": {
+      "display_name": "PYTHON",
+      "accent_color": "#FFD43B",
+      "archetype": "Witty, smooth, confident tactician",
+      "fx_profile": "clean_mid_presence"
+    },
+    "cpp": {
+      "display_name": "C++",
+      "accent_color": "#659AD2",
+      "archetype": "Aggressive, booming, competitive powerhouse",
+      "fx_profile": "heavy_chest_compression"
+    },
+    "javascript": {
+      "display_name": "JAVASCRIPT",
+      "accent_color": "#F7DF1E",
+      "archetype": "Fast, chaotic, bright comedic energy",
+      "fx_profile": "bright_snappy_high_pass"
+    },
+    "java": {
+      "display_name": "JAVA",
+      "accent_color": "#E76F00",
+      "archetype": "Mature, proud, disciplined knight",
+      "fx_profile": "rich_baritone_metallic_edge"
+    },
+    "csharp": {
+      "display_name": "C#",
+      "accent_color": "#9B4F96",
+      "archetype": "Sharp, poised, tactical specialist",
+      "fx_profile": "crisp_studio_clarity"
+    },
+    "rust": {
+      "display_name": "RUST",
+      "accent_color": "#CE422B",
+      "archetype": "Stoic, calm, deadpan protector",
+      "fx_profile": "low_grounded_dry"
+    },
+    "c_lang": {
+      "display_name": "C",
+      "accent_color": "#00C853",
+      "archetype": "Raspy, wise, dryly sarcastic elder",
+      "fx_profile": "weathered_elder_mid_cut"
+    },
+    "go": {
+      "display_name": "GO",
+      "accent_color": "#00ADD8",
+      "archetype": "Direct, brisk, zero-waste sprinter",
+      "fx_profile": "tight_punchy_fast"
+    },
+    "assembly": {
+      "display_name": "ASSEMBLY",
+      "accent_color": "#F59E0B",
+      "archetype": "Deep, ancient, chillingly calm monolith",
+      "fx_profile": "sub_octave_dark_cathedral_reverb"
+    }
+  },
+  "lines": [
+    {
+      "line_id": "S01_L01",
+      "scene_id": "scene_01",
+      "start_s": 2.0,
+      "scene_offset_s": 2.0,
+      "max_duration_s": 2.8,
+      "end_s": 4.8,
+      "role": "narrator",
+      "voice_direction": "Deep, reverent, measured cinematic cadence",
+      "text": "In the beginning, there was code.",
+      "hud_callout": {
+        "display_mode": "subtitle",
+        "callout_text": "In the beginning, there was code.",
+        "speaker_label": "NARRATOR",
+        "accent_color": "#E2E8F0"
+      }
+    },
+    {
+      "line_id": "S01_L02",
+      "scene_id": "scene_01",
+      "start_s": 6.0,
+      "scene_offset_s": 6.0,
+      "max_duration_s": 2.6,
+      "end_s": 8.6,
+      "role": "narrator",
+      "voice_direction": "Warm awe, building momentum slightly",
+      "text": "And from code came creation.",
+      "hud_callout": {
+        "display_mode": "subtitle",
+        "callout_text": "And from code came creation.",
+        "speaker_label": "NARRATOR",
+        "accent_color": "#E2E8F0"
+      }
+    },
+    {
+      "line_id": "S01_L03",
+      "scene_id": "scene_01",
+      "start_s": 10.5,
+      "scene_offset_s": 10.5,
+      "max_duration_s": 5.0,
+      "end_s": 15.5,
+      "role": "narrator",
+      "voice_direction": "Suspenseful pause on ellipsis, ending grave and mythic",
+      "text": "But among those who create... one question has remained unanswered.",
+      "hud_callout": {
+        "display_mode": "subtitle",
+        "callout_text": "But among those who create... one question has remained unanswered.",
+        "speaker_label": "NARRATOR",
+        "accent_color": "#E2E8F0"
+      }
+    },
+    {
+      "line_id": "S02_L01",
+      "scene_id": "scene_02",
+      "start_s": 33.0,
+      "scene_offset_s": 3.0,
+      "max_duration_s": 3.2,
+      "end_s": 36.2,
+      "role": "cpp",
+      "voice_direction": "Gruff, arrogant smirk, heavy power",
+      "text": "I hope nobody here thinks this will be easy.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "I hope nobody here thinks this will be easy.",
+        "speaker_label": "C++",
+        "accent_color": "#659AD2"
+      }
+    },
+    {
+      "line_id": "S02_L02",
+      "scene_id": "scene_02",
+      "start_s": 37.5,
+      "scene_offset_s": 7.5,
+      "max_duration_s": 3.5,
+      "end_s": 41.0,
+      "role": "python",
+      "voice_direction": "Smooth, effortless comeback with dry wit",
+      "text": "I hope nobody here thinks being difficult makes them powerful.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "I hope nobody here thinks being difficult makes them powerful.",
+        "speaker_label": "PYTHON",
+        "accent_color": "#FFD43B"
+      }
+    },
+    {
+      "line_id": "S02_L03",
+      "scene_id": "scene_02",
+      "start_s": 42.5,
+      "scene_offset_s": 12.5,
+      "max_duration_s": 3.3,
+      "end_s": 45.8,
+      "role": "java",
+      "voice_direction": "Noble, proud knight declaring a creed",
+      "text": "Write once. Run anywhere. Remember that.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Write once. Run anywhere. Remember that.",
+        "speaker_label": "JAVA",
+        "accent_color": "#E76F00"
+      }
+    },
+    {
+      "line_id": "S02_L04",
+      "scene_id": "scene_02",
+      "start_s": 47.5,
+      "scene_offset_s": 17.5,
+      "max_duration_s": 3.0,
+      "end_s": 50.5,
+      "role": "javascript",
+      "voice_direction": "Hyperactive, confused excitement, fast delivery",
+      "text": "Can we just start? I already accidentally started.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Can we just start? I already accidentally started.",
+        "speaker_label": "JS",
+        "accent_color": "#F7DF1E"
+      }
+    },
+    {
+      "line_id": "S02_L05",
+      "scene_id": "scene_02",
+      "start_s": 51.5,
+      "scene_offset_s": 21.5,
+      "max_duration_s": 1.7,
+      "end_s": 53.2,
+      "role": "go",
+      "voice_direction": "Blunt, deadpan confusion",
+      "text": "You accidentally started what?",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "You accidentally started what?",
+        "speaker_label": "GO",
+        "accent_color": "#00ADD8"
+      }
+    },
+    {
+      "line_id": "S02_L06",
+      "scene_id": "scene_02",
+      "start_s": 53.6,
+      "scene_offset_s": 23.6,
+      "max_duration_s": 1.3,
+      "end_s": 54.9,
+      "role": "javascript",
+      "voice_direction": "Cheerful shrug, zero shame",
+      "text": "I don't know.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "I don't know.",
+        "speaker_label": "JS",
+        "accent_color": "#F7DF1E"
+      }
+    },
+    {
+      "line_id": "S02_L07",
+      "scene_id": "scene_02",
+      "start_s": 56.8,
+      "scene_offset_s": 26.8,
+      "max_duration_s": 3.2,
+      "end_s": 60.0,
+      "role": "csharp",
+      "voice_direction": "Cool, tactical smile, poised confidence",
+      "text": "Let's make this competition a little more interesting.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Let's make this competition a little more interesting.",
+        "speaker_label": "C#",
+        "accent_color": "#9B4F96"
+      }
+    },
+    {
+      "line_id": "S02_L08",
+      "scene_id": "scene_02",
+      "start_s": 61.8,
+      "scene_offset_s": 31.8,
+      "max_duration_s": 1.8,
+      "end_s": 63.6,
+      "role": "rust",
+      "voice_direction": "Firm, stoic, immovable",
+      "text": "Safety isn't optional.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Safety isn't optional.",
+        "speaker_label": "RUST",
+        "accent_color": "#CE422B"
+      }
+    },
+    {
+      "line_id": "S02_L09",
+      "scene_id": "scene_02",
+      "start_s": 65.8,
+      "scene_offset_s": 35.8,
+      "max_duration_s": 2.7,
+      "end_s": 68.5,
+      "role": "c_lang",
+      "voice_direction": "Dry, amused elder scoff",
+      "text": "You youngsters wouldn't exist without me.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "You youngsters wouldn't exist without me.",
+        "speaker_label": "C",
+        "accent_color": "#00C853"
+      }
+    },
+    {
+      "line_id": "S02_L10",
+      "scene_id": "scene_02",
+      "start_s": 70.2,
+      "scene_offset_s": 40.2,
+      "max_duration_s": 2.1,
+      "end_s": 72.3,
+      "role": "go",
+      "voice_direction": "Crisp, impatient, ready to sprint",
+      "text": "Less talking. More executing.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Less talking. More executing.",
+        "speaker_label": "GO",
+        "accent_color": "#00ADD8"
+      }
+    },
+    {
+      "line_id": "S03_L01",
+      "scene_id": "scene_03",
+      "start_s": 77.0,
+      "scene_offset_s": 2.0,
+      "max_duration_s": 8.5,
+      "end_s": 85.5,
+      "role": "announcer",
+      "voice_direction": "Booming robotic stadium PA, grand and commanding",
+      "text": "COMPETITORS! YOUR OBJECTIVE IS SIMPLE. REACH THE SUMMIT. CLAIM THE CROWN. BECOME THE GREATEST PROGRAMMING LANGUAGE OF ALL TIME!",
+      "hud_callout": {
+        "display_mode": "arena_banner",
+        "callout_text": "OBJECTIVE: REACH THE SUMMIT. CLAIM THE CROWN.",
+        "speaker_label": "ANNOUNCER",
+        "accent_color": "#FACC15"
+      }
+    },
+    {
+      "line_id": "S03_L02",
+      "scene_id": "scene_03",
+      "start_s": 88.0,
+      "scene_offset_s": 13.0,
+      "max_duration_s": 4.5,
+      "end_s": 92.5,
+      "role": "announcer",
+      "voice_direction": "Dramatic countdown cadence with explosive emphasis on EXECUTE",
+      "text": "Three... Two... One... EXECUTE!",
+      "hud_callout": {
+        "display_mode": "arena_banner",
+        "callout_text": "3... 2... 1... EXECUTE!",
+        "speaker_label": "ANNOUNCER",
+        "accent_color": "#FACC15"
+      }
+    },
+    {
+      "line_id": "S04_L01",
+      "scene_id": "scene_04",
+      "start_s": 100.0,
+      "scene_offset_s": 5.0,
+      "max_duration_s": 3.5,
+      "end_s": 103.5,
+      "role": "cpp",
+      "voice_direction": "Fierce exertion mid-smash, competitive boast",
+      "text": "Move aside. Some of us actually care about performance.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Move aside. Some of us actually care about performance.",
+        "speaker_label": "C++",
+        "accent_color": "#659AD2"
+      }
+    },
+    {
+      "line_id": "S04_L02",
+      "scene_id": "scene_04",
+      "start_s": 106.5,
+      "scene_offset_s": 11.5,
+      "max_duration_s": 3.0,
+      "end_s": 109.5,
+      "role": "python",
+      "voice_direction": "Breezy, amused, unbothered",
+      "text": "Relax. There's probably a library for that.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Relax. There's probably a library for that.",
+        "speaker_label": "PYTHON",
+        "accent_color": "#FFD43B"
+      }
+    },
+    {
+      "line_id": "S04_L03",
+      "scene_id": "scene_04",
+      "start_s": 114.0,
+      "scene_offset_s": 19.0,
+      "max_duration_s": 2.2,
+      "end_s": 116.2,
+      "role": "javascript",
+      "voice_direction": "Breathless, baffled disbelief after surviving crash",
+      "text": "Wait... why did that work?",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Wait... why did that work?",
+        "speaker_label": "JS",
+        "accent_color": "#F7DF1E"
+      }
+    },
+    {
+      "line_id": "S04_L04",
+      "scene_id": "scene_04",
+      "start_s": 119.5,
+      "scene_offset_s": 24.5,
+      "max_duration_s": 3.5,
+      "end_s": 123.0,
+      "role": "c_lang",
+      "voice_direction": "Dry sarcasm, shaking head at reckless youths",
+      "text": "Interesting. Nobody has learned anything from history.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Interesting. Nobody has learned anything from history.",
+        "speaker_label": "C",
+        "accent_color": "#00C853"
+      }
+    },
+    {
+      "line_id": "S05_L01",
+      "scene_id": "scene_05",
+      "start_s": 145.5,
+      "scene_offset_s": 20.5,
+      "max_duration_s": 3.3,
+      "end_s": 148.8,
+      "role": "rust",
+      "voice_direction": "Calm, stern lecture while holding shield",
+      "text": "You people really should manage your memory properly.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "You people really should manage your memory properly.",
+        "speaker_label": "RUST",
+        "accent_color": "#CE422B"
+      }
+    },
+    {
+      "line_id": "S05_L02",
+      "scene_id": "scene_05",
+      "start_s": 149.3,
+      "scene_offset_s": 24.3,
+      "max_duration_s": 1.9,
+      "end_s": 151.2,
+      "role": "cpp",
+      "voice_direction": "Defensive, embarrassed grumble",
+      "text": "I had it under control!",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "I had it under control!",
+        "speaker_label": "C++",
+        "accent_color": "#659AD2"
+      }
+    },
+    {
+      "line_id": "S05_L03",
+      "scene_id": "scene_05",
+      "start_s": 151.7,
+      "scene_offset_s": 26.7,
+      "max_duration_s": 1.1,
+      "end_s": 152.8,
+      "role": "rust",
+      "voice_direction": "Flat, bone-dry deadpan",
+      "text": "Clearly.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Clearly.",
+        "speaker_label": "RUST",
+        "accent_color": "#CE422B"
+      }
+    },
+    {
+      "line_id": "S06_L01",
+      "scene_id": "scene_06",
+      "start_s": 170.0,
+      "scene_offset_s": 10.0,
+      "max_duration_s": 3.0,
+      "end_s": 173.0,
+      "role": "python",
+      "voice_direction": "Confident tactical command amid gunfire",
+      "text": "I know these systems. Follow my lead!",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "I know these systems. Follow my lead!",
+        "speaker_label": "PYTHON",
+        "accent_color": "#FFD43B"
+      }
+    },
+    {
+      "line_id": "S06_L02",
+      "scene_id": "scene_06",
+      "start_s": 175.5,
+      "scene_offset_s": 15.5,
+      "max_duration_s": 2.9,
+      "end_s": 178.4,
+      "role": "javascript",
+      "voice_direction": "Cheeky, chaotic triumph",
+      "text": "Already did. They're following me now.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Already did. They're following me now.",
+        "speaker_label": "JS",
+        "accent_color": "#F7DF1E"
+      }
+    },
+    {
+      "line_id": "S07_L01",
+      "scene_id": "scene_07",
+      "start_s": 204.5,
+      "scene_offset_s": 14.5,
+      "max_duration_s": 4.5,
+      "end_s": 209.0,
+      "role": "python",
+      "voice_direction": "Pragmatic, persuasive leader addressing rivals",
+      "text": "If we keep fighting each other, nobody reaches the summit. Temporary alliance?",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "If we keep fighting, nobody reaches the summit. Temporary alliance?",
+        "speaker_label": "PYTHON",
+        "accent_color": "#FFD43B"
+      }
+    },
+    {
+      "line_id": "S07_L02",
+      "scene_id": "scene_07",
+      "start_s": 209.5,
+      "scene_offset_s": 19.5,
+      "max_duration_s": 2.8,
+      "end_s": 212.3,
+      "role": "cpp",
+      "voice_direction": "Reluctant pride, intense glare",
+      "text": "This changes nothing. I'm still winning.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "This changes nothing. I'm still winning.",
+        "speaker_label": "C++",
+        "accent_color": "#659AD2"
+      }
+    },
+    {
+      "line_id": "S07_L03",
+      "scene_id": "scene_07",
+      "start_s": 212.8,
+      "scene_offset_s": 22.8,
+      "max_duration_s": 2.5,
+      "end_s": 215.3,
+      "role": "python",
+      "voice_direction": "Amused eye-roll, lighthearted",
+      "text": "Of course. Whatever helps you sleep.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Of course. Whatever helps you sleep.",
+        "speaker_label": "PYTHON",
+        "accent_color": "#FFD43B"
+      }
+    },
+    {
+      "line_id": "S08_L01",
+      "scene_id": "scene_08",
+      "start_s": 236.0,
+      "scene_offset_s": 11.0,
+      "max_duration_s": 2.8,
+      "end_s": 238.8,
+      "role": "go",
+      "voice_direction": "Urgent, energetic shout over storm wind",
+      "text": "Keep pushing! The summit is right there!",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Keep pushing! The summit is right there!",
+        "speaker_label": "GO",
+        "accent_color": "#00ADD8"
+      }
+    },
+    {
+      "line_id": "S08_L02",
+      "scene_id": "scene_08",
+      "start_s": 249.0,
+      "scene_offset_s": 24.0,
+      "max_duration_s": 2.0,
+      "end_s": 251.0,
+      "role": "rust",
+      "voice_direction": "Gritted teeth under massive lightning impact",
+      "text": "Hold the line! Move!",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Hold the line! Move!",
+        "speaker_label": "RUST",
+        "accent_color": "#CE422B"
+      }
+    },
+    {
+      "line_id": "S08_L03",
+      "scene_id": "scene_08",
+      "start_s": 261.0,
+      "scene_offset_s": 36.0,
+      "max_duration_s": 1.6,
+      "end_s": 262.6,
+      "role": "java",
+      "voice_direction": "Heroic battle cry during slow-mo leap",
+      "text": "Together—now!",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Together—now!",
+        "speaker_label": "JAVA",
+        "accent_color": "#E76F00"
+      }
+    },
+    {
+      "line_id": "S09_L01",
+      "scene_id": "scene_09",
+      "start_s": 274.0,
+      "scene_offset_s": 4.0,
+      "max_duration_s": 3.8,
+      "end_s": 277.8,
+      "role": "announcer",
+      "voice_direction": "Resonant, echoing, solemn arena inquiry",
+      "text": "WHAT MAKES A PROGRAMMING LANGUAGE THE GREATEST?",
+      "hud_callout": {
+        "display_mode": "arena_banner",
+        "callout_text": "WHAT MAKES A PROGRAMMING LANGUAGE THE GREATEST?",
+        "speaker_label": "ANNOUNCER",
+        "accent_color": "#FACC15"
+      }
+    },
+    {
+      "line_id": "S09_L02",
+      "scene_id": "scene_09",
+      "start_s": 278.5,
+      "scene_offset_s": 8.5,
+      "max_duration_s": 1.4,
+      "end_s": 279.9,
+      "role": "cpp",
+      "voice_direction": "Fierce, absolute conviction",
+      "text": "Performance.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Performance.",
+        "speaker_label": "C++",
+        "accent_color": "#659AD2"
+      }
+    },
+    {
+      "line_id": "S09_L03",
+      "scene_id": "scene_09",
+      "start_s": 280.8,
+      "scene_offset_s": 10.8,
+      "max_duration_s": 1.4,
+      "end_s": 282.2,
+      "role": "python",
+      "voice_direction": "Calm, assured certainty",
+      "text": "Versatility.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Versatility.",
+        "speaker_label": "PYTHON",
+        "accent_color": "#FFD43B"
+      }
+    },
+    {
+      "line_id": "S09_L04",
+      "scene_id": "scene_09",
+      "start_s": 283.1,
+      "scene_offset_s": 13.1,
+      "max_duration_s": 1.3,
+      "end_s": 284.4,
+      "role": "rust",
+      "voice_direction": "Solid, unyielding clarity",
+      "text": "Safety.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Safety.",
+        "speaker_label": "RUST",
+        "accent_color": "#CE422B"
+      }
+    },
+    {
+      "line_id": "S09_L05",
+      "scene_id": "scene_09",
+      "start_s": 285.3,
+      "scene_offset_s": 15.3,
+      "max_duration_s": 1.4,
+      "end_s": 286.7,
+      "role": "java",
+      "voice_direction": "Noble, steady pride",
+      "text": "Reliability.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Reliability.",
+        "speaker_label": "JAVA",
+        "accent_color": "#E76F00"
+      }
+    },
+    {
+      "line_id": "S09_L06",
+      "scene_id": "scene_09",
+      "start_s": 287.6,
+      "scene_offset_s": 17.6,
+      "max_duration_s": 1.2,
+      "end_s": 288.8,
+      "role": "javascript",
+      "voice_direction": "Earnest, bright energy",
+      "text": "Reach.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Reach.",
+        "speaker_label": "JS",
+        "accent_color": "#F7DF1E"
+      }
+    },
+    {
+      "line_id": "S09_L07",
+      "scene_id": "scene_09",
+      "start_s": 289.7,
+      "scene_offset_s": 19.7,
+      "max_duration_s": 1.4,
+      "end_s": 291.1,
+      "role": "go",
+      "voice_direction": "Clean, crisp, direct",
+      "text": "Simplicity.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Simplicity.",
+        "speaker_label": "GO",
+        "accent_color": "#00ADD8"
+      }
+    },
+    {
+      "line_id": "S09_L08",
+      "scene_id": "scene_09",
+      "start_s": 292.0,
+      "scene_offset_s": 22.0,
+      "max_duration_s": 1.3,
+      "end_s": 293.3,
+      "role": "c_lang",
+      "voice_direction": "Quiet, absolute authority",
+      "text": "Control.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Control.",
+        "speaker_label": "C",
+        "accent_color": "#00C853"
+      }
+    },
+    {
+      "line_id": "S09_L09",
+      "scene_id": "scene_09",
+      "start_s": 294.2,
+      "scene_offset_s": 24.2,
+      "max_duration_s": 2.2,
+      "end_s": 296.4,
+      "role": "csharp",
+      "voice_direction": "Balanced, confident precision",
+      "text": "Power and productivity.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Power and productivity.",
+        "speaker_label": "C#",
+        "accent_color": "#9B4F96"
+      }
+    },
+    {
+      "line_id": "S10_L01",
+      "scene_id": "scene_10",
+      "start_s": 303.0,
+      "scene_offset_s": 3.0,
+      "max_duration_s": 3.8,
+      "end_s": 306.8,
+      "role": "announcer",
+      "voice_direction": "Grand, uplifting stadium resonance",
+      "text": "EVERY LANGUAGE WAS CREATED TO SOLVE DIFFERENT PROBLEMS.",
+      "hud_callout": {
+        "display_mode": "arena_banner",
+        "callout_text": "EVERY LANGUAGE WAS CREATED TO SOLVE DIFFERENT PROBLEMS.",
+        "speaker_label": "ANNOUNCER",
+        "accent_color": "#FACC15"
+      }
+    },
+    {
+      "line_id": "S10_L02",
+      "scene_id": "scene_10",
+      "start_s": 307.5,
+      "scene_offset_s": 7.5,
+      "max_duration_s": 3.6,
+      "end_s": 311.1,
+      "role": "announcer",
+      "voice_direction": "Measured, powerful conviction",
+      "text": "GREATNESS IS NOT DETERMINED BY WINNING A RACE.",
+      "hud_callout": {
+        "display_mode": "arena_banner",
+        "callout_text": "GREATNESS IS NOT DETERMINED BY WINNING A RACE.",
+        "speaker_label": "ANNOUNCER",
+        "accent_color": "#FACC15"
+      }
+    },
+    {
+      "line_id": "S10_L03",
+      "scene_id": "scene_10",
+      "start_s": 311.8,
+      "scene_offset_s": 11.8,
+      "max_duration_s": 3.6,
+      "end_s": 315.4,
+      "role": "announcer",
+      "voice_direction": "Triumphant crest",
+      "text": "IT IS DETERMINED BY WHAT YOU CAN CREATE.",
+      "hud_callout": {
+        "display_mode": "arena_banner",
+        "callout_text": "IT IS DETERMINED BY WHAT YOU CAN CREATE.",
+        "speaker_label": "ANNOUNCER",
+        "accent_color": "#FACC15"
+      }
+    },
+    {
+      "line_id": "S11_L01",
+      "scene_id": "scene_11",
+      "start_s": 332.0,
+      "scene_offset_s": 2.0,
+      "max_duration_s": 4.6,
+      "end_s": 336.6,
+      "role": "narrator",
+      "voice_direction": "Warm, reflective, inspiring resolution",
+      "text": "The greatest programming language is not the one that stands above the rest.",
+      "hud_callout": {
+        "display_mode": "subtitle",
+        "callout_text": "The greatest programming language is not the one that stands above the rest.",
+        "speaker_label": "NARRATOR",
+        "accent_color": "#E2E8F0"
+      }
+    },
+    {
+      "line_id": "S11_L02",
+      "scene_id": "scene_11",
+      "start_s": 337.2,
+      "scene_offset_s": 7.2,
+      "max_duration_s": 4.0,
+      "end_s": 341.2,
+      "role": "narrator",
+      "voice_direction": "Deep, uplifting finality",
+      "text": "It is the one that helps you build something extraordinary.",
+      "hud_callout": {
+        "display_mode": "subtitle",
+        "callout_text": "It is the one that helps you build something extraordinary.",
+        "speaker_label": "NARRATOR",
+        "accent_color": "#E2E8F0"
+      }
+    },
+    {
+      "line_id": "POST_L01",
+      "scene_id": "post_credit",
+      "start_s": 359.5,
+      "scene_offset_s": 4.5,
+      "max_duration_s": 1.5,
+      "end_s": 361.0,
+      "role": "assembly",
+      "voice_direction": "Deep, ancient, chillingly quiet amusement",
+      "text": "Children.",
+      "hud_callout": {
+        "display_mode": "speech_bubble",
+        "callout_text": "Children.",
+        "speaker_label": "ASSEMBLY",
+        "accent_color": "#F59E0B"
+      }
+    }
+  ]
+}

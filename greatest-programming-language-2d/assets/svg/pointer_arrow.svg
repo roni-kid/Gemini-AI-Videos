@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" width="280" height="140">
+  <defs>
+    <linearGradient id="paBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+  </defs>
+  <!-- Glow trail behind arrow -->
+  <polygon points="14,56 176,56 176,22 266,70 176,118 176,84 14,84" fill="#10B981" fill-opacity="0.22"/>
+  <!-- Main crisp pointer arrow -->
+  <polygon points="24,58 180,58 180,28 256,70 180,112 180,82 24,82"
+           fill="url(#paBody)" stroke="#ECFDF5" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Inner address beam & memory node -->
+  <line x1="42" y1="70" x2="216" y2="70" stroke="#ECFDF5" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="26" cy="70" r="12" fill="#064E3B" stroke="#A7F3D0" stroke-width="3"/>
+  <circle cx="26" cy="70" r="5" fill="#FFFFFF"/>
+</svg>

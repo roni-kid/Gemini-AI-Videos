@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Greatest Programming Language of All Time — SVG Asset Showcase</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #111c36 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 24px 32px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+    }
+    h1 span { color: var(--gold); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn.active { background: #0369a1; border-color: var(--accent); color: #fff; }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid #334155;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    main { padding: 24px 32px 48px; max-width: 1600px; margin: 0 auto; }
+    section { margin-bottom: 36px; }
+    h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      border-left: 3px solid var(--gold);
+      padding-left: 10px;
+      margin: 0 0 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.14);
+    }
+    .stage {
+      width: 100%;
+      height: 160px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+      background: #080d1a;
+      border: 1px solid #172033;
+    }
+    .stage.checker {
+      background-image:
+        linear-gradient(45deg, #111827 25%, transparent 25%),
+        linear-gradient(-45deg, #111827 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #111827 75%),
+        linear-gradient(-45deg, transparent 75%, #111827 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-color: #090e1b;
+    }
+    .stage.light { background: #e2e8f0; }
+    .stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.15s ease;
+    }
+    .label {
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #f8fafc;
+    }
+    .sub {
+      font-family: Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 720px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px;
+      align-items: center;
+    }
+    canvas#inspectorCanvas {
+      width: 100%;
+      height: 360px;
+      background: #070b14;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+    }
+    .meta h3 { margin: 0 0 8px; color: var(--gold); }
+    .meta p { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+    .meta code {
+      display: block;
+      background: #070b14;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      color: #7dd3fc;
+      margin: 10px 0;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><span>THE GREATEST PROGRAMMING LANGUAGE</span> // 2D SVG Vector Asset Kit</h1>
+    <div class="controls">
+      <button class="btn active" data-filter="all">All (26)</button>
+      <button class="btn" data-filter="emblems">Chest Emblems (9)</button>
+      <button class="btn" data-filter="weapons">Weapons & Gear (9)</button>
+      <button class="btn" data-filter="props">World & UI Props (8)</button>
+      <button class="btn" id="bgToggle">Backdrop: Navy</button>
+      <div class="slider-wrap">
+        <span>Scale</span>
+        <input id="scaleSlider" type="range" min="0.5" max="1.35" step="0.05" value="1" />
+        <span id="scaleVal">1.00x</span>
+      </div>
+    </div>
+  </header>
+  <main id="root"></main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <canvas id="inspectorCanvas" width="440" height="360"></canvas>
+      <div class="meta">
+        <h3 id="modalTitle">Asset</h3>
+        <p id="modalDesc"></p>
+        <code id="modalCode"></code>
+        <label class="slider-wrap" style="margin-bottom:12px;">
+          <span>Tint</span>
+          <input id="tintPicker" type="color" value="#ffffff" />
+        </label>
+        <button class="btn" id="closeModal" style="width:100%;">Close Inspector</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ASSETS = {
+      emblems: [
+        { file: "python.svg", title: "Python Emblem", desc: "Interlocking blue & gold cyber-snakes" },
+        { file: "cpp.svg", title: "C++ Emblem", desc: "Cobalt beveled hexagon with bold C++" },
+        { file: "javascript.svg", title: "JavaScript Emblem", desc: "Amber/yellow electric JS badge" },
+        { file: "java.svg", title: "Java Emblem", desc: "Crimson & orange steaming core cup" },
+        { file: "csharp.svg", title: "C# Emblem", desc: "Royal violet hexagon with sharp C#" },
+        { file: "rust.svg", title: "Rust Emblem", desc: "Industrial gunmetal gear & orange R" },
+        { file: "c_lang.svg", title: "C Emblem", desc: "Emerald runic hexagon with bold C" },
+        { file: "go_lang.svg", title: "Go Emblem", desc: "Cyan aerodynamic streamlined GO badge" },
+        { file: "assembly.svg", title: "Assembly Emblem", desc: "Obsidian & stark gold ASSEMBLY crest" }
+      ],
+      weapons: [
+        { file: "python_belt.svg", title: "Python Utility Belt", desc: "Modular holo-pouches & snake buckle" },
+        { file: "python_drone.svg", title: "Python AI Drone", desc: "Friendly blue/gold assistant drone" },
+        { file: "cpp_gauntlet.svg", title: "C++ Power Gauntlet", desc: "Heavy armored cobalt plasma gauntlet" },
+        { file: "java_sword.svg", title: "Java Digital Sword", desc: "Fiery crimson & orange knight blade" },
+        { file: "csharp_gauntlet.svg", title: "C# Holo Gauntlet", desc: "Tactical violet hard-light gauntlet" },
+        { file: "csharp_blade.svg", title: "C# Energy Blade", desc: "Elegant purple hard-light saber" },
+        { file: "rust_shield.svg", title: "Rust Hex Shield", desc: "Reinforced dark-grey & orange tower shield" },
+        { file: "c_staff.svg", title: "C Ancient Staff", desc: "Mechanical emerald pointer crystal staff" },
+        { file: "go_boots.svg", title: "Go Propulsion Boots", desc: "Streamlined cyan jet-thruster boots" }
+      ],
+      props: [
+        { file: "crown.svg", title: "Summit Crown", desc: "Brilliant gold Mount Algorithm crown" },
+        { file: "crown_collab.svg", title: "Collaboration Emblem", desc: "Transformed 8-language unity crest" },
+        { file: "ai_drone.svg", title: "Hostile AI Storm Drone", desc: "Jagged crimson storm hunter unit" },
+        { file: "memory_block.svg", title: "Memory Block", desc: "Floating Memory Forest data slab" },
+        { file: "pointer_arrow.svg", title: "Pointer Arrow", desc: "Glowing emerald memory pointer" },
+        { file: "scoreboard_frame.svg", title: "Scoreboard Frame", desc: "Holographic arena leaderboard frame" },
+        { file: "mechanical_gate.svg", title: "Mechanical Gate", desc: "8-lock collaborative fortress gate" },
+        { file: "mountain_silhouette.svg", title: "Mount Algorithm", desc: "Digital mountain silhouette & summit" }
+      ]
+    };
+
+    const TITLES = {
+      emblems: "Chest Emblems (9)",
+      weapons: "Character Weapons & Gear (9)",
+      props: "World & UI Props (8)"
+    };
+
+    const root = document.getElementById("root");
+    let currentFilter = "all";
+    let bgModes = ["navy", "checker", "light"];
+    let bgIdx = 0;
+    let currentScale = 1;
+    let activeAsset = null;
+
+    function render() {
+      root.innerHTML = "";
+      for (const [cat, items] of Object.entries(ASSETS)) {
+        if (currentFilter !== "all" && currentFilter !== cat) continue;
+        const sec = document.createElement("section");
+        const h2 = document.createElement("h2");
+        h2.textContent = TITLES[cat];
+        sec.appendChild(h2);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+        for (const item of items) {
+          const card = document.createElement("div");
+          card.className = "card";
+          const stage = document.createElement("div");
+          stage.className = "stage" + (bgModes[bgIdx] !== "navy" ? " " + bgModes[bgIdx] : "");
+          const img = document.createElement("img");
+          img.src = "svg/" + item.file;
+          img.alt = item.title;
+          img.style.transform = `scale(${currentScale})`;
+          stage.appendChild(img);
+
+          const label = document.createElement("div");
+          label.className = "label";
+          label.textContent = item.title;
+          const sub = document.createElement("div");
+          sub.className = "sub";
+          sub.textContent = "svg/" + item.file;
+
+          card.append(stage, label, sub);
+          card.addEventListener("click", () => openModal(item));
+          grid.appendChild(card);
+        }
+        sec.appendChild(grid);
+        root.appendChild(sec);
+      }
+    }
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const canvas = document.getElementById("inspectorCanvas");
+    const ctx = canvas.getContext("2d");
+    const tintPicker = document.getElementById("tintPicker");
+
+    function drawCanvasPreview(img) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#070b14";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // Grid lines
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.1)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= canvas.width; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y <= canvas.height; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+      const pad = 32;
+      const scale = Math.min((canvas.width - pad * 2) / img.width, (canvas.height - pad * 2) / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      const dx = (canvas.width - dw) / 2;
+      const dy = (canvas.height - dh) / 2;
+      ctx.drawImage(img, dx, dy, dw, dh);
+      if (tintPicker.value.toLowerCase() !== "#ffffff") {
+        ctx.save();
+        ctx.globalCompositeOperation = "multiply";
+        ctx.fillStyle = tintPicker.value;
+        ctx.fillRect(dx, dy, dw, dh);
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.drawImage(img, dx, dy, dw, dh);
+        ctx.restore();
+      }
+    }
+
+    function openModal(item) {
+      activeAsset = item;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalDesc").textContent = item.desc;
+      const stem = item.file.replace(".svg", "");
+      document.getElementById("modalCode").textContent = `get_svg_surface("${stem}", 256, 256)`;
+      const img = new Image();
+      img.onload = () => drawCanvasPreview(img);
+      img.src = "svg/" + item.file;
+      modalBackdrop.classList.add("open");
+    }
+
+    tintPicker.addEventListener("input", () => {
+      if (!activeAsset) return;
+      const img = new Image();
+      img.onload = () => drawCanvasPreview(img);
+      img.src = "svg/" + activeAsset.file;
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("bgToggle").addEventListener("click", (e) => {
+      bgIdx = (bgIdx + 1) % bgModes.length;
+      const names = { navy: "Navy", checker: "Checker", light: "Light" };
+      e.target.textContent = "Backdrop: " + names[bgModes[bgIdx]];
+      render();
+    });
+
+    document.getElementById("scaleSlider").addEventListener("input", (e) => {
+      currentScale = parseFloat(e.target.value);
+      document.getElementById("scaleVal").textContent = currentScale.toFixed(2) + "x";
+      document.querySelectorAll(".stage img").forEach(img => {
+        img.style.transform = `scale(${currentScale})`;
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

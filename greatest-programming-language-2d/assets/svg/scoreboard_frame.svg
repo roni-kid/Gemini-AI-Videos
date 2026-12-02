@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="sbBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#060B16" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="sbBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer chamfered holographic frame -->
+  <polygon points="44,18 756,18 784,46 784,374 756,402 44,402 16,374 16,46"
+           fill="url(#sbBg)" stroke="url(#sbBorder)" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Inner grid & scanline border -->
+  <polygon points="56,34 744,34 766,56 766,364 744,386 56,386 34,364 34,56"
+           fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Top header crown bar -->
+  <polygon points="220,18 580,18 554,54 246,54" fill="#0F2544" stroke="#FACC15" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="272" cy="36" r="5" fill="#38BDF8"/>
+  <circle cx="528" cy="36" r="5" fill="#38BDF8"/>
+  <!-- Corner tech brackets -->
+  <polyline points="16,90 16,46 44,18 96,18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="704,18 756,18 784,46 784,90" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="16,330 16,374 44,402 96,402" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="704,402 756,402 784,374 784,330" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <!-- Subtle horizontal divider lines for leaderboard rows -->
+  <g stroke="#38BDF8" stroke-opacity="0.2" stroke-width="2">
+    <line x1="56" y1="104" x2="744" y2="104"/>
+    <line x1="56" y1="146" x2="744" y2="146"/>
+    <line x1="56" y1="188" x2="744" y2="188"/>
+    <line x1="56" y1="230" x2="744" y2="230"/>
+    <line x1="56" y1="272" x2="744" y2="272"/>
+    <line x1="56" y1="314" x2="744" y2="314"/>
+    <line x1="56" y1="356" x2="744" y2="356"/>
+  </g>
+</svg>

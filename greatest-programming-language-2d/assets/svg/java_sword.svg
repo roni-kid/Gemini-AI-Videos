@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 380" width="160" height="380">
+  <defs>
+    <linearGradient id="jswBlade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="48%" stop-color="#FFE4B5"/>
+      <stop offset="52%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="jswCore" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#FF5722"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer blade aura -->
+  <polygon points="80,10 108,68 102,262 58,262 52,68" fill="#FF4500" fill-opacity="0.22"/>
+  <!-- Main digital energy blade -->
+  <polygon points="80,20 100,72 95,258 65,258 60,72" fill="url(#jswBlade)" stroke="#FED7AA" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Central fuller / plasma channel -->
+  <polygon points="80,46 86,86 84,248 76,248 74,86" fill="#FFF7ED"/>
+  <!-- Tech notches along blade -->
+  <path d="M63 140 L72 146 M97 140 L88 146 M64 195 L72 201 M96 195 L88 201" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
+  <!-- Knight crossguard -->
+  <polygon points="22,256 64,244 96,244 138,256 124,278 96,272 64,272 36,278" fill="#1F2937" stroke="#FB923C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Energy core gem in guard -->
+  <polygon points="80,242 96,258 80,276 64,258" fill="url(#jswCore)" stroke="#FEF08A" stroke-width="2"/>
+  <!-- Grip -->
+  <rect x="71" y="276" width="18" height="58" rx="4" fill="#111827" stroke="#EA580C" stroke-width="2.5"/>
+  <path d="M71 290 L89 298 M71 306 L89 314 M71 322 L89 330" stroke="#FB923C" stroke-width="2.5"/>
+  <!-- Pommel -->
+  <polygon points="80,334 98,346 80,368 62,346" fill="#1F2937" stroke="#FDBA74" stroke-width="2.5"/>
+  <circle cx="80" cy="350" r="5" fill="#FF5722"/>
+</svg>

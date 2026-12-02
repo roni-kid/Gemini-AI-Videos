@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="jsGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7DF1E" stop-opacity="0.42"/>
+      <stop offset="70%" stop-color="#FF8C00" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B0F1A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="jsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE84D"/>
+      <stop offset="55%" stop-color="#F7DF1E"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#jsGlow)"/>
+  <!-- Outer dark electric frame -->
+  <rect x="28" y="28" width="200" height="200" rx="34" fill="#131108" stroke="#FFE55C" stroke-width="4.5"/>
+  <!-- Inner amber/yellow badge -->
+  <rect x="38" y="38" width="180" height="180" rx="26" fill="url(#jsBg)"/>
+  <!-- Top-left sheen -->
+  <path d="M46 64 Q46 46 64 46 L186 46 Q204 46 208 58 L46 118 Z" fill="#FFFFFF" fill-opacity="0.22"/>
+  <!-- Electric spark accent top-left -->
+  <polygon points="74,56 60,82 72,82 64,104 88,75 75,75" fill="#18181B" fill-opacity="0.88"/>
+  <!-- Bold J -->
+  <path d="M112 108 H132 V166 C132 184 121 196 102 196 C90 196 81 191 75 184 L89 170 C93 175 97 177 102 177 C109 177 112 172 112 164 Z" fill="#121316"/>
+  <!-- Bold S -->
+  <path d="M189 124 C184 114 174 108 161 108 C144 108 134 118 134 132 C134 145 143 152 157 157 L166 160 C174 163 177 166 177 171 C177 177 171 180 163 180 C155 180 149 176 144 169 L130 181 C137 191 149 197 163 197 C184 197 197 186 197 170 C197 156 188 148 172 142 L163 139 C155 136 153 133 153 129 C153 125 157 122 163 122 C169 122 174 125 177 131 Z" fill="#121316"/>
+</svg>

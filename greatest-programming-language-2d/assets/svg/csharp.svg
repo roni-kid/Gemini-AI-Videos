@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="csGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#68217A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0D0818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="csHex" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="52%" stop-color="#68217A"/>
+      <stop offset="100%" stop-color="#3B0D54"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#csGlow)"/>
+  <polygon points="128,18 223,73 223,183 128,238 33,183 33,73" fill="#120820" stroke="#D896FF" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="128,30 212,79 212,177 128,226 44,177 44,79" fill="url(#csHex)" stroke="#E5B8FF" stroke-opacity="0.55" stroke-width="2"/>
+  <polygon points="128,30 212,79 128,128 44,79" fill="#E9D5FF" fill-opacity="0.22"/>
+  <polygon points="128,128 212,79 212,177 128,226" fill="#28073D" fill-opacity="0.45"/>
+  <!-- Bold C -->
+  <path d="M129 90 A42 42 0 1 0 129 166 L118 148 A22 22 0 1 1 118 108 Z" fill="#FFFFFF" stroke="#F3E8FF" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Sharp # -->
+  <path d="M153 106 H162 L159 122 H173 L176 106 H185 L182 122 H194 V130 H180 L178 140 H191 V148 H176 L173 162 H164 L167 148 H153 L150 162 H141 L144 148 H134 V140 H146 L148 130 H137 V122 H150 Z M157 130 L155 140 H169 L171 130 Z" fill="#F5D0FE"/>
+</svg>

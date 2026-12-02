@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="asmGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#78350F" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050508" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="asmGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3A1"/>
+      <stop offset="50%" stop-color="#F5C542"/>
+      <stop offset="100%" stop-color="#B47B10"/>
+    </linearGradient>
+    <linearGradient id="asmObsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E202B"/>
+      <stop offset="50%" stop-color="#0D0E14"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#asmGlow)"/>
+  <!-- Obsidian Monolith Octagon -->
+  <polygon points="78,24 178,24 232,78 232,178 178,232 78,232 24,178 24,78" fill="url(#asmObsidian)" stroke="url(#asmGold)" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="84,36 172,36 220,84 220,172 172,220 84,220 36,172 36,84" fill="none" stroke="#F5C542" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Gold circuit pins top & bottom -->
+  <path d="M96 24 V44 M128 24 V48 M160 24 V44 M96 232 V212 M128 232 V208 M160 232 V212" stroke="#F5C542" stroke-width="3" stroke-linecap="round"/>
+  <!-- Central stark gold diamond eye -->
+  <polygon points="128,56 154,82 128,108 102,82" fill="url(#asmGold)" stroke="#FFF8CC" stroke-width="1.5"/>
+  <polygon points="128,68 142,82 128,96 114,82" fill="#090A0F"/>
+  <circle cx="128" cy="82" r="5" fill="#FDE047"/>
+  <!-- Stark gold banner bar -->
+  <rect x="34" y="114" width="188" height="44" rx="4" fill="#090A0F" stroke="url(#asmGold)" stroke-width="3"/>
+  <!-- Crisp geometric vector glyphs: A S S E M B L Y -->
+  <g fill="url(#asmGold)">
+    <!-- A -->
+    <path d="M44 148 L51 124 H56 L63 148 H58 L56.5 142 H50.5 L49 148 Z M51.5 138 H55.5 L53.5 130 Z"/>
+    <!-- S -->
+    <path d="M67 144 L70 140 C72 142 74 143 77 143 C79 143 80 142 80 141 C80 139 78 139 75 138 C71 137 68 135 68 131 C68 126 72 124 77 124 C80 124 83 125 85 127 L82 131 C80 129 78 128 76 128 C74 128 73 129 73 130 C73 132 75 132 78 133 C82 134 85 136 85 140 C85 145 81 148 76 148 C72 148 69 147 67 144 Z"/>
+    <!-- S -->
+    <path d="M89 144 L92 140 C94 142 96 143 99 143 C101 143 102 142 102 141 C102 139 100 139 97 138 C93 137 90 135 90 131 C90 126 94 124 99 124 C102 124 105 125 107 127 L104 131 C102 129 100 128 98 128 C96 128 95 129 95 130 C95 132 97 132 100 133 C104 134 107 136 107 140 C107 145 103 148 98 148 C94 148 91 147 89 144 Z"/>
+    <!-- E -->
+    <path d="M111 124 H126 V129 H116 V133 H124 V138 H116 V143 H126 V148 H111 Z"/>
+    <!-- M -->
+    <path d="M130 124 H136 L141 136 L146 124 H152 V148 H147 V133 L143 143 H139 L135 133 V148 H130 Z"/>
+    <!-- B -->
+    <path d="M157 124 H168 C172 124 175 126 175 130 C175 133 173 134 171 135 C174 136 176 138 176 141 C176 145 173 148 168 148 H157 Z M162 129 V134 H167 C169 134 170 133 170 131 C170 130 169 129 167 129 Z M162 138 V143 H168 C170 143 171 142 171 140 C171 139 170 138 168 138 Z"/>
+    <!-- L -->
+    <path d="M180 124 H185 V143 H194 V148 H180 Z"/>
+    <!-- Y -->
+    <path d="M195 124 H201 L205 134 L209 124 H215 L208 139 V148 H202 V139 Z"/>
+  </g>
+  <!-- Lower binary glyph bars -->
+  <path d="M74 180 H182 M94 194 H162" stroke="#F5C542" stroke-opacity="0.7" stroke-width="4" stroke-linecap="round"/>
+</svg>

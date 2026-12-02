@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="csgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0D0818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="csgArmor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#581C87"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="118" fill="url(#csgGlow)"/>
+  <!-- Floating holographic emitter ring -->
+  <ellipse cx="102" cy="166" rx="64" ry="22" transform="rotate(-36 102 166)" fill="none" stroke="#E879F9" stroke-width="3" stroke-dasharray="14 6"/>
+  <!-- Sleek tactical gauntlet cuff -->
+  <polygon points="48,162 110,122 146,164 84,218 42,190" fill="#1E1B4B" stroke="#C084FC" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Main faceted holographic gauntlet -->
+  <polygon points="94,82 158,46 212,78 200,146 142,174 96,136" fill="url(#csgArmor)" stroke="#E9D5FF" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sleek cyber fingers -->
+  <polygon points="158,54 184,46 196,64 170,74" fill="#3B0764" stroke="#E879F9" stroke-width="2"/>
+  <polygon points="178,72 206,68 214,88 186,92" fill="#3B0764" stroke="#E879F9" stroke-width="2"/>
+  <polygon points="184,96 212,98 214,118 186,118" fill="#3B0764" stroke="#E879F9" stroke-width="2"/>
+  <polygon points="178,122 204,128 200,146 174,142" fill="#3B0764" stroke="#E879F9" stroke-width="2"/>
+  <!-- Holo hex core -->
+  <polygon points="134,88 154,99 154,121 134,132 114,121 114,99" fill="#0F0720" stroke="#F0ABFC" stroke-width="2.5"/>
+  <polygon points="134,96 146,103 146,117 134,124 122,117 122,103" fill="#D946EF"/>
+  <!-- Hard-light blade emitter slit -->
+  <line x1="110" y1="146" x2="152" y2="124" stroke="#F5D0FE" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="cGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.38"/>
+      <stop offset="70%" stop-color="#059669" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#061410" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cHex" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#cGlow)"/>
+  <polygon points="128,18 223,73 223,183 128,238 33,183 33,73" fill="#061712" stroke="#6EE7B7" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="128,30 212,79 212,177 128,226 44,177 44,79" fill="url(#cHex)" stroke="#A7F3D0" stroke-opacity="0.55" stroke-width="2"/>
+  <polygon points="128,30 212,79 128,128 44,79" fill="#D1FAE5" fill-opacity="0.22"/>
+  <polygon points="128,128 212,79 212,177 128,226" fill="#022C22" fill-opacity="0.45"/>
+  <!-- Ancient rune corner lines -->
+  <path d="M58 92 L72 84 M198 92 L184 84 M58 164 L72 172 M198 164 L184 172" stroke="#A7F3D0" stroke-width="3" stroke-linecap="round"/>
+  <!-- Crisp Bold C -->
+  <path d="M167 93 A50 50 0 1 0 167 163 L149 144 A25 25 0 1 1 149 112 Z" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2" stroke-linejoin="round"/>
+</svg>

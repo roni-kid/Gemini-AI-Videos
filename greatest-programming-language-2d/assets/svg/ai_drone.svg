@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="aidGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#991B1B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090A10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aidHull" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="url(#aidGlow)"/>
+  <!-- Aggressive jagged storm wings -->
+  <polygon points="14,76 86,96 76,134 28,124" fill="#1E293B" stroke="#EF4444" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="242,76 170,96 180,134 228,124" fill="#1E293B" stroke="#EF4444" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Lower scythe claws -->
+  <polygon points="74,158 92,168 78,220 58,194" fill="#0F172A" stroke="#F87171" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="182,158 164,168 178,220 198,194" fill="#0F172A" stroke="#F87171" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Angular armored chassis -->
+  <polygon points="128,48 186,92 172,164 128,194 84,164 70,92" fill="url(#aidHull)" stroke="#F87171" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Brow armor plates -->
+  <polygon points="80,96 128,112 176,96 164,76 128,88 92,76" fill="#0F172A" stroke="#DC2626" stroke-width="2.5"/>
+  <!-- Hostile crimson cyclops eye -->
+  <circle cx="128" cy="128" r="30" fill="#1F0808" stroke="#EF4444" stroke-width="3"/>
+  <circle cx="128" cy="128" r="19" fill="#DC2626"/>
+  <circle cx="128" cy="128" r="9" fill="#FCA5A5"/>
+  <line x1="104" y1="128" x2="152" y2="128" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5"/>
+  <!-- Dorsal storm spikes -->
+  <polygon points="114,56 128,22 142,56" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>
+</svg>

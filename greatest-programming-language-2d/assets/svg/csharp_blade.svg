@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 380" width="140" height="380">
+  <defs>
+    <linearGradient id="csbBlade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="48%" stop-color="#F5D0FE"/>
+      <stop offset="52%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#C026D3"/>
+    </linearGradient>
+  </defs>
+  <!-- Hard-light blade aura -->
+  <polygon points="70,8 96,64 90,260 50,260 44,64" fill="#C084FC" fill-opacity="0.22"/>
+  <!-- Sleek geometric energy blade -->
+  <polygon points="70,18 88,68 83,254 57,254 52,68" fill="url(#csbBlade)" stroke="#FAE8FF" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Floating holographic chevron rings around base -->
+  <polygon points="70,194 98,214 70,224 42,214" fill="none" stroke="#E879F9" stroke-width="2.5"/>
+  <polygon points="70,136 90,150 70,158 50,150" fill="none" stroke="#D8B4FE" stroke-width="2" stroke-opacity="0.75"/>
+  <!-- Emitter crossguard -->
+  <polygon points="34,254 56,244 84,244 106,254 96,274 44,274" fill="#1E1B4B" stroke="#D946EF" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="70" cy="259" r="9" fill="#F0ABFC" stroke="#FFFFFF" stroke-width="1.5"/>
+  <!-- Tactical grip -->
+  <rect x="62" y="274" width="16" height="62" rx="3" fill="#0F172A" stroke="#A855F7" stroke-width="2.5"/>
+  <line x1="62" y1="292" x2="78" y2="292" stroke="#E879F9" stroke-width="2"/>
+  <line x1="62" y1="308" x2="78" y2="308" stroke="#E879F9" stroke-width="2"/>
+  <line x1="62" y1="324" x2="78" y2="324" stroke="#E879F9" stroke-width="2"/>
+  <!-- Pommel -->
+  <polygon points="70,336 84,350 70,368 56,350" fill="#1E1B4B" stroke="#E879F9" stroke-width="2.5"/>
+</svg>

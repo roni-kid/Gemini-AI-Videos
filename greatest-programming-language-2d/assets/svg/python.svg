@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="pyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="68%" stop-color="#FFD43B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pyBlue" x1="15%" y1="10%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#58B4FF"/>
+      <stop offset="55%" stop-color="#3776AB"/>
+      <stop offset="100%" stop-color="#1E4B75"/>
+    </linearGradient>
+    <linearGradient id="pyGold" x1="15%" y1="15%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#FFE873"/>
+      <stop offset="55%" stop-color="#FFD43B"/>
+      <stop offset="100%" stop-color="#E59800"/>
+    </linearGradient>
+    <linearGradient id="pyRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4CC9F0"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#FFD43B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#pyGlow)"/>
+  <circle cx="128" cy="128" r="102" fill="#0B1324" stroke="url(#pyRim)" stroke-width="5"/>
+  <circle cx="128" cy="128" r="92" fill="none" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="10 6"/>
+  <!-- Upper Blue Snake -->
+  <path d="M126 48 C88 48 90 65 90 65 L90 83 L127 83 L127 89 L75 89 C60 89 48 100 48 124 C48 148 59 158 73 158 L87 158 L87 140 C87 123 99 112 117 112 L152 112 C164 112 172 103 172 91 L172 68 C172 54 159 48 126 48 Z"
+        fill="url(#pyBlue)" stroke="#93D5FF" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Lower Gold Snake -->
+  <path d="M130 208 C168 208 166 191 166 191 L166 173 L129 173 L129 167 L181 167 C196 167 208 156 208 132 C208 108 197 98 183 98 L169 98 L169 116 C169 133 157 144 139 144 L104 144 C92 144 84 153 84 165 L84 188 C84 202 97 208 130 208 Z"
+        fill="url(#pyGold)" stroke="#FFF2A6" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Snake Eyes -->
+  <circle cx="107" cy="67" r="6.5" fill="#091322"/>
+  <circle cx="107" cy="67" r="3.5" fill="#E0F7FF"/>
+  <circle cx="149" cy="189" r="6.5" fill="#091322"/>
+  <circle cx="149" cy="189" r="3.5" fill="#FFF7CC"/>
+  <!-- Specular highlight arcs -->
+  <path d="M98 57 C110 53 142 53 158 58" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M98 198 C114 203 146 203 158 199" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

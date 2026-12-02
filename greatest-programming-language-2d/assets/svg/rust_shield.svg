@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 300" width="256" height="300">
+  <defs>
+    <radialGradient id="rsGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF6B1A" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rsPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="rsOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA94D"/>
+      <stop offset="55%" stop-color="#F74C00"/>
+      <stop offset="100%" stop-color="#9A2B00"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="150" rx="120" ry="140" fill="url(#rsGlow)"/>
+  <!-- Outer hexagonal tower shield armor -->
+  <polygon points="128,16 226,64 214,206 128,284 42,206 30,64" fill="url(#rsPlate)" stroke="#94A3B8" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Molten orange energy rim -->
+  <polygon points="128,30 212,72 201,198 128,268 55,198 44,72" fill="#0B111E" stroke="url(#rsOrange)" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Hex energy barrier grid lines -->
+  <path d="M52 104 L128 144 L204 104 M128 30 V268 M58 172 L128 144 L198 172" fill="none" stroke="#FF7A2F" stroke-opacity="0.35" stroke-width="2.5"/>
+  <!-- Reinforced gear-notch corners -->
+  <circle cx="128" cy="48" r="6" fill="#FF7A2F"/>
+  <circle cx="62" cy="84" r="5" fill="#94A3B8"/>
+  <circle cx="194" cy="84" r="5" fill="#94A3B8"/>
+  <circle cx="68" cy="190" r="5" fill="#94A3B8"/>
+  <circle cx="188" cy="190" r="5" fill="#94A3B8"/>
+  <!-- Central Rust Safety Core -->
+  <circle cx="128" cy="144" r="46" fill="#111827" stroke="url(#rsOrange)" stroke-width="5"/>
+  <path d="M106 116 H134 C146 116 154 123 154 134 C154 142 149 148 141 151 L156 172 H141 L128 153 H119 V172 H106 Z M119 127 V142 H132 C137 142 140 139 140 135 C140 130 137 127 132 127 Z"
+        fill="url(#rsOrange)" stroke="#FFD1A8" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
