@@ -1,0 +1,105 @@
+{
+  "engine": "fish_audio",
+  "notes": "Voice casting and timed dialogue manifest for Phase 2 Fish Audio synthesis and automated lip-sync.",
+  "roles": {
+    "narrator": {
+      "style": "Deep, resonant cinematic movie-trailer narrator, warm and mythic",
+      "fx_chain": "warm_sub_boost + hall_reverb"
+    },
+    "announcer": {
+      "style": "Booming authoritative arena/AI voice with robotic stadium echo",
+      "fx_chain": "subtle_flanger + stadium_reverb + bandpass_punch"
+    },
+    "python": {
+      "style": "Intelligent, smooth, conversational, witty, slightly smug",
+      "fx_chain": "clean_broadcast"
+    },
+    "cpp": {
+      "style": "Deep, gravelly, powerful, aggressive, intensely competitive",
+      "fx_chain": "low_punch + light_helm_resonance"
+    },
+    "javascript": {
+      "style": "Fast, hyper-energetic, chaotic, humorous, slightly wild pitch swings",
+      "fx_chain": "bright_presence"
+    },
+    "java": {
+      "style": "Mature, baritone, composed, formal, proud knightly cadence",
+      "fx_chain": "rich_knight_reverb"
+    },
+    "csharp": {
+      "style": "Polished, confident, sophisticated, charismatic tactician",
+      "fx_chain": "clean_broadcast"
+    },
+    "rust": {
+      "style": "Calm, firm, serious, stoic, deadpan perfectionist",
+      "fx_chain": "tight_metallic_resonance"
+    },
+    "c_lang": {
+      "style": "Elderly, raspy, wise, fearless veteran mentor",
+      "fx_chain": "warm_vintage"
+    },
+    "go_lang": {
+      "style": "Youthful, crisp, direct, ultra-efficient, calm under speed",
+      "fx_chain": "clean_crisp"
+    },
+    "typescript": {
+      "style": "Anxious, earnest, fast-talking safety sidekick",
+      "fx_chain": "clean_crisp"
+    },
+    "html": {
+      "style": "Eager, youthful, enthusiastic rookie",
+      "fx_chain": "bright_presence"
+    },
+    "assembly": {
+      "style": "Ancient, tectonic, deep rumbling stone voice",
+      "fx_chain": "sub_bass_cavern"
+    }
+  },
+  "lines": [
+    {"id": "S01_01", "scene": "scene_01", "role": "narrator", "start_s": 2.0, "text": "In the beginning, there was code. And from code came creation. But among those who create... one question has remained unanswered."},
+    {"id": "S02_01", "scene": "scene_02", "role": "assembly", "start_s": 31.0, "text": "Move E A X, one. Bunch of bloated abstractions."},
+    {"id": "S02_02", "scene": "scene_02", "role": "cpp", "start_s": 35.0, "text": "Move aside. Some of us actually care about performance. I hope nobody here thinks this will be easy."},
+    {"id": "S02_03", "scene": "scene_02", "role": "python", "start_s": 40.5, "text": "I hope nobody here thinks being difficult makes them powerful. Relax. There's probably a library for that."},
+    {"id": "S02_04", "scene": "scene_02", "role": "java", "start_s": 46.0, "text": "Write once. Run anywhere. Remember that. Once I finish warming up, naturally."},
+    {"id": "S02_05", "scene": "scene_02", "role": "javascript", "start_s": 51.0, "text": "Can we just start? I already accidentally started!"},
+    {"id": "S02_06", "scene": "scene_02", "role": "go_lang", "start_s": 53.5, "text": "You accidentally started what?"},
+    {"id": "S02_07", "scene": "scene_02", "role": "javascript", "start_s": 55.2, "text": "I don't know! Wait... why did that work?"},
+    {"id": "S02_08", "scene": "scene_02", "role": "typescript", "start_s": 57.5, "text": "J S! Put your types on! You're gonna throw a Type Error!"},
+    {"id": "S02_09", "scene": "scene_02", "role": "javascript", "start_s": 59.8, "text": "YOLO! No compile step, baby!"},
+    {"id": "S02_10", "scene": "scene_02", "role": "rust", "start_s": 61.5, "text": "Safety isn't optional."},
+    {"id": "S02_11", "scene": "scene_02", "role": "csharp", "start_s": 63.5, "text": "Let's make this competition a little more interesting."},
+    {"id": "S02_12", "scene": "scene_02", "role": "c_lang", "start_s": 66.2, "text": "You youngsters wouldn't exist without me."},
+    {"id": "S02_13", "scene": "scene_02", "role": "html", "start_s": 68.8, "text": "Hey guys! Make room! Where's my lane?!"},
+    {"id": "S02_14", "scene": "scene_02", "role": "cpp", "start_s": 71.0, "text": "Sit down, H T M L."},
+    {"id": "S02_15", "scene": "scene_02", "role": "html", "start_s": 72.5, "text": "Fine! Good luck rendering your mountain without a div!"},
+    {"id": "S03_01", "scene": "scene_03", "role": "announcer", "start_s": 76.0, "text": "Competitors! Your objective is simple. Reach the summit. Claim the crown. Become the greatest programming language of all time!"},
+    {"id": "S03_02", "scene": "scene_03", "role": "announcer", "start_s": 88.5, "text": "Three... Two... One... EXECUTE!"},
+    {"id": "S04_01", "scene": "scene_04", "role": "go_lang", "start_s": 97.0, "text": "Less talking. More executing."},
+    {"id": "S04_02", "scene": "scene_04", "role": "cpp", "start_s": 102.0, "text": "Raw throughput! Try garbage-collecting that!"},
+    {"id": "S04_03", "scene": "scene_04", "role": "python", "start_s": 108.5, "text": "Why break walls when you can just import a staircase?"},
+    {"id": "S04_04", "scene": "scene_04", "role": "javascript", "start_s": 114.5, "text": "Totally meant to do that! Wait... why did that work?!"},
+    {"id": "S04_05", "scene": "scene_04", "role": "c_lang", "start_s": 120.5, "text": "Interesting. Nobody has learned anything from history."},
+    {"id": "S05_01", "scene": "scene_05", "role": "python", "start_s": 135.5, "text": "Hold on, hold on, let me run a quick profiler—"},
+    {"id": "S05_02", "scene": "scene_05", "role": "rust", "start_s": 141.5, "text": "You people really should manage your memory properly."},
+    {"id": "S05_03", "scene": "scene_05", "role": "cpp", "start_s": 148.5, "text": "I had it under control! That was undefined behavior, not a bug!"},
+    {"id": "S05_04", "scene": "scene_05", "role": "rust", "start_s": 154.0, "text": "Clearly."},
+    {"id": "S06_01", "scene": "scene_06", "role": "csharp", "start_s": 168.5, "text": "Now this is a proper boss fight!"},
+    {"id": "S06_02", "scene": "scene_06", "role": "python", "start_s": 174.5, "text": "I know these systems! Follow my lead!"},
+    {"id": "S06_03", "scene": "scene_06", "role": "javascript", "start_s": 180.0, "text": "Already did! They're following me now—and honestly I'm slightly terrified!"},
+    {"id": "S07_01", "scene": "scene_07", "role": "python", "start_s": 206.0, "text": "Alright. Temporary truce. Nobody cracks that gate solo."},
+    {"id": "S07_02", "scene": "scene_07", "role": "cpp", "start_s": 210.5, "text": "This changes nothing. I'm still winning."},
+    {"id": "S07_03", "scene": "scene_07", "role": "python", "start_s": 213.5, "text": "Of course. Whatever helps you sleep."},
+    {"id": "S09_01", "scene": "scene_09", "role": "announcer", "start_s": 274.5, "text": "Congratulations. You have reached the final stage."},
+    {"id": "S09_02", "scene": "scene_09", "role": "announcer", "start_s": 280.0, "text": "But there is one last question. What makes a programming language... the greatest?"},
+    {"id": "S09_03", "scene": "scene_09", "role": "cpp", "start_s": 286.5, "text": "Performance."},
+    {"id": "S09_04", "scene": "scene_09", "role": "python", "start_s": 287.8, "text": "Versatility."},
+    {"id": "S09_05", "scene": "scene_09", "role": "rust", "start_s": 289.1, "text": "Safety."},
+    {"id": "S09_06", "scene": "scene_09", "role": "java", "start_s": 290.4, "text": "Reliability."},
+    {"id": "S09_07", "scene": "scene_09", "role": "javascript", "start_s": 291.7, "text": "Reach."},
+    {"id": "S09_08", "scene": "scene_09", "role": "go_lang", "start_s": 293.0, "text": "Simplicity."},
+    {"id": "S09_09", "scene": "scene_09", "role": "c_lang", "start_s": 294.3, "text": "Control."},
+    {"id": "S09_10", "scene": "scene_09", "role": "csharp", "start_s": 295.6, "text": "Power and productivity."},
+    {"id": "S10_01", "scene": "scene_10", "role": "announcer", "start_s": 304.0, "text": "Every language was created to solve different problems. Greatness is not determined by winning a race. It is determined by what you can create."},
+    {"id": "S11_01", "scene": "scene_11", "role": "narrator", "start_s": 332.5, "text": "The greatest programming language is not the one that stands above the rest. It is the one that helps you build something extraordinary."}
+  ]
+}

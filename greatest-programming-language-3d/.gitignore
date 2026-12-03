@@ -1,0 +1,6 @@
+.env
+.optix_cache/
+__pycache__/
+*.pyc
+renders/
+exports/
