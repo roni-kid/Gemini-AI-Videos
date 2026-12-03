@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>The Last Prompt</title>
+  <style>
+    :root {
+      --bg: #111114;
+      --panel: #1a1a1f;
+      --border: #2c2c34;
+      --text: #ececf0;
+      --muted: #9393a0;
+      --accent: #4285F4;
+      --accent-hover: #609bff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Normal interactive player layout */
+    .player-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .stage-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px 10px;
+      background: #0a0a0c;
+    }
+
+    #stage {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+      border: 1px solid #26262e;
+    }
+
+    .controls {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    #scrubber {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .timecode {
+      font-family: ui-monospace, "Cascadia Code", "Consolas", monospace;
+      font-size: 13px;
+      color: var(--text);
+      min-width: 195px;
+      text-align: right;
+      letter-spacing: 0.02em;
+    }
+
+    .timecode span {
+      color: var(--muted);
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shots {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #24242b;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+    }
+
+    button:hover {
+      background: #2f2f38;
+      border-color: #3f3f4c;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      min-width: 84px;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.shot-btn.active {
+      border-color: var(--accent);
+      background: rgba(66, 133, 244, 0.18);
+      color: #cfe0ff;
+    }
+
+    .audio-status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    /* Headless deterministic capture mode (?headless=1) */
+    html.headless,
+    body.headless {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 1920px !important;
+      height: 1080px !important;
+      overflow: hidden !important;
+      background: #000000 !important;
+    }
+
+    body.headless .player-shell {
+      display: block;
+      width: 1920px;
+      height: 1080px;
+    }
+
+    body.headless .stage-wrap {
+      display: block;
+      padding: 0;
+      margin: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #000000;
+    }
+
+    body.headless #stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1920px !important;
+      height: 1080px !important;
+      max-width: none !important;
+      max-height: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    body.headless .controls {
+      display: none !important;
+    }
+  </style>
+  <script>
+    // Apply headless class immediately before first paint to avoid any layout flash
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('headless') === '1') {
+        document.documentElement.classList.add('headless');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="player-shell">
+    <div class="stage-wrap">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="scrubber-row">
+        <input id="scrubber" type="range" min="0" max="2699" value="0" step="1" aria-label="Timeline scrubber" />
+        <div class="timecode" id="timecode">00:00.00 <span>| F 0000 / 2699</span></div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="transport">
+          <button id="playBtn" class="primary" type="button">Play</button>
+          <button id="prevBtn" type="button" title="Previous frame (-1)">-1f</button>
+          <button id="nextBtn" type="button" title="Next frame (+1)">+1f</button>
+          <button id="muteBtn" type="button" title="Toggle soundtrack">Audio: On</button>
+          <span id="audioStatus" class="audio-status"></span>
+        </div>
+
+        <div class="shots" id="shots">
+          <button class="shot-btn" data-frame="0" type="button">Setup (0)</button>
+          <button class="shot-btn" data-frame="300" type="button">Round 1 (300)</button>
+          <button class="shot-btn" data-frame="900" type="button">Round 2 (900)</button>
+          <button class="shot-btn" data-frame="1500" type="button">Twist (1500)</button>
+          <button class="shot-btn" data-frame="2100" type="button">Win (2100)</button>
+          <button class="shot-btn" data-frame="2550" type="button">Ending (2550)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ordered project scripts -->
+  <script src="js/engine.js"></script>
+  <script src="js/desktop.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/scenes_act1.js"></script>
+  <script src="js/scenes_act2.js"></script>
+  <script src="js/scenes_act3.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var params = new URLSearchParams(window.location.search);
+      var isHeadless = params.get('headless') === '1';
+
+      if (isHeadless) {
+        document.documentElement.classList.add('headless');
+        document.body.classList.add('headless');
+        // Render frame 0 once cleanly; no autoplay so Playwright drives window.renderFrame(i)
+        if (typeof window.renderFrame === 'function') {
+          window.renderFrame(0);
+        }
+        return;
+      }
+
+      var FPS = (window.TLP && window.TLP.FPS) || 30;
+      var TOTAL_FRAMES = (window.TLP && window.TLP.TOTAL_FRAMES) || 2700;
+
+      var scrubber = document.getElementById('scrubber');
+      var timecodeEl = document.getElementById('timecode');
+      var playBtn = document.getElementById('playBtn');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var muteBtn = document.getElementById('muteBtn');
+      var audioStatus = document.getElementById('audioStatus');
+      var shotBtns = Array.prototype.slice.call(document.querySelectorAll('.shot-btn'));
+
+      scrubber.max = String(TOTAL_FRAMES - 1);
+
+      var currentFrame = 0;
+      var isPlaying = false;
+      var rafId = null;
+      var playStartTime = 0;
+      var playStartFrame = 0;
+
+      // Optional soundtrack playback (gracefully disabled if audio/soundtrack.wav is absent)
+      var audio = new Audio();
+      audio.preload = 'auto';
+      var audioReady = false;
+      var audioMuted = false;
+
+      audio.addEventListener('canplaythrough', function () {
+        audioReady = true;
+        audioStatus.textContent = '';
+      });
+      audio.addEventListener('error', function () {
+        audioReady = false;
+        audioStatus.textContent = '(no soundtrack.wav)';
+      });
+      audio.src = 'audio/soundtrack.wav';
+
+      function formatTimecode(frame) {
+        var totalSec = frame / FPS;
+        var mins = Math.floor(totalSec / 60);
+        var secs = totalSec - mins * 60;
+        var mm = String(mins).padStart(2, '0');
+        var ss = secs.toFixed(2).padStart(5, '0');
+        var ff = String(frame).padStart(4, '0');
+        return mm + ':' + ss + ' <span>| F ' + ff + ' / ' + (TOTAL_FRAMES - 1) + '</span>';
+      }
+
+      function highlightShot(frame) {
+        var activeBtn = shotBtns[0];
+        for (var i = 0; i < shotBtns.length; i++) {
+          var f = Number(shotBtns[i].getAttribute('data-frame'));
+          if (frame >= f) activeBtn = shotBtns[i];
+        }
+        for (var j = 0; j < shotBtns.length; j++) {
+          shotBtns[j].classList.toggle('active', shotBtns[j] === activeBtn);
+        }
+      }
+
+      function showFrame(frame) {
+        var f = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frame)));
+        currentFrame = f;
+        if (typeof window.renderFrame === 'function') {
+          window.renderFrame(f);
+        }
+        scrubber.value = String(f);
+        timecodeEl.innerHTML = formatTimecode(f);
+        highlightShot(f);
+      }
+
+      function syncAudioToFrame(frame) {
+        if (!audioReady) return;
+        try {
+          var targetSec = frame / FPS;
+          if (Math.abs(audio.currentTime - targetSec) > 0.08) {
+            audio.currentTime = targetSec;
+          }
+        } catch (e) {
+          // Ignore seek errors before metadata is ready
+        }
+      }
+
+      function pause() {
+        isPlaying = false;
+        playBtn.textContent = 'Play';
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (audioReady && !audio.paused) {
+          audio.pause();
+        }
+      }
+
+      function tick(now) {
+        if (!isPlaying) return;
+        var nextFrame;
+        if (audioReady && !audio.paused && !audioMuted && isFinite(audio.currentTime)) {
+          nextFrame = Math.floor(audio.currentTime * FPS);
+        } else {
+          var elapsed = (now - playStartTime) / 1000;
+          nextFrame = playStartFrame + Math.floor(elapsed * FPS);
+        }
+
+        if (nextFrame >= TOTAL_FRAMES) {
+          showFrame(TOTAL_FRAMES - 1);
+          pause();
+          return;
+        }
+
+        if (nextFrame !== currentFrame) {
+          showFrame(nextFrame);
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function play() {
+        if (currentFrame >= TOTAL_FRAMES - 1) {
+          showFrame(0);
+        }
+        isPlaying = true;
+        playBtn.textContent = 'Pause';
+        playStartTime = performance.now();
+        playStartFrame = currentFrame;
+
+        if (audioReady && !audioMuted) {
+          syncAudioToFrame(currentFrame);
+          audio.play().catch(function () {});
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      playBtn.addEventListener('click', function () {
+        if (isPlaying) pause();
+        else play();
+      });
+
+      prevBtn.addEventListener('click', function () {
+        pause();
+        showFrame(currentFrame - 1);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        pause();
+        showFrame(currentFrame + 1);
+      });
+
+      muteBtn.addEventListener('click', function () {
+        audioMuted = !audioMuted;
+        audio.muted = audioMuted;
+        muteBtn.textContent = audioMuted ? 'Audio: Off' : 'Audio: On';
+        if (isPlaying && audioReady) {
+          if (audioMuted) {
+            audio.pause();
+            playStartTime = performance.now();
+            playStartFrame = currentFrame;
+          } else {
+            syncAudioToFrame(currentFrame);
+            audio.play().catch(function () {});
+          }
+        }
+      });
+
+      scrubber.addEventListener('input', function () {
+        var target = Number(scrubber.value);
+        showFrame(target);
+        if (isPlaying) {
+          playStartTime = performance.now();
+          playStartFrame = target;
+          if (audioReady && !audioMuted) {
+            syncAudioToFrame(target);
+          }
+        }
+      });
+
+      shotBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = Number(btn.getAttribute('data-frame'));
+          showFrame(target);
+          if (isPlaying) {
+            playStartTime = performance.now();
+            playStartFrame = target;
+            if (audioReady && !audioMuted) {
+              syncAudioToFrame(target);
+            }
+          }
+        });
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (isPlaying) pause();
+          else play();
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          pause();
+          showFrame(currentFrame - (e.shiftKey ? 30 : 1));
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          pause();
+          showFrame(currentFrame + (e.shiftKey ? 30 : 1));
+        }
+      });
+
+      // Render initial frame 0
+      showFrame(0);
+    })();
+  </script>
+</body>
+</html>
